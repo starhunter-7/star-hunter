@@ -23,7 +23,7 @@
             justify-content: space-between;
             height: 100vh;
             overflow: hidden;
-            padding: 10px;
+            padding: 8px;
         }
 
         /* الشريط العلوي */
@@ -33,27 +33,28 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
+            gap: 6px;
+            margin-bottom: 6px;
         }
 
         .stat-box {
             background: #151b2b;
             border: 1px solid #2a3550;
             border-radius: 20px;
-            padding: 6px 14px;
-            font-size: 14px;
+            padding: 5px 10px;
+            font-size: 13px;
             font-weight: bold;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             flex: 1;
             justify-content: center;
         }
 
         .stat-level { color: #38bdf8; }
         .stat-score { color: #fbbf24; }
-        .stat-time { color: #f87171; }
+        .stat-lives { color: #ef4444; letter-spacing: 1px; }
+        .stat-time { color: #a78bfa; }
 
         /* ساحة اللعب */
         .game-container {
@@ -66,6 +67,7 @@
             border-radius: 16px;
             overflow: hidden;
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            transition: transform 0.05s;
         }
 
         canvas {
@@ -81,11 +83,11 @@
             background: #151b2b;
             border: 1px solid #2a3550;
             border-radius: 12px;
-            padding: 8px 15px;
+            padding: 6px 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 8px;
+            margin-top: 6px;
         }
 
         .arrow-btn {
@@ -93,7 +95,7 @@
             border: 1px solid #334155;
             color: #fbbf24;
             font-size: 20px;
-            width: 50px;
+            width: 55px;
             height: 40px;
             border-radius: 8px;
             cursor: pointer;
@@ -118,72 +120,102 @@
             max-width: 450px;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-top: 8px;
+            gap: 6px;
+            margin-top: 6px;
         }
 
         .action-btn {
             background: #151b2b;
             border: 1px solid #2a3550;
             color: #e2e8f0;
-            padding: 10px 5px;
+            padding: 9px 4px;
             border-radius: 10px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: bold;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 4px;
         }
 
         .action-btn:active { transform: scale(0.97); }
         .btn-sound { background: #064e3b; border-color: #059669; }
         .btn-upgrade { background: #4c1d95; border-color: #7c3aed; color: #fff; }
+        .btn-char { background: #78350f; border-color: #d97706; color: #fef3c7; }
 
-        /* النوافذ المنبثقة (الترقيات ونهاية اللعبة) */
+        /* النوافذ المنبثقة */
         .modal-overlay {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(5, 8, 17, 0.88);
+            background: rgba(5, 8, 17, 0.9);
             backdrop-filter: blur(4px);
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 15px;
+            padding: 12px;
             z-index: 100;
         }
 
         .modal-box {
+            position: relative;
             background: #161e31;
             border: 1px solid #334155;
             border-radius: 16px;
             width: 100%;
             max-width: 380px;
-            padding: 20px;
+            max-height: 92%;
+            overflow-y: auto;
+            padding: 16px;
             text-align: center;
             box-shadow: 0 10px 25px rgba(0,0,0,0.9);
         }
 
+        /* زر X العلوي للإغلاق */
+        .top-close-x {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ef4444;
+            color: #ffffff;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5);
+            z-index: 10;
+        }
+
+        .top-close-x:active {
+            transform: scale(0.9);
+        }
+
         .modal-title {
             color: #fbbf24;
-            font-size: 20px;
-            margin-bottom: 5px;
+            font-size: 19px;
+            margin-bottom: 4px;
+            padding-top: 2px;
         }
 
         .modal-subtitle {
             color: #94a3b8;
-            font-size: 12px;
-            margin-bottom: 15px;
+            font-size: 11px;
+            margin-bottom: 12px;
         }
 
         .upgrade-item {
             background: #0f1523;
             border: 1px solid #1e293b;
             border-radius: 10px;
-            padding: 10px;
-            margin-bottom: 10px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -191,7 +223,7 @@
 
         .upgrade-info {
             text-align: right;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: bold;
         }
 
@@ -199,31 +231,18 @@
             background: #10b981;
             color: #fff;
             border: none;
-            padding: 6px 12px;
+            padding: 6px 10px;
             border-radius: 8px;
             font-weight: bold;
-            font-size: 12px;
+            font-size: 11px;
             cursor: pointer;
-            min-width: 85px;
+            min-width: 82px;
         }
 
         .upgrade-btn:disabled {
             background: #334155;
             color: #94a3b8;
             cursor: not-allowed;
-        }
-
-        .close-btn {
-            width: 100%;
-            background: #ef4444;
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: bold;
-            margin-top: 10px;
-            cursor: pointer;
         }
 
         .restart-btn {
@@ -233,9 +252,9 @@
             border: none;
             padding: 12px;
             border-radius: 10px;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
-            margin-top: 15px;
+            margin-top: 12px;
             cursor: pointer;
         }
     </style>
@@ -244,9 +263,10 @@
 
     <!-- الشريط العلوي -->
     <div class="top-bar">
-        <div class="stat-box stat-level">🚀 المرحلة <span id="levelDisplay">1</span></div>
-        <div class="stat-box stat-score">⭐ النقاط: <span id="scoreDisplay">0</span></div>
-        <div class="stat-box stat-time">⏱️ <span id="timeDisplay">60</span> ث</div>
+        <div class="stat-box stat-level">م <span id="levelDisplay">1</span></div>
+        <div class="stat-box stat-score">⭐ <span id="scoreDisplay">0</span></div>
+        <div class="stat-box stat-lives" id="livesDisplay">❤️❤️❤️</div>
+        <div class="stat-box stat-time">⏱️ <span id="timeDisplay">60</span></div>
     </div>
 
     <!-- ساحة اللعب -->
@@ -256,6 +276,9 @@
         <!-- نافذة ترقية القدرات -->
         <div class="modal-overlay" id="upgradeModal">
             <div class="modal-box">
+                <!-- زر X فوق بالزاوية -->
+                <button class="top-close-x" onclick="closeUpgradeMenu()" title="إغلاق">✖</button>
+                
                 <h2 class="modal-title">🛠️ ترقية القدرات</h2>
                 <p class="modal-subtitle">الترقية تتم من رصيد نجومك المكتسبة فقط</p>
 
@@ -284,19 +307,25 @@
                     <button class="upgrade-btn" id="btnShield" onclick="buyUpgrade('shield')">شراء 250 ⭐</button>
                 </div>
 
-                <button class="close-btn" onclick="closeUpgradeMenu()">❌ إغلاق والعودة للعب</button>
+                <div class="upgrade-item">
+                    <div class="upgrade-info">❤️ استعادة قلب إضافي</div>
+                    <button class="upgrade-btn" id="btnHeart" onclick="buyUpgrade('heart')">شراء 200 ⭐</button>
+                </div>
             </div>
         </div>
 
-        <!-- نافذة نهاية اللعبة (الانفجار أو انتهاء الوقت) -->
+        <!-- نافذة نهاية اللعبة -->
         <div class="modal-overlay" id="gameOverModal">
             <div class="modal-box">
-                <h2 class="modal-title" id="gameOverTitle">💥 انفجر الصاروخ!</h2>
-                <p class="modal-subtitle" id="gameOverReason">اصطدمت بحجر فضائي مدمر!</p>
-                <div style="font-size: 18px; margin: 15px 0; color: #fbbf24;">
-                    مجموع نقاطك: <span id="finalScore">0</span> ⭐
+                <h2 class="modal-title">💥 انتهت الجولة!</h2>
+                <p class="modal-subtitle">تحطمت المركبة بسبب الحجارة الفضائية</p>
+                <div style="font-size: 16px; margin: 10px 0; color: #fbbf24;">
+                    رصيد نجومك المحفوظ: <span id="finalScore">0</span> ⭐
                 </div>
-                <button class="restart-btn" onclick="restartGame()">🔄 العب مرة أخرى</button>
+                <div style="font-size: 13px; color: #38bdf8;">
+                    أعلى مرحلة وصلت لها: المرحلة <span id="bestLevelDisplay">1</span>
+                </div>
+                <button class="restart-btn" onclick="restartGame()">🔄 جولة جديدة (بنفس نجومك وترقياتك)</button>
             </div>
         </div>
     </div>
@@ -304,7 +333,7 @@
     <!-- أزرار التحكم -->
     <div class="controls-bar">
         <button class="arrow-btn" id="btnRight">▶</button>
-        <span class="controls-hint">أزرار التحكم 🎮 أو المس الشاشة</span>
+        <span class="controls-hint">حرك بالأسهم أو المس الشاشة</span>
         <button class="arrow-btn" id="btnLeft">◀</button>
     </div>
 
@@ -313,25 +342,24 @@
         <button class="action-btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 الصوت</button>
         <button class="action-btn" id="pauseBtn" onclick="togglePause()">⏸️ إيقاف</button>
         <button class="action-btn" onclick="changeBackground()">🌌 الخلفية</button>
-        <button class="action-btn" onclick="openUpgradeMenu()">🛠️ الترقيات</button>
-        <button class="action-btn btn-upgrade" onclick="openUpgradeMenu()">🚀 تطوير الصاروخ</button>
-        <button class="action-btn" onclick="toggleFullScreen()">⛶ ملء الشاشة</button>
+        <button class="action-btn btn-upgrade" onclick="openUpgradeMenu()">🛠️ الترقيات</button>
+        <button class="action-btn btn-char" id="charBtn" onclick="toggleCharacter()">🌙 القمر</button>
+        <button class="action-btn" onclick="resetProgress()">🗑️ تصفير</button>
     </div>
 
     <script>
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
+        const gameContainer = document.getElementById('gameContainer');
 
-        // ضبط أبعاد الكانفاس
         function resizeCanvas() {
-            const container = document.getElementById('gameContainer');
-            canvas.width = container.clientWidth;
-            canvas.height = container.clientHeight;
+            canvas.width = gameContainer.clientWidth;
+            canvas.height = gameContainer.clientHeight;
         }
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
-        // نظام الصوت المدمج (Web Audio API)
+        // نظام الصوت المدمج
         let soundEnabled = true;
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -351,51 +379,75 @@
             } catch(e) {}
         }
 
-        function playStarSound() { playTone(600 + Math.random()*200, 'sine', 0.15, 0.1); }
-        function playUpgradeSound() { playTone(400, 'triangle', 0.1); setTimeout(() => playTone(800, 'triangle', 0.2), 100); }
+        function playStarSound() { playTone(650 + Math.random()*200, 'sine', 0.15, 0.1); }
+        function playUpgradeSound() { playTone(450, 'triangle', 0.1); setTimeout(() => playTone(850, 'triangle', 0.2), 100); }
+        function playHitSound() { playTone(140, 'sawtooth', 0.3, 0.25); }
         function playExplosionSound() {
             playTone(100, 'sawtooth', 0.5, 0.3);
             playTone(60, 'square', 0.6, 0.3);
         }
 
-        // متغيرات اللعبة الأساسية
-        let score = 0;
+        // تحميل البيانات المحفوظة
+        let savedData = JSON.parse(localStorage.getItem('starCatcherSave')) || {
+            score: 0,
+            bestLevel: 1,
+            character: 'moon', // القمر هو الافتراضي!
+            upgrades: {
+                magnet: { level: 0, cost: 300, max: 5 },
+                aura: { level: 0, cost: 400, max: 5 },
+                luck: { level: 0, cost: 350, max: 5 },
+                multi: { level: 0, cost: 300, max: 5 },
+                shield: { active: false, cost: 250 }
+            }
+        };
+
+        let score = savedData.score;
+        let bestLevel = savedData.bestLevel;
+        let currentCharacter = savedData.character; // 'moon' أو 'rocket'
+        let upgrades = savedData.upgrades;
+
         let level = 1;
+        let lives = 3;
+        let invulnerableTimer = 0; // حماية مؤقتة بعد الاصطدام
         let timeLeft = 60;
         let isPaused = false;
         let isGameOver = false;
         let bgIndex = 0;
+
         const backgrounds = [
             'radial-gradient(circle at center, #111827 0%, #050811 100%)',
             'radial-gradient(circle at center, #1e1b4b 0%, #090d16 100%)',
             'radial-gradient(circle at center, #31102f 0%, #09050d 100%)'
         ];
 
-        // بيانات الترقيات
-        let upgrades = {
-            magnet: { level: 0, cost: 300, max: 5 },
-            aura: { level: 0, cost: 400, max: 5 },
-            luck: { level: 0, cost: 350, max: 5 },
-            multi: { level: 0, cost: 300, max: 5 },
-            shield: { active: false, cost: 250 }
-        };
+        function saveGame() {
+            localStorage.setItem('starCatcherSave', JSON.stringify({
+                score: score,
+                bestLevel: Math.max(bestLevel, level),
+                character: currentCharacter,
+                upgrades: upgrades
+            }));
+        }
 
-        // الصاروخ
-        const rocket = {
+        // تحديث الواجهة عند البدء
+        document.getElementById('scoreDisplay').innerText = score;
+        document.getElementById('charBtn').innerText = currentCharacter === 'moon' ? '🌙 القمر' : '🚀 الصاروخ';
+
+        // اللاعب
+        const player = {
             x: canvas.width / 2,
             y: canvas.height - 70,
-            width: 36,
-            height: 50,
-            speed: 7,
-            targetX: null
+            speed: 7.5,
+            targetX: null,
+            tilt: 0 // ميلان الحركة
         };
 
         let stars = [];
         let rocks = [];
-        let particles = []; // للانفجارات
+        let particles = [];
+        let trailParticles = []; // غبار النجوم خلف القمر
         let bgStars = [];
 
-        // نجوم الخلفية الثابتة
         for (let i = 0; i < 40; i++) {
             bgStars.push({
                 x: Math.random() * canvas.width,
@@ -405,33 +457,32 @@
             });
         }
 
-        // التحكم باللمس والأزرار
+        // التحكم
         let moveLeft = false;
         let moveRight = false;
 
-        document.getElementById('btnLeft').addEventListener('touchstart', (e) => { e.preventDefault(); moveLeft = true; rocket.targetX = null; });
+        document.getElementById('btnLeft').addEventListener('touchstart', (e) => { e.preventDefault(); moveLeft = true; player.targetX = null; });
         document.getElementById('btnLeft').addEventListener('touchend', () => moveLeft = false);
-        document.getElementById('btnLeft').addEventListener('mousedown', () => { moveLeft = true; rocket.targetX = null; });
+        document.getElementById('btnLeft').addEventListener('mousedown', () => { moveLeft = true; player.targetX = null; });
         document.getElementById('btnLeft').addEventListener('mouseup', () => moveLeft = false);
 
-        document.getElementById('btnRight').addEventListener('touchstart', (e) => { e.preventDefault(); moveRight = true; rocket.targetX = null; });
+        document.getElementById('btnRight').addEventListener('touchstart', (e) => { e.preventDefault(); moveRight = true; player.targetX = null; });
         document.getElementById('btnRight').addEventListener('touchend', () => moveRight = false);
-        document.getElementById('btnRight').addEventListener('mousedown', () => { moveRight = true; rocket.targetX = null; });
+        document.getElementById('btnRight').addEventListener('mousedown', () => { moveRight = true; player.targetX = null; });
         document.getElementById('btnRight').addEventListener('mouseup', () => moveRight = false);
 
-        // اللمس المباشر على الشاشة لتحريك الصاروخ بسلاسة
         canvas.addEventListener('touchmove', (e) => {
             if (isPaused || isGameOver) return;
             const rect = canvas.getBoundingClientRect();
-            rocket.targetX = e.touches[0].clientX - rect.left;
+            player.targetX = e.touches[0].clientX - rect.left;
         });
         canvas.addEventListener('touchstart', (e) => {
             if (isPaused || isGameOver) return;
             const rect = canvas.getBoundingClientRect();
-            rocket.targetX = e.touches[0].clientX - rect.left;
+            player.targetX = e.touches[0].clientX - rect.left;
         });
 
-        // حل مشكلة زر الرجوع في الهاتف
+        // نافذة الترقيات وزر X
         function openUpgradeMenu() {
             isPaused = true;
             updateUpgradeUI();
@@ -444,7 +495,7 @@
             isPaused = false;
         }
 
-        window.addEventListener('popstate', (event) => {
+        window.addEventListener('popstate', () => {
             const modal = document.getElementById('upgradeModal');
             if (modal.style.display === 'flex') {
                 modal.style.display = 'none';
@@ -452,7 +503,13 @@
             }
         });
 
-        // نظام الترقيات
+        function updateLivesUI() {
+            let hearts = '';
+            for (let i = 0; i < lives; i++) hearts += '❤️';
+            for (let i = lives; i < 3; i++) hearts += '🖤';
+            document.getElementById('livesDisplay').innerText = hearts;
+        }
+
         function updateUpgradeUI() {
             document.getElementById('lvlMagnet').innerText = upgrades.magnet.level;
             document.getElementById('btnMagnet').innerText = upgrades.magnet.level >= 5 ? 'مكتمل' : `ترقية ${upgrades.magnet.cost} ⭐`;
@@ -473,6 +530,9 @@
             document.getElementById('shieldStatus').innerText = upgrades.shield.active ? 'مفعل ✅' : 'غير مفعل';
             document.getElementById('btnShield').innerText = upgrades.shield.active ? 'جاهز' : `شراء ${upgrades.shield.cost} ⭐`;
             document.getElementById('btnShield').disabled = score < upgrades.shield.cost || upgrades.shield.active;
+
+            document.getElementById('btnHeart').innerText = lives >= 3 ? 'ممتلئ' : 'شراء 200 ⭐';
+            document.getElementById('btnHeart').disabled = score < 200 || lives >= 3;
         }
 
         function buyUpgrade(type) {
@@ -480,6 +540,13 @@
                 if (score >= upgrades.shield.cost && !upgrades.shield.active) {
                     score -= upgrades.shield.cost;
                     upgrades.shield.active = true;
+                    playUpgradeSound();
+                }
+            } else if (type === 'heart') {
+                if (score >= 200 && lives < 3) {
+                    score -= 200;
+                    lives++;
+                    updateLivesUI();
                     playUpgradeSound();
                 }
             } else {
@@ -492,38 +559,38 @@
                 }
             }
             document.getElementById('scoreDisplay').innerText = score;
+            saveGame();
             updateUpgradeUI();
         }
 
-        // مؤقت اللعبة والمراحل
+        // مؤقت المراحل
         setInterval(() => {
             if (!isPaused && !isGameOver) {
                 timeLeft--;
                 document.getElementById('timeDisplay').innerText = timeLeft;
                 if (timeLeft <= 0) {
-                    // الانتقال للمرحلة التالية وزيادة الحماس!
                     level++;
                     timeLeft = 60;
                     document.getElementById('levelDisplay').innerText = level;
+                    saveGame();
                     playUpgradeSound();
                 }
             }
         }, 1000);
 
-        // إنشاء النجوم
         function spawnStar() {
             const rand = Math.random();
             const luckBonus = upgrades.luck.level * 0.05;
-            let type = 'gold'; // 10 نقاط
+            let type = 'gold';
             let color = '#fbbf24';
             let points = 10;
 
             if (rand < 0.08 + luckBonus) {
-                type = 'rainbow'; // 50 نقطة
+                type = 'rainbow';
                 color = '#c084fc';
                 points = 50;
             } else if (rand < 0.30 + luckBonus) {
-                type = 'blue'; // 25 نقطة
+                type = 'blue';
                 color = '#38bdf8';
                 points = 25;
             }
@@ -534,32 +601,29 @@
                 radius: type === 'rainbow' ? 14 : 11,
                 speed: (Math.random() * 2 + 2) + (level * 0.3),
                 color: color,
-                points: points,
-                type: type
+                points: points
             });
         }
 
-        // إنشاء الحجارة الفضائية (النيازك)
         function spawnRock() {
-            const radius = Math.random() * 12 + 16; // حجم الحجر
+            const radius = Math.random() * 11 + 15;
             rocks.push({
                 x: Math.random() * (canvas.width - radius * 2) + radius,
                 y: -30,
                 radius: radius,
-                speed: (Math.random() * 2 + 2.5) + (level * 0.5), // تزداد سرعتها مع المراحل
+                speed: (Math.random() * 2 + 2.5) + (level * 0.45),
                 angle: 0,
                 spin: (Math.random() - 0.5) * 0.1
             });
         }
 
-        // إنشاء جزيئات الانفجار
         function createExplosion(x, y, color) {
-            for (let i = 0; i < 35; i++) {
+            for (let i = 0; i < 30; i++) {
                 particles.push({
                     x: x,
                     y: y,
-                    vx: (Math.random() - 0.5) * 10,
-                    vy: (Math.random() - 0.5) * 10,
+                    vx: (Math.random() - 0.5) * 9,
+                    vy: (Math.random() - 0.5) * 9,
                     radius: Math.random() * 4 + 2,
                     color: i % 2 === 0 ? '#ef4444' : color,
                     alpha: 1
@@ -567,66 +631,93 @@
             }
         }
 
-        // رسم الصاروخ
-        function drawRocket() {
-            ctx.save();
-            ctx.translate(rocket.x, rocket.y);
+        function shakeScreen() {
+            gameContainer.style.transform = 'translate(6px, 4px)';
+            setTimeout(() => gameContainer.style.transform = 'translate(-6px, -4px)', 50);
+            setTimeout(() => gameContainer.style.transform = 'translate(4px, -4px)', 100);
+            setTimeout(() => gameContainer.style.transform = 'translate(0, 0)', 150);
+        }
 
-            // هالة الالتقاط
-            const auraRadius = 40 + (upgrades.aura.level * 12);
+        // رسم الشخصية (الهلال السحري أو الصاروخ)
+        function drawPlayer() {
+            // وميض أثناء الحماية المؤقتة
+            if (invulnerableTimer > 0 && Math.floor(Date.now() / 100) % 2 === 0) return;
+
+            ctx.save();
+            ctx.translate(player.x, player.y);
+
+            // هالة الالتقاط والدرع
+            const auraRadius = 42 + (upgrades.aura.level * 12);
             ctx.beginPath();
             ctx.arc(0, 0, auraRadius, 0, Math.PI * 2);
-            ctx.strokeStyle = upgrades.shield.active ? 'rgba(16, 185, 129, 0.6)' : 'rgba(56, 189, 248, 0.25)';
+            ctx.strokeStyle = upgrades.shield.active ? 'rgba(16, 185, 129, 0.75)' : 'rgba(251, 191, 36, 0.2)';
             ctx.lineWidth = upgrades.shield.active ? 3 : 1.5;
             ctx.stroke();
 
-            // لهب الصاروخ
-            ctx.beginPath();
-            ctx.moveTo(-8, 22);
-            ctx.lineTo(0, 35 + Math.random() * 10);
-            ctx.lineTo(8, 22);
-            ctx.fillStyle = '#38bdf8';
-            ctx.fill();
+            ctx.rotate(player.tilt);
 
-            // جسم الصاروخ
-            ctx.beginPath();
-            ctx.moveTo(0, -25);
-            ctx.lineTo(15, 15);
-            ctx.lineTo(15, 22);
-            ctx.lineTo(-15, 22);
-            ctx.lineTo(-15, 15);
-            ctx.closePath();
-            ctx.fillStyle = '#f8fafc';
-            ctx.fill();
+            if (currentCharacter === 'moon') {
+                // رسم الهلال الذهبي السحري المتوهج 🌙
+                ctx.shadowColor = '#fbbf24';
+                ctx.shadowBlur = 18;
+                ctx.fillStyle = '#fde047';
 
-            // مقدمة الصاروخ الحمراء
-            ctx.beginPath();
-            ctx.moveTo(0, -25);
-            ctx.lineTo(8, -8);
-            ctx.lineTo(-8, -8);
-            ctx.closePath();
-            ctx.fillStyle = '#ef4444';
-            ctx.fill();
+                ctx.beginPath();
+                // القوس الخارجي للهلال (مفتوح للأعلى ليحضن النجوم!)
+                ctx.arc(0, -5, 24, 0.15 * Math.PI, 0.85 * Math.PI, false);
+                // القوس الداخلي للهلال
+                ctx.arc(0, -13, 20, 0.82 * Math.PI, 0.18 * Math.PI, true);
+                ctx.closePath();
+                ctx.fill();
 
-            // أجنحة الصاروخ
-            ctx.fillStyle = '#ef4444';
-            ctx.fillRect(-20, 10, 5, 12);
-            ctx.fillRect(15, 10, 5, 12);
+                // لمعة داخلية بيضاء للهلال
+                ctx.fillStyle = '#fef9c3';
+                ctx.beginPath();
+                ctx.arc(0, 12, 3, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                // رسم الصاروخ 🚀
+                ctx.beginPath();
+                ctx.moveTo(-8, 22);
+                ctx.lineTo(0, 35 + Math.random() * 10);
+                ctx.lineTo(8, 22);
+                ctx.fillStyle = '#38bdf8';
+                ctx.fill();
 
-            // نافذة الصاروخ
-            ctx.beginPath();
-            ctx.arc(0, 2, 6, 0, Math.PI * 2);
-            ctx.fillStyle = '#0284c7';
-            ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(0, -25);
+                ctx.lineTo(15, 15);
+                ctx.lineTo(15, 22);
+                ctx.lineTo(-15, 22);
+                ctx.lineTo(-15, 15);
+                ctx.closePath();
+                ctx.fillStyle = '#f8fafc';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(0, -25);
+                ctx.lineTo(8, -8);
+                ctx.lineTo(-8, -8);
+                ctx.closePath();
+                ctx.fillStyle = '#ef4444';
+                ctx.fill();
+
+                ctx.fillStyle = '#ef4444';
+                ctx.fillRect(-20, 10, 5, 12);
+                ctx.fillRect(15, 10, 5, 12);
+
+                ctx.beginPath();
+                ctx.arc(0, 2, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#0284c7';
+                ctx.fill();
+            }
 
             ctx.restore();
         }
 
-        // رسم النجمة
         function drawStar(cx, cy, spikes, outerRadius, innerRadius, color) {
             let rot = Math.PI / 2 * 3;
-            let x = cx;
-            let y = cy;
+            let x = cx, y = cy;
             let step = Math.PI / spikes;
 
             ctx.save();
@@ -652,7 +743,6 @@
             ctx.restore();
         }
 
-        // رسم الحجر الفضائي
         function drawRock(rock) {
             ctx.save();
             ctx.translate(rock.x, rock.y);
@@ -671,11 +761,10 @@
             ctx.closePath();
             ctx.fillStyle = '#475569';
             ctx.fill();
-            ctx.strokeStyle = '#ef4444'; // إطار تحذيري أحمر
+            ctx.strokeStyle = '#ef4444';
             ctx.lineWidth = 2;
             ctx.stroke();
 
-            // فوهات داخل الحجر
             ctx.beginPath();
             ctx.arc(-rock.radius*0.3, -rock.radius*0.2, rock.radius*0.2, 0, Math.PI*2);
             ctx.arc(rock.radius*0.3, rock.radius*0.3, rock.radius*0.15, 0, Math.PI*2);
@@ -685,11 +774,11 @@
             ctx.restore();
         }
 
-        // الحلقة الرئيسية للعبة
+        // الحلقة الرئيسية
         function gameLoop() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // رسم نجوم الخلفية
+            // نجوم الخلفية
             ctx.fillStyle = '#ffffff';
             bgStars.forEach(s => {
                 if (!isPaused && !isGameOver) s.y += s.speed;
@@ -698,26 +787,54 @@
             });
 
             if (!isPaused && !isGameOver) {
-                // حركة الصاروخ
-                if (moveLeft) rocket.x -= rocket.speed;
-                if (moveRight) rocket.x += rocket.speed;
-                if (rocket.targetX !== null) {
-                    const dx = rocket.targetX - rocket.x;
-                    rocket.x += dx * 0.2;
+                if (invulnerableTimer > 0) invulnerableTimer--;
+
+                let prevX = player.x;
+                if (moveLeft) player.x -= player.speed;
+                if (moveRight) player.x += player.speed;
+                if (player.targetX !== null) {
+                    const dx = player.targetX - player.x;
+                    player.x += dx * 0.22;
                 }
 
-                // حدود الشاشة للصاروخ
-                if (rocket.x < 25) rocket.x = 25;
-                if (rocket.x > canvas.width - 25) rocket.x = canvas.width - 25;
+                // حساب زاوية الميلان حسب سرعة الحركة
+                let velocityX = player.x - prevX;
+                player.tilt = velocityX * 0.03;
 
-                // توليد النجوم والحجارة
-                if (Math.random() < 0.04) spawnStar();
-                // نسبة ظهور الحجارة تزيد مع المرحلة لزيادة الحماس
+                // إضافة غبار نجوم خلف القمر أثناء الحركة
+                if (currentCharacter === 'moon' && Math.abs(velocityX) > 0.5 && Math.random() < 0.6) {
+                    trailParticles.push({
+                        x: player.x + (Math.random() - 0.5) * 20,
+                        y: player.y + 15,
+                        size: Math.random() * 3 + 1,
+                        alpha: 0.9
+                    });
+                }
+
+                if (player.x < 25) player.x = 25;
+                if (player.x > canvas.width - 25) player.x = canvas.width - 25;
+
+                if (Math.random() < 0.045) spawnStar();
                 if (Math.random() < 0.015 + (level * 0.005)) spawnRock();
             }
 
-            // تحديث ورسم النجوم
-            const catchRadius = 40 + (upgrades.aura.level * 12);
+            // رسم غبار النجوم خلف القمر
+            for (let i = trailParticles.length - 1; i >= 0; i--) {
+                let tp = trailParticles[i];
+                tp.y += 1.5;
+                tp.alpha -= 0.03;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, tp.alpha);
+                ctx.fillStyle = '#fde047';
+                ctx.beginPath();
+                ctx.arc(tp.x, tp.y, tp.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+                if (tp.alpha <= 0) trailParticles.splice(i, 1);
+            }
+
+            // النجوم
+            const catchRadius = 42 + (upgrades.aura.level * 12);
             const magnetRange = upgrades.magnet.level * 55;
 
             for (let i = stars.length - 1; i >= 0; i--) {
@@ -725,18 +842,17 @@
                 if (!isPaused && !isGameOver) {
                     s.y += s.speed;
 
-                    // تأثير المغناطيس
-                    const dist = Math.hypot(rocket.x - s.x, rocket.y - s.y);
+                    const dist = Math.hypot(player.x - s.x, player.y - s.y);
                     if (magnetRange > 0 && dist < magnetRange) {
-                        s.x += (rocket.x - s.x) * 0.08;
-                        s.y += (rocket.y - s.y) * 0.08;
+                        s.x += (player.x - s.x) * 0.08;
+                        s.y += (player.y - s.y) * 0.08;
                     }
 
-                    // التقاط النجمة
                     if (dist < catchRadius) {
                         const multiplier = 1 + (upgrades.multi.level * 0.5);
                         score += Math.floor(s.points * multiplier);
                         document.getElementById('scoreDisplay').innerText = score;
+                        saveGame();
                         playStarSound();
                         stars.splice(i, 1);
                         continue;
@@ -747,32 +863,44 @@
                 if (s.y > canvas.height + 20) stars.splice(i, 1);
             }
 
-            // تحديث ورسم الحجارة
+            // الحجارة
             for (let i = rocks.length - 1; i >= 0; i--) {
                 let r = rocks[i];
                 if (!isPaused && !isGameOver) {
                     r.y += r.speed;
                     r.angle += r.spin;
 
-                    // فحص الاصطدام مع الصاروخ
-                    const dist = Math.hypot(rocket.x - r.x, rocket.y - r.y);
-                    if (dist < r.radius + 18) { // 18 هو نصف قطر جسم الصاروخ
+                    const dist = Math.hypot(player.x - r.x, player.y - r.y);
+                    if (dist < r.radius + 17) {
                         if (upgrades.shield.active) {
-                            // الدرع يحمي الصاروخ ويفجر الحجر!
                             upgrades.shield.active = false;
+                            saveGame();
                             createExplosion(r.x, r.y, '#10b981');
                             playExplosionSound();
                             rocks.splice(i, 1);
                             continue;
-                        } else {
-                            // انفجار الصاروخ ونهاية اللعبة
-                            createExplosion(rocket.x, rocket.y, '#fbbf24');
-                            playExplosionSound();
-                            isGameOver = true;
-                            setTimeout(() => {
-                                document.getElementById('finalScore').innerText = score;
-                                document.getElementById('gameOverModal').style.display = 'flex';
-                            }, 600);
+                        } else if (invulnerableTimer === 0) {
+                            lives--;
+                            updateLivesUI();
+                            shakeScreen();
+                            createExplosion(r.x, r.y, '#ef4444');
+                            rocks.splice(i, 1);
+
+                            if (lives <= 0) {
+                                createExplosion(player.x, player.y, '#fbbf24');
+                                playExplosionSound();
+                                isGameOver = true;
+                                saveGame();
+                                setTimeout(() => {
+                                    document.getElementById('finalScore').innerText = score;
+                                    document.getElementById('bestLevelDisplay').innerText = Math.max(bestLevel, level);
+                                    document.getElementById('gameOverModal').style.display = 'flex';
+                                }, 600);
+                            } else {
+                                playHitSound();
+                                invulnerableTimer = 100; // حماية مؤقتة حوالي ثانيتين
+                            }
+                            continue;
                         }
                     }
                 }
@@ -781,12 +909,9 @@
                 if (r.y > canvas.height + 40) rocks.splice(i, 1);
             }
 
-            // رسم الصاروخ إذا لم ينفجر
-            if (!isGameOver) {
-                drawRocket();
-            }
+            if (!isGameOver) drawPlayer();
 
-            // تحديث ورسم جزيئات الانفجار
+            // جزيئات الانفجار
             for (let i = particles.length - 1; i >= 0; i--) {
                 let p = particles[i];
                 p.x += p.vx;
@@ -805,7 +930,7 @@
             requestAnimationFrame(gameLoop);
         }
 
-        // وظائف الأزرار الإضافية
+        // الوظائف الإضافية
         function toggleSound() {
             soundEnabled = !soundEnabled;
             document.getElementById('soundBtn').innerText = soundEnabled ? '🔊 الصوت' : '🔇 صامت';
@@ -819,36 +944,43 @@
 
         function changeBackground() {
             bgIndex = (bgIndex + 1) % backgrounds.length;
-            document.getElementById('gameContainer').style.background = backgrounds[bgIndex];
+            gameContainer.style.background = backgrounds[bgIndex];
         }
 
-        function toggleFullScreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(() => {});
-            } else {
-                document.exitFullscreen().catch(() => {});
+        function toggleCharacter() {
+            currentCharacter = currentCharacter === 'moon' ? 'rocket' : 'moon';
+            document.getElementById('charBtn').innerText = currentCharacter === 'moon' ? '🌙 القمر' : '🚀 الصاروخ';
+            saveGame();
+            playUpgradeSound();
+        }
+
+        function resetProgress() {
+            if (confirm('هل أنت متأكد أنك تريد تصفير النقاط والترقيات والبدء من الصفر؟')) {
+                localStorage.removeItem('starCatcherSave');
+                location.reload();
             }
         }
 
         function restartGame() {
-            score = 0;
             level = 1;
+            lives = 3;
+            invulnerableTimer = 0;
             timeLeft = 60;
             stars = [];
             rocks = [];
             particles = [];
+            trailParticles = [];
             isGameOver = false;
             isPaused = false;
-            rocket.x = canvas.width / 2;
-            rocket.targetX = null;
+            player.x = canvas.width / 2;
+            player.targetX = null;
             
-            document.getElementById('scoreDisplay').innerText = score;
+            updateLivesUI();
             document.getElementById('levelDisplay').innerText = level;
             document.getElementById('timeDisplay').innerText = timeLeft;
             document.getElementById('gameOverModal').style.display = 'none';
         }
 
-        // بدء اللعبة
         gameLoop();
     </script>
 </body>
