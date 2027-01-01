@@ -8,7 +8,7 @@
     <link rel="icon" type="image/jpeg" href="image_9279c73e.jpg">
     <link rel="apple-touch-icon" href="image_9279c73e.jpg">
     <meta property="og:title" content="صائد النجوم - ألعاب أون لاين مجانية">
-    <meta property="og:description" content="العب 6 ألعاب مجانية مباشرة من متصفحك بدون تحميل! تحدى رفقاتك وحقق الأرقام القياسية.">
+    <meta property="og:description" content="العب 5 ألعاب مجانية مباشرة من متصفحك بدون تحميل! تحدى رفقاتك وحقق الأرقام القياسية.">
     <meta name="theme-color" content="#0c0d10">
     <style>
         :root {
@@ -44,19 +44,20 @@
         .v-item small { display: block; font-size: 11px; color: var(--text-muted); }
         .v-item strong { font-size: 15px; color: #34d399; }
 
-        .score-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px; }
+        .score-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px; }
         .score-cell { text-align: center; background: var(--bg-card); padding: 8px 4px; border-radius: 10px; border: 1px solid var(--border-color); }
+        .score-cell.full-span { grid-column: span 2; }
         .score-cell small { display: block; color: var(--text-muted); font-size: 10.5px; }
         .score-cell strong { font-size: 15px; color: var(--gold-light); }
         .score-cell strong.green-txt { color: #34d399; }
         .score-cell strong.blue-txt { color: #38bdf8; }
         .score-cell strong.red-txt { color: #f87171; }
         .score-cell strong.purple-txt { color: #c084fc; }
-        .score-cell strong.teal-txt { color: #2dd4bf; }
 
         .section-heading { font-size: 18px; font-weight: bold; color: var(--gold-light); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
         .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 22px; }
         .game-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: 0.2s; }
+        .game-card.full-card { grid-column: span 2; }
         .game-card:hover { border-color: var(--gold); transform: translateY(-3px); }
         .badge-new { position: absolute; top: 10px; right: 10px; background: #ef4444; color: #fff; font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 20px; z-index: 2; }
         .card-top { height: 108px; display: flex; align-items: center; justify-content: center; font-size: 46px; }
@@ -65,7 +66,6 @@
         .bg-xo { background: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 100%); }
         .bg-race { background: linear-gradient(180deg, #7f1d1d 0%, #b91c1c 100%); }
         .bg-stack { background: linear-gradient(180deg, #4c1d95 0%, #7c3aed 100%); }
-        .bg-snake { background: linear-gradient(180deg, #065f46 0%, #0d9488 100%); }
         .float-anim { animation: hoverAnim 2.5s ease-in-out infinite; display: inline-block; }
         @keyframes hoverAnim { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
         .card-content { padding: 13px 10px; text-align: center; }
@@ -76,7 +76,6 @@
         .play-link.blue { background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%); color: #082f49; }
         .play-link.red { background: linear-gradient(90deg, #f87171 0%, #dc2626 100%); color: #fff; }
         .play-link.purple { background: linear-gradient(90deg, #c084fc 0%, #9333ea 100%); color: #fff; }
-        .play-link.teal { background: linear-gradient(90deg, #2dd4bf 0%, #0d9488 100%); color: #042f2e; }
 
         .ad-container {
             background: var(--bg-card);
@@ -118,7 +117,7 @@
 
     <div class="wrapper">
         <div class="hero-box">
-            <div class="hero-tag" data-key="heroTag">⚡ 6 ألعاب متصفح فورية بدون تحميل</div>
+            <div class="hero-tag" data-key="heroTag">⚡ 5 ألعاب متصفح فورية بدون تحميل</div>
             <h1 data-key="heroTitle">العب، حقق الأرقام، <span>وتحدّى رفقاتك</span></h1>
             <p data-key="heroDesc">كل لعبة إلها رصيدها وتحدياتها الخاصة! اختار لعبتك المفضلة وابدأ اللعب فوراً عالموبايل أو الكمبيوتر.</p>
 
@@ -151,18 +150,14 @@
                     <small data-key="raceBestLabel">سباق النجوم</small>
                     <strong class="red-txt" id="raceScore">0 🏎️</strong>
                 </div>
-                <div class="score-cell">
+                <div class="score-cell full-span">
                     <small data-key="stackBestLabel">برج المكعبات</small>
                     <strong class="purple-txt" id="stackScore">0 🏗️</strong>
-                </div>
-                <div class="score-cell">
-                    <small data-key="snakeBestLabel">الثعبان النيون</small>
-                    <strong class="teal-txt" id="snakeScore">0 🐍</strong>
                 </div>
             </div>
         </div>
 
-        <div class="section-heading" data-key="gamesHeading">🎮 اختر لعبتك المفضلة (6 ألعاب)</div>
+        <div class="section-heading" data-key="gamesHeading">🎮 اختر لعبتك المفضلة (5 ألعاب)</div>
         <div class="games-grid">
             <div class="game-card">
                 <div class="card-top bg-space">
@@ -208,7 +203,8 @@
                 </div>
             </div>
 
-            <div class="game-card">
+            <div class="game-card full-card">
+                <span class="badge-new" data-key="newBadge">جديد 🔥</span>
                 <div class="card-top bg-stack">
                     <span class="float-anim" style="animation-delay: 1.2s;">🏗️🧱</span>
                 </div>
@@ -216,18 +212,6 @@
                     <div class="card-title" data-key="g5Title">برج المكعبات</div>
                     <div class="card-desc" data-key="g5Desc">أسقط المكعبات بدقة وابنِ أعلى ناطحة سحاب 🏙️</div>
                     <a href="stack.html" class="play-link purple" data-key="playBtn5">▶ العب الآن</a>
-                </div>
-            </div>
-
-            <div class="game-card">
-                <span class="badge-new" data-key="newBadge">جديد 🔥</span>
-                <div class="card-top bg-snake">
-                    <span class="float-anim" style="animation-delay: 1.5s;">🐍✨</span>
-                </div>
-                <div class="card-content">
-                    <div class="card-title" data-key="g6Title">الثعبان النيون</div>
-                    <div class="card-desc" data-key="g6Desc">التهم النجوم المضيئة وحقّق أطول ثعبان بدون اصطدام 🌟</div>
-                    <a href="snake.html" class="play-link teal" data-key="playBtn6">▶ العب الآن</a>
                 </div>
             </div>
         </div>
@@ -248,7 +232,7 @@
             <ul class="steps-list">
                 <li>
                     <span class="step-num">1</span>
-                    <span data-key="step1">حفظ تلقائي ومستقل لإنجازاتك ونقاطك في كل لعبة من الألعاب الستة على حدة.</span>
+                    <span data-key="step1">حفظ تلقائي ومستقل لإنجازاتك ونقاطك في كل لعبة من الألعاب الخمسة على حدة.</span>
                 </li>
                 <li>
                     <span class="step-num">2</span>
@@ -266,13 +250,11 @@
     </div>
 
     <script>
-        // عدّاد الزيارات الشخصية على جهاز المستخدم
         let myVisits = parseInt(localStorage.getItem('starHunterMyVisits')) || 0;
         myVisits++;
         localStorage.setItem('starHunterMyVisits', myVisits);
         document.getElementById('myVisitsVal').innerText = myVisits;
 
-        // عدّاد الزوار العالمي الحقيقي للموقع (يعمل عبر API مجاني بدون قاعدة بيانات)
         async function loadGlobalVisitors() {
             const navEl = document.getElementById('navVisitorCount');
             const totalEl = document.getElementById('totalVisitsVal');
@@ -292,7 +274,6 @@
         }
         loadGlobalVisitors();
 
-        // تحميل نقاط كل لعبة
         const saved = JSON.parse(localStorage.getItem('starCatcherSaveV2')) || JSON.parse(localStorage.getItem('starCatcherSave'));
         if (saved) document.getElementById('homeScore').innerText = (saved.score || 0) + ' ⭐';
 
@@ -308,15 +289,12 @@
         const stackBest = parseInt(localStorage.getItem('stackBestV1')) || 0;
         document.getElementById('stackScore').innerText = stackBest + ' 🏗️';
 
-        const snakeBest = parseInt(localStorage.getItem('snakeBestV1')) || 0;
-        document.getElementById('snakeScore').innerText = snakeBest + ' 🐍';
-
         const translations = {
             ar: {
                 brandName: "صائد النجوم",
                 visitorsNav: "الزوار:",
                 langBtn: "🌐 English",
-                heroTag: "⚡ 6 ألعاب متصفح فورية بدون تحميل",
+                heroTag: "⚡ 5 ألعاب متصفح فورية بدون تحميل",
                 heroTitle: "العب، حقق الأرقام، <span>وتحدّى رفقاتك</span>",
                 heroDesc: "كل لعبة إلها رصيدها وتحدياتها الخاصة! اختار لعبتك المفضلة وابدأ اللعب فوراً عالموبايل أو الكمبيوتر.",
                 totalVisitsLabel: "👥 إجمالي زيارات المنصة",
@@ -326,8 +304,7 @@
                 xoWinsLabel: "إكس أو",
                 raceBestLabel: "سباق النجوم",
                 stackBestLabel: "برج المكعبات",
-                snakeBestLabel: "الثعبان النيون",
-                gamesHeading: "🎮 اختر لعبتك المفضلة (6 ألعاب)",
+                gamesHeading: "🎮 اختر لعبتك المفضلة (5 ألعاب)",
                 g1Title: "صائد النجوم",
                 g1Desc: "اجمع النجوم بالسلة واهرب من النيازك النارية ☄️",
                 g2Title: "ضربة حرة",
@@ -338,18 +315,15 @@
                 g4Desc: "تجاوز السيارات واجمع العملات بأقصى سرعة 🏁",
                 g5Title: "برج المكعبات",
                 g5Desc: "أسقط المكعبات بدقة وابنِ أعلى ناطحة سحاب 🏙️",
-                g6Title: "الثعبان النيون",
-                g6Desc: "التهم النجوم المضيئة وحقّق أطول ثعبان بدون اصطدام 🌟",
                 newBadge: "جديد 🔥",
                 playBtn: "▶ العب الآن",
                 playBtn2: "▶ العب الآن",
                 playBtn3: "▶ العب الآن",
                 playBtn4: "▶ العب الآن",
                 playBtn5: "▶ العب الآن",
-                playBtn6: "▶ العب الآن",
                 adLabel: "مساحة إعلانية",
                 howToTitle: "💡 مميزات منصة صائد النجوم",
-                step1: "حفظ تلقائي ومستقل لإنجازاتك ونقاطك في كل لعبة من الألعاب الستة على حدة.",
+                step1: "حفظ تلقائي ومستقل لإنجازاتك ونقاطك في كل لعبة من الألعاب الخمسة على حدة.",
                 step2: "متجر متكامل للمركبات الفضائية والخلفيات والترقيات داخل لعبة صائد النجوم.",
                 step3: "كل الألعاب شغالة مباشرة عالهاتف والكمبيوتر بدون تحميل أو تسجيل حساب.",
                 shareBtn: "📲 ابعت التحدي لرفقاتك عالواتساب",
@@ -359,7 +333,7 @@
                 brandName: "Star Hunter",
                 visitorsNav: "Visitors:",
                 langBtn: "🌐 عربي",
-                heroTag: "⚡ 6 Instant Browser Games • No Download",
+                heroTag: "⚡ 5 Instant Browser Games • No Download",
                 heroTitle: "Play, Beat Records, <span>& Challenge Friends</span>",
                 heroDesc: "Each game tracks its own score and progress! Pick your favorite game and start playing right in your browser.",
                 totalVisitsLabel: "👥 Total Platform Visits",
@@ -369,8 +343,7 @@
                 xoWinsLabel: "XO Wins",
                 raceBestLabel: "Star Racer",
                 stackBestLabel: "Stack Tower",
-                snakeBestLabel: "Neon Snake",
-                gamesHeading: "🎮 Choose Your Game (6 Games)",
+                gamesHeading: "🎮 Choose Your Game (5 Games)",
                 g1Title: "Star Hunter",
                 g1Desc: "Catch glowing stars and dodge fiery meteors ☄️",
                 g2Title: "Free Kick",
@@ -381,18 +354,15 @@
                 g4Desc: "Dodge traffic and collect gold stars at high speed 🏁",
                 g5Title: "Stack Tower",
                 g5Desc: "Drop blocks accurately to build the tallest tower 🏙️",
-                g6Title: "Neon Snake",
-                g6Desc: "Eat glowing stars and grow the longest snake 🌟",
                 newBadge: "NEW 🔥",
                 playBtn: "▶ Play Now",
                 playBtn2: "▶ Play Now",
                 playBtn3: "▶ Play Now",
                 playBtn4: "▶ Play Now",
                 playBtn5: "▶ Play Now",
-                playBtn6: "▶ Play Now",
                 adLabel: "Sponsored Ad",
                 howToTitle: "💡 Platform Features",
-                step1: "Independent auto-save for your scores and achievements across all 6 games.",
+                step1: "Independent auto-save for your scores and achievements across all 5 games.",
                 step2: "Full upgrade shop with space ships and cosmic worlds in Star Hunter.",
                 step3: "All games run instantly on mobile and desktop with zero downloads.",
                 shareBtn: "📲 Challenge Friends on WhatsApp",
@@ -419,9 +389,9 @@
         function shareGame() {
             const url = window.location.href;
             const text = currentLang === 'ar'
-                ? `🎮🔥 جربت منصة ألعاب "صائد النجوم"؟ ادخل العب 6 ألعاب مجانية بدون تحميل وتحداني:
+                ? `🎮🔥 جربت منصة ألعاب "صائد النجوم"؟ ادخل العب 5 ألعاب مجانية بدون تحميل وتحداني:
 ${url}`
-                : `🎮🔥 Check out "Star Hunter" browser games! Play 6 free games right now without downloading:
+                : `🎮🔥 Check out "Star Hunter" browser games! Play 5 free games right now without downloading:
 ${url}`;
             window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
         }
