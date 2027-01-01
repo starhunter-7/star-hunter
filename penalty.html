@@ -10,7 +10,7 @@ body{background:#0b0e17;color:#fff;display:flex;flex-direction:column;align-item
 .top-bar{width:100%;max-width:450px;display:flex;justify-content:space-between;gap:5px;margin-bottom:5px;flex-shrink:0}
 .stat-box{background:#151b2b;border:1px solid #2a3550;border-radius:20px;padding:4px 8px;font-size:12px;font-weight:bold;display:flex;align-items:center;gap:3px;flex:1;justify-content:center}
 .stat-goals{color:#34d399}.stat-score{color:#fbbf24}.stat-shots{color:#f87171}.stat-level{color:#38bdf8}
-.game-container{position:relative;width:100%;max-width:450px;flex:1;min-height:220px;background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 35%,#065f46 35%,#047857 100%);border:2px solid #1e293b;border-radius:16px;overflow:hidden}
+.game-container{position:relative;width:100%;max-width:450px;flex:1;min-height:0;background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 35%,#065f46 35%,#047857 100%);border:2px solid #1e293b;border-radius:16px;overflow:hidden}
 .inner-hud{position:absolute;top:8px;left:12px;right:12px;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:5}
 .tip-banner{font-size:12px;color:#f8fafc;background:rgba(15,23,42,0.7);padding:5px 14px;border-radius:20px;text-align:center}
 .dots-row{display:flex;gap:6px;margin-top:6px;background:rgba(15,23,42,0.6);padding:4px 12px;border-radius:15px}
@@ -19,7 +19,7 @@ body{background:#0b0e17;color:#fff;display:flex;flex-direction:column;align-item
 .shot-dot.miss{background:#ef4444;border-color:#fca5a5}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 .action-grid{width:100%;max-width:450px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;flex-shrink:0}
-.action-btn{background:#151b2b;border:1px solid #2a3550;color:#e2e8f0;padding:8px 4px;border-radius:10px;font-size:12px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
+.action-btn{background:#151b2b;border:1px solid #2a3550;color:#e2e8f0;padding:9px 4px;border-radius:10px;font-size:12px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
 .btn-sound{background:#064e3b;border-color:#059669}
 .btn-restart{background:#1e3a8a;border-color:#3b82f6;color:#dbeafe}
 .modal-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(5,8,17,0.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:15px;z-index:100}
@@ -35,7 +35,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <div class="top-bar">
   <div class="stat-box stat-level"><span id="lblLvl">بطولة</span> <span id="levelDisplay">1</span></div>
   <div class="stat-box stat-goals">⚽ <span id="goalsDisplay">0</span>/<span id="targetDisplay">3</span></div>
-  <div class="stat-box stat-score">⭐ <span id="scoreDisplay">0</span></div>
+  <div class="stat-box stat-score">🏆 <span id="scoreDisplay">0</span></div>
   <div class="stat-box stat-shots">🎯 <span id="shotsDisplay">5</span></div>
 </div>
 
@@ -53,7 +53,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
       <h2 class="modal-title" id="mTitle">🏆 مبروك التأهل!</h2>
       <p class="modal-subtitle" id="mSub">فزت في هذه الجولة وانتقلت للمستوى الأصعب</p>
       <div style="font-size:15px;margin:8px 0;color:#34d399;" id="mGoalsTxt">النتيجة: 4 من 5 أهداف ⚽</div>
-      <div style="font-size:15px;margin:8px 0;color:#fbbf24;" id="mBonusTxt">مكافأة الفوز: +100 ⭐</div>
+      <div style="font-size:15px;margin:8px 0;color:#fbbf24;" id="mBonusTxt">مكافأة الفوز: +100 🏆</div>
       <button class="restart-btn" id="mActionBtn" onclick="handleModalNext()">▶ المرحلة التالية</button>
     </div>
   </div>
@@ -73,7 +73,7 @@ const gameContainer = document.getElementById('gameContainer');
 function resizeCanvas() {
   const rect = gameContainer.getBoundingClientRect();
   canvas.width = rect.width > 0 ? rect.width : 360;
-  canvas.height = rect.height > 0 ? rect.height : 480;
+  canvas.height = rect.height > 0 ? rect.height : 460;
 }
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
@@ -102,36 +102,31 @@ function playTone(f, t, d, v) {
   } catch (e) {}
 }
 
-let savedV2 = null;
-try { savedV2 = JSON.parse(localStorage.getItem('starCatcherSaveV2')); } catch(e){}
-let totalStars = savedV2 ? (savedV2.score || 0) : 0;
-if (!savedV2) {
-  try { totalStars = Number(JSON.parse(localStorage.getItem('starCatcherSave')).score) || 0; } catch(e){}
-}
+// رصيد مستقل تماماً خاص بلعبة ضربة حرة فقط!
+let penaltySave = null;
+try { penaltySave = JSON.parse(localStorage.getItem('penaltySaveV1')); } catch(e){}
+let penaltyPoints = penaltySave ? (penaltySave.points || 0) : 0;
+let bestCupLevel = penaltySave ? (penaltySave.bestCup || 1) : 1;
 
-function addStarsToAccount(amount) {
-  totalStars += amount;
-  document.getElementById('scoreDisplay').innerText = totalStars;
+function savePenaltyData(amountToAdd) {
+  penaltyPoints += amountToAdd;
+  document.getElementById('scoreDisplay').innerText = penaltyPoints;
   try {
-    if (savedV2) {
-      savedV2.score = totalStars;
-      localStorage.setItem('starCatcherSaveV2', JSON.stringify(savedV2));
-    }
-    let oldS = JSON.parse(localStorage.getItem('starCatcherSave')) || { bestLevel: 1 };
-    oldS.score = totalStars;
-    localStorage.setItem('starCatcherSave', JSON.stringify(oldS));
+    localStorage.setItem('penaltySaveV1', JSON.stringify({
+      points: penaltyPoints,
+      bestCup: Math.max(bestCupLevel, level)
+    }));
   } catch(e){}
 }
 
-document.getElementById('scoreDisplay').innerText = totalStars;
+document.getElementById('scoreDisplay').innerText = penaltyPoints;
 
-// نظام البطولة: 5 تسديدات في كل مرحلة
 let level = 1;
 let roundGoals = 0;
 let shotsTaken = 0;
 const maxShots = 5;
-let targetGoals = 3; // المطلوب للتأهل (يزيد إلى 4 في المراحل المتقدمة)
-let shotResults = []; // ['goal', 'miss', ...]
+let targetGoals = 3;
+let shotResults = [];
 let roundEnded = false;
 let roundWon = false;
 
@@ -252,14 +247,14 @@ function checkEndOfRound() {
 
       if (roundWon) {
         const bonus = level * 100;
-        addStarsToAccount(bonus);
+        savePenaltyData(bonus);
         playTone(550, 'triangle', 0.15);
         setTimeout(() => playTone(850, 'triangle', 0.35), 140);
 
         mTitle.innerText = isEn ? `🏆 Stage ${level} Cleared!` : `🏆 مبروك التأهل من المرحلة ${level}!`;
         mSub.innerText = isEn ? 'Get ready for a faster goalkeeper!' : 'استعد لحارس أسرع في المرحلة القادمة!';
         mGoalsTxt.innerText = isEn ? `Score: ${roundGoals} / ${maxShots} Goals ⚽` : `نتيجتك: ${roundGoals} من ${maxShots} أهداف ⚽`;
-        mBonusTxt.innerText = isEn ? `Stage Bonus: +${bonus} ⭐` : `مكافأة التأهل: +${bonus} ⭐`;
+        mBonusTxt.innerText = isEn ? `Stage Bonus: +${bonus} 🏆` : `مكافأة التأهل: +${bonus} 🏆`;
         mBonusTxt.style.color = '#fbbf24';
         mBtn.innerText = isEn ? '▶ Next Stage' : '▶ المرحلة التالية';
         mBtn.classList.remove('lose');
@@ -268,7 +263,7 @@ function checkEndOfRound() {
         mTitle.innerText = isEn ? '❌ Eliminated!' : '❌ خرجت من البطولة!';
         mSub.innerText = isEn ? `You needed ${targetGoals} goals to qualify.` : `كنت بحاجة إلى ${targetGoals} أهداف للتأهل.`;
         mGoalsTxt.innerText = isEn ? `Score: ${roundGoals} / ${maxShots} Goals ⚽` : `نتيجتك: ${roundGoals} من ${maxShots} أهداف ⚽`;
-        mBonusTxt.innerText = isEn ? `Total Stars: ${totalStars} ⭐` : `رصيدك الكلي: ${totalStars} ⭐`;
+        mBonusTxt.innerText = isEn ? `Free Kick Points: ${penaltyPoints} 🏆` : `نقاطك في البطولة: ${penaltyPoints} 🏆`;
         mBonusTxt.style.color = '#94a3b8';
         mBtn.innerText = isEn ? '🔄 Retry Stage' : '🔄 إعادة المرحلة';
         mBtn.classList.add('lose');
@@ -285,6 +280,7 @@ function handleModalNext() {
   if (roundWon) {
     level++;
     keeper.speed += 0.85;
+    savePenaltyData(0);
   }
   roundGoals = 0;
   shotsTaken = 0;
@@ -315,10 +311,10 @@ function handleGoal(isBonus) {
   shotResults.push('goal');
 
   const earned = isBonus ? 50 : 20;
-  addStarsToAccount(earned);
+  savePenaltyData(earned);
 
   boom(ball.x, ball.y, '#fbbf24');
-  addText(ball.x, ball.y - 20, isBonus ? (isEn ? `🎯 BULLSEYE! +${earned} ⭐` : `🎯 بالزاوية! +${earned} ⭐`) : (isEn ? `⚽ GOAL! +${earned} ⭐` : `⚽ جوووول! +${earned} ⭐`), '#34d399', 22);
+  addText(ball.x, ball.y - 20, isBonus ? (isEn ? `🎯 BULLSEYE! +${earned} 🏆` : `🎯 بالزاوية! +${earned} 🏆`) : (isEn ? `⚽ GOAL! +${earned} 🏆` : `⚽ جوووول! +${earned} 🏆`), '#34d399', 22);
   playTone(520, 'triangle', 0.15);
   setTimeout(() => playTone(780, 'triangle', 0.3), 120);
 
