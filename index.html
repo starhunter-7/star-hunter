@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ألعاب أون لاين مجانية - العبها دلوقتي</title>
+    
+    <!-- تعريف الموقع لمحركات البحث (جوجل) والمشاركة على واتساب -->
+    <title>صائد النجوم | ألعاب أون لاين مجانية بدون تحميل</title>
+    <meta name="description" content="العب لعبة صائد النجوم أون لاين مجاناً من المتصفح بدون تحميل! تحدى النيازك واجمع النجوم بالقمر السحري والصاروخ على الهاتف والكمبيوتر.">
+    <meta name="keywords" content="صائد النجوم, العاب اون لاين, العاب مجانية, بدون تحميل, Star Hunter, العاب فضاء">
+    <meta property="og:title" content="صائد النجوم - ألعاب أون لاين مجانية">
+    <meta property="og:description" content="تحدى أصدقاءك في جمع النجوم وتفادي النيازك مباشرة من متصفحك بدون تحميل!">
+
     <style>
         * {
             box-sizing: border-box;
@@ -361,8 +368,7 @@
                 <div class="card-body">
                     <div class="game-title">صائد النجوم</div>
                     <div class="game-desc">تحدي القمر والنيازك • 3 قلوب وترقيات</div>
-                    <!-- تأكد أن الرابط يطابق مجلد لعبتك -->
-                    <a href="star-hunter/" class="play-btn">▶ العب الآن</a>
+                    <a href="star-hunter.html" class="play-btn">▶ العب الآن</a>
                 </div>
             </div>
 
@@ -399,7 +405,6 @@
         let hasVoted = localStorage.getItem('votedSoccer') === 'true';
         let votes = hasVoted ? 149 : 148;
         const voteBtn = document.getElementById('voteBtn');
-        const voteCount = document.getElementById('voteCount');
 
         if (hasVoted) {
             voteBtn.classList.add('voted');
