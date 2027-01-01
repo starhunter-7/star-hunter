@@ -24,10 +24,11 @@
         body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; line-height: 1.5; overflow-x: hidden; }
         .navbar { background: rgba(21, 23, 30, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); padding: 12px 16px; position: sticky; top: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; }
         .brand { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; color: var(--gold-light); text-decoration: none; }
-        .nav-right { display: flex; align-items: center; gap: 8px; }
+        .nav-right { display: flex; align-items: center; gap: 6px; }
         .visitor-pill { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #34d399; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; display: flex; align-items: center; gap: 5px; }
         .dot-live { width: 7px; height: 7px; background: #10b981; border-radius: 50%; }
-        .lang-btn { background: var(--bg-panel); border: 1px solid var(--gold); color: var(--gold-light); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+        .snd-btn { background: var(--bg-panel); border: 1px solid var(--border-color); color: #fff; width: 34px; height: 34px; border-radius: 8px; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .lang-btn { background: var(--bg-panel); border: 1px solid var(--gold); color: var(--gold-light); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
 
         .wrapper { max-width: 720px; margin: 0 auto; padding: 18px 14px 45px; }
         .hero-box { background: linear-gradient(145deg, #181a22 0%, #101116 100%); border: 1px solid var(--border-color); border-radius: 20px; padding: 20px 14px; text-align: center; margin-bottom: 20px; }
@@ -56,7 +57,7 @@
 
         .modal { position: fixed; inset: 0; z-index: 80; background: #0b0e14; display: flex; flex-direction: column; }
         .modal.hidden { display: none; }
-        .modal-top { background: #15171e; border-bottom: 1px solid var(--border-color); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; }
+        .modal-top { background: #15171e; border-bottom: 1px solid var(--border-color); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
         .btn-back, .btn-restart { background: #272a36; border: none; color: #fff; padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: bold; cursor: pointer; }
         .btn-restart { background: var(--gold); color: #000; }
         .stats-bar { background: #101218; padding: 6px 12px; display: flex; justify-content: center; gap: 18px; font-size: 14px; font-weight: bold; border-bottom: 1px solid var(--border-color); }
@@ -79,6 +80,7 @@
     <a href="index.html" class="brand">🌙 <span data-key="brand">صائد النجوم</span></a>
     <div class="nav-right">
         <div class="visitor-pill"><span class="dot-live"></span> <span data-key="vis">الزوار:</span> <span id="navVis">1</span></div>
+        <button class="snd-btn" onclick="toggleMute()" id="sndBtn">🔊</button>
         <button class="lang-btn" onclick="toggleLang()" id="langBtn">🌐 English</button>
     </div>
 </nav>
@@ -115,7 +117,10 @@
     <div class="modal-top">
         <button class="btn-back" onclick="closeGame()">← <span data-key="back">رجوع</span></button>
         <strong id="mTitle"></strong>
-        <button class="btn-restart" onclick="restartCurrent()">↻ <span data-key="again">إعادة</span></button>
+        <div style="display:flex;gap:6px;align-items:center;">
+            <button class="snd-btn" onclick="toggleMute()" id="mSndBtn">🔊</button>
+            <button class="btn-restart" onclick="restartCurrent()">↻ <span data-key="again">إعادة</span></button>
+        </div>
     </div>
     <div class="stats-bar">
         <span style="color:#fbbf24"><span data-key="sc">النقاط:</span> <b id="mScore">0</b></span>
@@ -127,6 +132,37 @@
 
 <script>
 var lang = localStorage.getItem('siteLang') || 'ar';
+var isMuted = false;
+var audioCtx = null;
+
+function playSound(freq, type, dur, vol) {
+  if (isMuted) return;
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    var o = audioCtx.createOscillator();
+    var g = audioCtx.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    g.gain.setValueAtTime(vol || 0.14, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + dur);
+  } catch(e) {}
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  var ico = isMuted ? '🔇' : '🔊';
+  document.getElementById('sndBtn').innerText = ico;
+  document.getElementById('mSndBtn').innerText = ico;
+  if (!isMuted) playSound(520, 'triangle', 0.12, 0.15);
+}
+
 var myV = (parseInt(localStorage.getItem('starHunterPersonalVisits')) || 0) + 1;
 localStorage.setItem('starHunterPersonalVisits', myV);
 document.getElementById('persVis').innerText = myV;
@@ -186,6 +222,7 @@ function renderAll() {
       var card = document.createElement('div');
       card.className = 'game-card';
       card.onclick = function() {
+        playSound(480, 'sine', 0.08, 0.12);
         if (g.url) window.location.href = g.url;
         else openModalGame(g.id);
       };
@@ -226,6 +263,7 @@ function updScore(id, v) {
   document.getElementById('mBest').innerText = b;
 }
 function endBox(id, v) {
+  playSound(140, 'sawtooth', 0.35, 0.2);
   var t = TXT[lang];
   var d = document.createElement('div'); d.className = 'over-box';
   var h = document.createElement('h2'); h.style.color = '#fbbf24'; h.innerText = t.over;
@@ -257,9 +295,20 @@ function runDino() {
   var c = document.createElement('canvas'); c.className = 'g-canvas'; c.width = 360; c.height = 320; stage.appendChild(c);
   var ctx = c.getContext('2d');
   var dino = { x: 45, y: 205, vy: 0, g: true, s: 0 }, obs = [], f = 0, dist = 0, spd = 4.5, go = 0;
-  c.onpointerdown = function() { if (dino.g) { dino.vy = -12; dino.g = false; } };
+  c.onpointerdown = function() {
+    if (dino.g) {
+      dino.vy = -12; dino.g = false;
+      playSound(520, 'sine', 0.11, 0.16);
+    }
+  };
   function loop() {
-    f++; if (f % 6 === 0) { dist++; updScore('dino', dist); document.getElementById('mExtra').innerText = dist + ' m 🦖'; spd = 4.5 + dist * 0.015; }
+    f++;
+    if (f % 6 === 0) {
+      dist++; updScore('dino', dist);
+      document.getElementById('mExtra').innerText = dist + ' m 🦖';
+      spd = 4.5 + dist * 0.015;
+      if (dist % 50 === 0) playSound(780, 'triangle', 0.16, 0.15);
+    }
     if (f % 7 === 0) dino.s++;
     dino.vy += 0.62; dino.y += dino.vy;
     if (dino.y >= 205) { dino.y = 205; dino.vy = 0; dino.g = true; }
@@ -299,7 +348,7 @@ function runFlappy() {
   var c = document.createElement('canvas'); c.className = 'g-canvas'; c.width = 360; c.height = 420; stage.appendChild(c);
   var ctx = c.getContext('2d');
   var b = { x: 80, y: 180, vy: 0 }, pipes = [], f = 0, sc = 0;
-  c.onpointerdown = function() { b.vy = -6.2; };
+  c.onpointerdown = function() { b.vy = -6.2; playSound(420, 'sine', 0.1, 0.14); };
   function loop() {
     f++; b.vy += 0.34; b.y += b.vy;
     if (f % 90 === 0) pipes.push({ x: 380, top: 50 + Math.random() * 180, p: false });
@@ -307,7 +356,7 @@ function runFlappy() {
     for (var i = 0; i < pipes.length; i++) {
       var p = pipes[i]; p.x -= 2.4; ctx.fillStyle = '#10b981';
       ctx.fillRect(p.x, 0, 44, p.top); ctx.fillRect(p.x, p.top + 130, 44, 420);
-      if (!p.p && p.x + 44 < b.x) { p.p = true; sc++; updScore('flappy', sc); }
+      if (!p.p && p.x + 44 < b.x) { p.p = true; sc++; updScore('flappy', sc); playSound(680, 'triangle', 0.12, 0.15); }
       if (b.x + 12 > p.x && b.x - 12 < p.x + 44 && (b.y - 12 < p.top || b.y + 12 > p.top + 130)) { endBox('flappy', sc); return; }
     }
     pipes = pipes.filter(function(p) { return p.x > -50; });
@@ -336,7 +385,7 @@ function run2048() {
   }
   function slide(r) {
     var a = r.filter(function(v) { return v; });
-    for (var i = 0; i < a.length - 1; i++) if (a[i] === a[i+1]) { a[i] *= 2; sc += a[i]; a[i+1] = 0; }
+    for (var i = 0; i < a.length - 1; i++) if (a[i] === a[i+1]) { a[i] *= 2; sc += a[i]; a[i+1] = 0; playSound(550, 'triangle', 0.1, 0.15); }
     a = a.filter(function(v) { return v; });
     while (a.length < 4) a.push(0);
     return a;
@@ -351,7 +400,7 @@ function run2048() {
       if (dir === 'R' || dir === 'D') r.reverse();
       for (var j = 0; j < 4; j++) { if (dir === 'L' || dir === 'R') g[i*4+j] = r[j]; else g[j*4+i] = r[j]; }
     }
-    if (old !== g.join(',')) { add(); updScore('g2048', sc); draw(); }
+    if (old !== g.join(',')) { add(); updScore('g2048', sc); draw(); playSound(320, 'sine', 0.06, 0.1); }
   }
   var sx = 0, sy = 0;
   bd.ontouchstart = function(e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; };
@@ -379,15 +428,15 @@ function runBrick() {
   function loop() {
     ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 360, 420);
     bl.x += bl.vx; bl.y += bl.vy;
-    if (bl.x < 8 || bl.x > 352) bl.vx *= -1;
-    if (bl.y < 8) bl.vy *= -1;
-    if (bl.y > 388 && bl.x > pad && bl.x < pad + 90) bl.vy = -Math.abs(bl.vy);
+    if (bl.x < 8 || bl.x > 352) { bl.vx *= -1; playSound(360, 'sine', 0.05, 0.1); }
+    if (bl.y < 8) { bl.vy *= -1; playSound(360, 'sine', 0.05, 0.1); }
+    if (bl.y > 388 && bl.x > pad && bl.x < pad + 90) { bl.vy = -Math.abs(bl.vy); playSound(440, 'triangle', 0.08, 0.14); }
     if (bl.y > 420) { endBox('brick', sc); return; }
     var left = 0;
     for (var i = 0; i < br.length; i++) {
       var b = br[i]; if (!b.a) continue;
       left++; ctx.fillStyle = b.c; ctx.fillRect(b.x, b.y, 50, 18);
-      if (bl.x > b.x && bl.x < b.x + 50 && bl.y > b.y && bl.y < b.y + 18) { b.a = 0; bl.vy *= -1; sc += 10; updScore('brick', sc); }
+      if (bl.x > b.x && bl.x < b.x + 50 && bl.y > b.y && bl.y < b.y + 18) { b.a = 0; bl.vy *= -1; sc += 10; updScore('brick', sc); playSound(620, 'triangle', 0.09, 0.15); }
     }
     if (!left) mk();
     ctx.fillStyle = '#38bdf8'; ctx.fillRect(pad, 395, 90, 10);
@@ -408,10 +457,12 @@ function runMemory() {
       d.onclick = function() {
         if (d.classList.contains('open') || d.classList.contains('done') || fl.length === 2) return;
         d.classList.add('open'); d.innerText = em; fl.push({ d: d, em: em });
+        playSound(460, 'sine', 0.07, 0.12);
         if (fl.length === 2) {
           if (fl[0].em === fl[1].em) {
             fl[0].d.classList.add('done'); fl[1].d.classList.add('done');
             mt += 2; sc += 20; updScore('memory', sc); fl = [];
+            playSound(720, 'triangle', 0.15, 0.16);
             if (mt === 16) setTimeout(function() { endBox('memory', sc); }, 300);
           } else {
             sc = Math.max(10, sc - 5); updScore('memory', sc);
@@ -432,7 +483,11 @@ function runAim() {
     ar.innerHTML = '';
     var t = document.createElement('div'); t.className = 'aim-target';
     t.style.left = (15 + Math.random() * 70) + '%'; t.style.top = (15 + Math.random() * 70) + '%'; t.innerText = '🎯';
-    t.onpointerdown = function(e) { e.stopPropagation(); sc += 10; updScore('aim', sc); sp(); };
+    t.onpointerdown = function(e) {
+      e.stopPropagation(); sc += 10; updScore('aim', sc);
+      playSound(700, 'triangle', 0.09, 0.16);
+      sp();
+    };
     ar.appendChild(t);
   }
   sp();
