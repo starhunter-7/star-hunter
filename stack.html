@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>برج النجوم 3D | منصة صائد النجوم</title>
+    <title>برج الرافعة 3D | منصة صائد النجوم</title>
     <link rel="icon" type="image/jpeg" href="image_9279c73e.jpg">
     <meta name="theme-color" content="#0c0d10">
     <style>
@@ -38,7 +38,7 @@
         .overlay { position: absolute; inset: 0; background: rgba(10, 12, 20, 0.86); backdrop-filter: blur(4px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
         .overlay h2 { font-size: 24px; color: var(--gold-light); margin-bottom: 8px; }
         .overlay p { font-size: 13px; color: #cbd5e1; margin-bottom: 18px; line-height: 1.5; }
-        .start-btn { background: linear-gradient(90deg, #c084fc 0%, #9333ea 100%); color: #fff; border: none; padding: 12px 30px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(147, 51, 234, 0.45); }
+        .start-btn { background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); color: #000; border: none; padding: 12px 30px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4); }
 
         .tap-hint { margin-top: 8px; font-size: 12.5px; color: var(--text-muted); }
         .ad-container { width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px; margin-top: 12px; text-align: center; }
@@ -48,7 +48,7 @@
 <body>
     <nav class="navbar">
         <a href="index.html" class="back-btn" data-key="backBtn">🏠 الرئيسية</a>
-        <span class="brand" data-key="gameTitle">🏗️ برج النجوم 3D</span>
+        <span class="brand" data-key="gameTitle">🏗️ برج الرافعة</span>
         <div class="nav-btns">
             <button class="sound-btn" onclick="toggleSound()" id="soundBtn">🔊</button>
             <button class="lang-btn" onclick="toggleLanguage()" id="langToggleBtn">English</button>
@@ -62,7 +62,7 @@
                 <strong id="scoreVal">0</strong>
             </div>
             <div class="hud-box">
-                <small data-key="comboLabel">كومبو مثالي</small>
+                <small data-key="comboLabel">تطابق مثالي</small>
                 <strong id="comboVal" style="color:#f43f5e;">0 🔥</strong>
             </div>
             <div class="hud-box">
@@ -74,12 +74,12 @@
         <div class="canvas-box" id="canvasBox">
             <canvas id="stackCanvas" width="320" height="420"></canvas>
             <div class="overlay" id="startOverlay">
-                <h2 id="overlayTitle" data-key="readyTitle">🏙️ برج النجوم 3D</h2>
-                <p id="overlayDesc" data-key="readyDesc">ابنِ ناطحة سحاب من الأرض حتى الفضاء! طابق المكعبات بدقة لتكبير البرج وإشعال وضع الكومبو الناري 🔥</p>
+                <h2 id="overlayTitle" data-key="readyTitle">🏗️ برج الرافعة 3D</h2>
+                <p id="overlayDesc" data-key="readyDesc">المس الشاشة لفتح خطّاف الرافعة وإسقاط الطوابق بدقة لبناء أطول ناطحة سحاب! 🏙️</p>
                 <button class="start-btn" onclick="startGame(event)" data-key="playBtn">▶ ابدأ البناء</button>
             </div>
         </div>
-        <div class="tap-hint" data-key="tapHint">👆 المس الشاشة في اللحظة المناسبة لإسقاط الطابق</div>
+        <div class="tap-hint" data-key="tapHint">👆 المس الشاشة لفك الخطّاف وإسقاط الطابق</div>
 
         <div class="ad-container">
             <span class="ad-label" data-key="adLabel">مساحة إعلانية</span>
@@ -99,39 +99,20 @@
 
         let soundEnabled = true;
         let audioCtx = null;
-        function playNote(combo) {
+        function playTone(freq, type, dur, vol) {
             if (!soundEnabled) return;
             try {
                 if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 const o = audioCtx.createOscillator();
                 const g = audioCtx.createGain();
-                const freq = 260 * Math.pow(1.06, Math.min(combo, 24));
-                o.type = 'triangle';
+                o.type = type || 'triangle';
                 o.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                g.gain.setValueAtTime(0.18, audioCtx.currentTime);
-                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+                g.gain.setValueAtTime(vol || 0.16, audioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
                 o.connect(g);
                 g.connect(audioCtx.destination);
                 o.start();
-                o.stop(audioCtx.currentTime + 0.25);
-            } catch (e) {}
-        }
-
-        function playFail() {
-            if (!soundEnabled) return;
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const o = audioCtx.createOscillator();
-                const g = audioCtx.createGain();
-                o.type = 'sawtooth';
-                o.frequency.setValueAtTime(140, audioCtx.currentTime);
-                o.frequency.linearRampToValueAtTime(65, audioCtx.currentTime + 0.35);
-                g.gain.setValueAtTime(0.2, audioCtx.currentTime);
-                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
-                o.connect(g);
-                g.connect(audioCtx.destination);
-                o.start();
-                o.stop(audioCtx.currentTime + 0.35);
+                o.stop(audioCtx.currentTime + dur);
             } catch (e) {}
         }
 
@@ -141,6 +122,7 @@
         }
 
         let blocks = [];
+        let fallingBlock = null;
         let debris = [];
         let particles = [];
         let shockwaves = [];
@@ -148,7 +130,15 @@
         let stars = [];
         let clouds = [];
 
-        let currentBlock = null;
+        let swingAngle = 0;
+        let swingSpeed = 0.032;
+        let hookX = 160;
+        let hookY = 78;
+        let ropeLen = 36;
+        let hangingW = 140;
+        let hangingHue = 30;
+        let hookOpen = 0;
+
         let score = 0;
         let combo = 0;
         let bestScore = parseInt(localStorage.getItem('stackBestV1')) || 0;
@@ -156,7 +146,7 @@
         let cameraY = 0;
         let targetCameraY = 0;
         let shake = 0;
-        const blockHeight = 24;
+        const blockHeight = 25;
         const depth3D = 10;
 
         document.getElementById('bestVal').innerText = bestScore + ' 🏆';
@@ -172,14 +162,14 @@
         for (let i = 0; i < 5; i++) {
             clouds.push({
                 x: Math.random() * canvas.width,
-                y: 80 + i * 70,
-                w: 70 + Math.random() * 50,
-                speed: 0.15 + Math.random() * 0.2
+                y: 110 + i * 65,
+                w: 75 + Math.random() * 45,
+                speed: 0.18 + Math.random() * 0.2
             });
         }
 
         function getHue(idx) {
-            return (25 + idx * 14) % 360;
+            return (28 + idx * 16) % 360;
         }
 
         function startGame(e) {
@@ -189,39 +179,29 @@
             cameraY = 0;
             targetCameraY = 0;
             shake = 0;
+            fallingBlock = null;
             debris = [];
             particles = [];
             shockwaves = [];
             floatingTexts = [];
             isPlaying = true;
+            swingAngle = -0.8;
+            swingSpeed = 0.032;
+            hookOpen = 0;
 
             document.getElementById('scoreVal').innerText = '0';
             document.getElementById('comboVal').innerText = '0 🔥';
             document.getElementById('startOverlay').style.display = 'none';
 
             blocks = [{
-                x: 65,
+                x: 80,
                 y: canvas.height - 55,
-                w: 190,
-                hue: getHue(0),
-                isBase: true
+                w: 160,
+                hue: getHue(0)
             }];
 
-            spawnNextBlock();
-        }
-
-        function spawnNextBlock() {
-            const prev = blocks[blocks.length - 1];
-            const idx = blocks.length;
-            const speed = Math.min(5.2, 2.3 + idx * 0.08);
-            const fromLeft = idx % 2 === 0;
-            currentBlock = {
-                x: fromLeft ? -prev.w + 20 : canvas.width - 20,
-                y: prev.y - blockHeight,
-                w: prev.w,
-                vx: fromLeft ? speed : -speed,
-                hue: getHue(idx)
-            };
+            hangingW = 160;
+            hangingHue = getHue(1);
         }
 
         function spawnSparks(x, y, w, hue, count) {
@@ -230,7 +210,7 @@
                     x: x + Math.random() * w,
                     y: y,
                     vx: (Math.random() - 0.5) * 7,
-                    vy: -Math.random() * 5 - 1,
+                    vy: -Math.random() * 4.5 - 1,
                     r: Math.random() * 3.5 + 1.5,
                     hue: hue,
                     alpha: 1
@@ -238,32 +218,46 @@
             }
         }
 
-        function dropBlock() {
-            if (!isPlaying || !currentBlock) return;
+        function releaseBlock() {
+            if (!isPlaying || fallingBlock) return;
+            hookOpen = 1;
+            playTone(320, 'sine', 0.12, 0.14);
+
+            const blockTopY = hookY + ropeLen + 8 - cameraY;
+            fallingBlock = {
+                x: hookX - hangingW / 2,
+                y: blockTopY,
+                w: hangingW,
+                vy: 3.5,
+                hue: hangingHue
+            };
+        }
+
+        function landBlock() {
             const prev = blocks[blocks.length - 1];
-            const diff = currentBlock.x - prev.x;
+            const diff = fallingBlock.x - prev.x;
             const absDiff = Math.abs(diff);
 
-            if (absDiff <= 6) {
-                currentBlock.x = prev.x;
+            if (absDiff <= 8) {
+                fallingBlock.x = prev.x;
                 combo++;
                 shake = 5;
 
-                if (combo >= 3 && currentBlock.w < 200) {
+                if (combo >= 3 && fallingBlock.w < 185) {
                     const grow = 14;
-                    currentBlock.w = Math.min(200, currentBlock.w + grow);
-                    currentBlock.x = Math.max(10, Math.min(canvas.width - currentBlock.w - 10, currentBlock.x - grow / 2));
+                    fallingBlock.w = Math.min(185, fallingBlock.w + grow);
+                    fallingBlock.x = Math.max(15, Math.min(canvas.width - fallingBlock.w - 15, fallingBlock.x - grow / 2));
                     floatingTexts.push({
-                        x: currentBlock.x + currentBlock.w / 2,
-                        y: currentBlock.y - 16,
-                        txt: isEn ? '✨ EXPAND! +BONUS' : '✨ توسّع البرج!',
+                        x: fallingBlock.x + fallingBlock.w / 2,
+                        y: prev.y - blockHeight - 16,
+                        txt: isEn ? '✨ TOWER EXPANDED!' : '✨ توسّع البرج!',
                         col: '#34d399',
                         alpha: 1
                     });
                 } else {
                     floatingTexts.push({
-                        x: currentBlock.x + currentBlock.w / 2,
-                        y: currentBlock.y - 12,
+                        x: fallingBlock.x + fallingBlock.w / 2,
+                        y: prev.y - blockHeight - 12,
                         txt: isEn ? `🔥 PERFECT x${combo}` : `🔥 مثالي x${combo}`,
                         col: '#fbbf24',
                         alpha: 1
@@ -271,29 +265,30 @@
                 }
 
                 shockwaves.push({
-                    x: currentBlock.x - 6,
-                    y: currentBlock.y - 3,
-                    w: currentBlock.w + 12,
+                    x: fallingBlock.x - 6,
+                    y: prev.y - blockHeight - 3,
+                    w: fallingBlock.w + 12,
                     h: blockHeight + 6,
                     alpha: 0.9,
-                    hue: currentBlock.hue
+                    hue: fallingBlock.hue
                 });
 
-                spawnSparks(currentBlock.x, currentBlock.y + blockHeight, currentBlock.w, currentBlock.hue, 24);
-                playNote(combo);
+                spawnSparks(fallingBlock.x, prev.y, fallingBlock.w, fallingBlock.hue, 24);
+                playTone(280 * Math.pow(1.06, Math.min(combo, 20)), 'triangle', 0.25, 0.2);
             } else {
                 if (absDiff >= prev.w) {
                     debris.push({
-                        x: currentBlock.x,
-                        y: currentBlock.y,
-                        w: currentBlock.w,
-                        vx: currentBlock.vx * 0.6,
-                        vy: 1,
+                        x: fallingBlock.x,
+                        y: prev.y - blockHeight,
+                        w: fallingBlock.w,
+                        vx: diff > 0 ? 2.5 : -2.5,
+                        vy: 2,
                         rot: 0,
-                        vrot: (currentBlock.vx > 0 ? 0.06 : -0.06),
-                        hue: currentBlock.hue
+                        vrot: diff > 0 ? 0.06 : -0.06,
+                        hue: fallingBlock.hue
                     });
-                    playFail();
+                    playTone(110, 'sawtooth', 0.35, 0.2);
+                    fallingBlock = null;
                     endGame();
                     return;
                 }
@@ -305,54 +300,57 @@
                 if (diff > 0) {
                     debris.push({
                         x: prev.x + prev.w,
-                        y: currentBlock.y,
+                        y: prev.y - blockHeight,
                         w: absDiff,
                         vx: 2.2,
-                        vy: 0,
+                        vy: 1,
                         rot: 0,
                         vrot: 0.05,
-                        hue: currentBlock.hue
+                        hue: fallingBlock.hue
                     });
-                    currentBlock.w = overlapW;
+                    fallingBlock.w = overlapW;
                 } else {
                     debris.push({
-                        x: currentBlock.x,
-                        y: currentBlock.y,
+                        x: fallingBlock.x,
+                        y: prev.y - blockHeight,
                         w: absDiff,
                         vx: -2.2,
-                        vy: 0,
+                        vy: 1,
                         rot: 0,
                         vrot: -0.05,
-                        hue: currentBlock.hue
+                        hue: fallingBlock.hue
                     });
-                    currentBlock.x = prev.x;
-                    currentBlock.w = overlapW;
+                    fallingBlock.x = prev.x;
+                    fallingBlock.w = overlapW;
                 }
-                spawnSparks(currentBlock.x, currentBlock.y + blockHeight, currentBlock.w, currentBlock.hue, 8);
-                playNote(0);
+                spawnSparks(fallingBlock.x, prev.y, fallingBlock.w, fallingBlock.hue, 10);
+                playTone(220, 'triangle', 0.18, 0.15);
             }
 
             blocks.push({
-                x: currentBlock.x,
-                y: currentBlock.y,
-                w: currentBlock.w,
-                hue: currentBlock.hue
+                x: fallingBlock.x,
+                y: prev.y - blockHeight,
+                w: fallingBlock.w,
+                hue: fallingBlock.hue
             });
 
             score++;
             document.getElementById('scoreVal').innerText = score;
             document.getElementById('comboVal').innerText = combo + ' 🔥';
 
-            if (blocks.length > 7) {
-                targetCameraY = (blocks.length - 7) * blockHeight;
-            }
+            hangingW = fallingBlock.w;
+            hangingHue = getHue(blocks.length);
+            fallingBlock = null;
+            hookOpen = 0;
+            swingSpeed = Math.min(0.065, 0.032 + score * 0.0012);
 
-            spawnNextBlock();
+            if (blocks.length > 6) {
+                targetCameraY = (blocks.length - 6) * blockHeight;
+            }
         }
 
         function endGame() {
             isPlaying = false;
-            currentBlock = null;
             shake = 10;
             if (score > bestScore) {
                 bestScore = score;
@@ -365,12 +363,12 @@
             document.querySelector('.start-btn').innerText = t.retryBtn;
             setTimeout(() => {
                 document.getElementById('startOverlay').style.display = 'flex';
-            }, 550);
+            }, 600);
         }
 
         box.addEventListener('pointerdown', (e) => {
             if (e.target.tagName === 'BUTTON') return;
-            dropBlock();
+            releaseBlock();
         });
 
         function drawBackground() {
@@ -413,6 +411,94 @@
             }
         }
 
+        function drawCraneSystem() {
+            // 1. برج الرافعة الحديدي على اليمين
+            const towerX = canvas.width - 26;
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(towerX, 0, 16, canvas.height);
+
+            // دعامات حديدية متقاطعة (X) داخل برج الرافعة
+            ctx.lineWidth = 1.5;
+            for (let y = 0; y < canvas.height; y += 22) {
+                ctx.beginPath();
+                ctx.moveTo(towerX, y);
+                ctx.lineTo(towerX + 16, y + 22);
+                ctx.moveTo(towerX + 16, y);
+                ctx.lineTo(towerX, y + 22);
+                ctx.stroke();
+            }
+
+            // 2. ذراع الرافعة الأفقي العلوي (Jib)
+            const armY = 26;
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillRect(14, armY, canvas.width - 20, 7);
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 1.5;
+            for (let x = 22; x < canvas.width - 26; x += 18) {
+                ctx.beginPath();
+                ctx.moveTo(x, armY);
+                ctx.lineTo(x + 9, armY - 10);
+                ctx.lineTo(x + 18, armY);
+                ctx.stroke();
+            }
+
+            // كابينة السائق الصفراء على الرافعة
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(towerX - 14, armY - 12, 16, 18);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(towerX - 12, armY - 9, 9, 8);
+
+            // حساب حركة البكرة المتأرجحة على الذراع
+            if (isPlaying && !fallingBlock) {
+                swingAngle += swingSpeed;
+            }
+            const trolleyX = canvas.width / 2 + Math.sin(swingAngle) * 85;
+            hookX = trolleyX + Math.sin(swingAngle) * 18;
+            hookY = armY + 34;
+
+            // 3. العربة المتحركة (Trolley) على الذراع
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.roundRect(trolleyX - 14, armY - 3, 28, 13, 4);
+            ctx.fill();
+
+            // 4. الكابل الفولاذي للرافعة
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(trolleyX, armY + 10);
+            ctx.lineTo(hookX, hookY);
+            ctx.stroke();
+
+            // 5. الخطّاف الحديدي (Hook & Claws)
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath();
+            ctx.arc(hookX, hookY, 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            const spread = hookOpen ? 16 : 6;
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 3;
+            // المخلب الأيسر
+            ctx.beginPath();
+            ctx.moveTo(hookX - 3, hookY + 3);
+            ctx.lineTo(hookX - 12 - spread, hookY + 14);
+            ctx.stroke();
+            // المخلب الأيمن
+            ctx.beginPath();
+            ctx.moveTo(hookX + 3, hookY + 3);
+            ctx.lineTo(hookX + 12 + spread, hookY + 14);
+            ctx.stroke();
+
+            // 6. رسم الطابق المعلق بالرافعة قبل إسقاطه
+            if (isPlaying && !fallingBlock) {
+                const bx = hookX - hangingW / 2;
+                const by = hookY + 14;
+                draw3DBlock(bx, by, hangingW, blockHeight, hangingHue, combo >= 2);
+            }
+        }
+
         function draw3DBlock(x, y, w, h, hue, isGlowing) {
             ctx.save();
             if (isGlowing) {
@@ -420,6 +506,7 @@
                 ctx.shadowBlur = 16;
             }
 
+            // السطح العلوي 3D
             ctx.fillStyle = `hsl(${hue}, 90%, 72%)`;
             ctx.beginPath();
             ctx.moveTo(x, y);
@@ -429,6 +516,7 @@
             ctx.closePath();
             ctx.fill();
 
+            // الجانب الأيمن 3D
             ctx.fillStyle = `hsl(${hue}, 80%, 38%)`;
             ctx.beginPath();
             ctx.moveTo(x + w, y);
@@ -438,14 +526,16 @@
             ctx.closePath();
             ctx.fill();
 
+            // الواجهة الأمامية
             const faceGrad = ctx.createLinearGradient(x, y, x, y + h);
             faceGrad.addColorStop(0, `hsl(${hue}, 88%, 58%)`);
             faceGrad.addColorStop(1, `hsl(${hue}, 82%, 46%)`);
             ctx.fillStyle = faceGrad;
             ctx.fillRect(x, y, w, h);
 
+            // نوافذ مضيئة
             if (w > 34) {
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
                 for (let wx = x + 8; wx < x + w - 12; wx += 14) {
                     ctx.fillRect(wx, y + 6, 6, h - 12);
                 }
@@ -453,7 +543,6 @@
 
             ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
             ctx.fillRect(x, y, w, 2);
-
             ctx.restore();
         }
 
@@ -466,33 +555,40 @@
 
             drawBackground();
 
+            ctx.save();
             cameraY += (targetCameraY - cameraY) * 0.12;
             ctx.translate(0, cameraY);
 
-            const groundY = canvas.height - 31;
+            // أرضية المدينة في الأسفل
+            const groundY = canvas.height - 30;
             ctx.fillStyle = '#090d16';
             ctx.fillRect(0, groundY, canvas.width, 60);
             ctx.fillStyle = '#fbbf24';
             ctx.fillRect(0, groundY, canvas.width, 2);
 
+            // رسم طوابق البرج المبنية
             blocks.forEach((b, idx) => {
                 if (b.y + cameraY < canvas.height + 50) {
                     draw3DBlock(b.x, b.y, b.w, blockHeight, b.hue, idx === blocks.length - 1 && combo >= 2);
                 }
             });
 
-            if (isPlaying && currentBlock) {
-                currentBlock.x += currentBlock.vx;
-                if (currentBlock.x + currentBlock.w > canvas.width - 6) {
-                    currentBlock.x = canvas.width - 6 - currentBlock.w;
-                    currentBlock.vx *= -1;
-                } else if (currentBlock.x < 6) {
-                    currentBlock.x = 6;
-                    currentBlock.vx *= -1;
+            // تحديث ورسم الطابق الساقط من الرافعة
+            if (isPlaying && fallingBlock) {
+                fallingBlock.vy += 0.65;
+                fallingBlock.y += fallingBlock.vy;
+                const prev = blocks[blocks.length - 1];
+                const targetY = prev.y - blockHeight;
+
+                if (fallingBlock.y >= targetY) {
+                    fallingBlock.y = targetY;
+                    landBlock();
+                } else {
+                    draw3DBlock(fallingBlock.x, fallingBlock.y, fallingBlock.w, blockHeight, fallingBlock.hue, combo >= 2);
                 }
-                draw3DBlock(currentBlock.x, currentBlock.y, currentBlock.w, blockHeight, currentBlock.hue, combo >= 2);
             }
 
+            // موجات التطابق المثالي
             for (let i = shockwaves.length - 1; i >= 0; i--) {
                 const sw = shockwaves[i];
                 sw.x -= 1.2;
@@ -508,6 +604,7 @@
                 if (sw.alpha <= 0) shockwaves.splice(i, 1);
             }
 
+            // القطع المقصوصة المتساقطة
             for (let i = debris.length - 1; i >= 0; i--) {
                 const d = debris[i];
                 d.x += d.vx;
@@ -523,6 +620,7 @@
                 if (d.y - cameraY > canvas.height + 80) debris.splice(i, 1);
             }
 
+            // الشرارات
             for (let i = particles.length - 1; i >= 0; i--) {
                 const p = particles[i];
                 p.x += p.vx;
@@ -539,6 +637,7 @@
                 if (p.alpha <= 0) particles.splice(i, 1);
             }
 
+            // النصوص العائمة
             for (let i = floatingTexts.length - 1; i >= 0; i--) {
                 const ft = floatingTexts[i];
                 ft.y -= 1.2;
@@ -554,20 +653,25 @@
             }
 
             ctx.restore();
+
+            // رسم الرافعة والخطّاف في أعلى الشاشة دائماً
+            drawCraneSystem();
+
+            ctx.restore();
             requestAnimationFrame(loop);
         }
 
         const translations = {
             ar: {
                 backBtn: "🏠 الرئيسية",
-                gameTitle: "🏗️ برج النجوم 3D",
+                gameTitle: "🏗️ برج الرافعة",
                 scoreLabel: "الطوابق",
-                comboLabel: "كومبو مثالي",
+                comboLabel: "تطابق مثالي",
                 bestLabel: "أعلى برج",
-                readyTitle: "🏙️ برج النجوم 3D",
-                readyDesc: "ابنِ ناطحة سحاب من الأرض حتى الفضاء! طابق المكعبات بدقة لتكبير البرج وإشعال وضع الكومبو الناري 🔥",
+                readyTitle: "🏗️ برج الرافعة 3D",
+                readyDesc: "المس الشاشة لفتح خطّاف الرافعة وإسقاط الطوابق بدقة لبناء أطول ناطحة سحاب! 🏙️",
                 playBtn: "▶ ابدأ البناء",
-                tapHint: "👆 المس الشاشة في اللحظة المناسبة لإسقاط الطابق",
+                tapHint: "👆 المس الشاشة لفك الخطّاف وإسقاط الطابق",
                 overTitle: "💥 انهار الطابق!",
                 overDesc: "وصلت إلى ارتفاع:",
                 retryBtn: "🔄 ابنِ من جديد",
@@ -575,14 +679,14 @@
             },
             en: {
                 backBtn: "🏠 Home",
-                gameTitle: "🏗️ Star Tower 3D",
+                gameTitle: "🏗️ Crane Tower",
                 scoreLabel: "Floors",
                 comboLabel: "Combo",
                 bestLabel: "Best",
-                readyTitle: "🏙️ Star Tower 3D",
-                readyDesc: "Build a skyscraper from Earth to space! Match blocks perfectly to grow your tower and trigger fire combos 🔥",
+                readyTitle: "🏗️ Crane Tower 3D",
+                readyDesc: "Tap to release the crane hook and drop floors accurately to build the tallest skyscraper! 🏙️",
                 playBtn: "▶ Start Building",
-                tapHint: "👆 Tap at the right moment to drop the floor",
+                tapHint: "👆 Tap to release hook & drop the floor",
                 overTitle: "💥 Tower Collapsed!",
                 overDesc: "Floors Built:",
                 retryBtn: "🔄 Build Again",
