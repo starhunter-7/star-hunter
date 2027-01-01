@@ -73,16 +73,14 @@
     .btn-back { background: var(--surface-2); border: 1px solid var(--border); color: #fff; padding: 8px 13px; border-radius: 12px; font-size: 0.85rem; font-weight: 800; }
     .modal-title { font-size: 1.05rem; font-weight: 900; color: #fff; text-align: center; flex: 1; }
     .btn-restart { background: linear-gradient(135deg, #f59e0b, #fb923c); color: #111827; padding: 8px 13px; border-radius: 12px; font-size: 0.85rem; font-weight: 900; }
-    .stats-bar { background: #0e121a; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 7px 14px; display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 0.85rem; font-weight: 800; }
+    .stats-bar { background: #0e121a; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 7px 14px; display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 0.85rem; font-weight: 800; }
     .stat-score { color: #fbbf24; font-size: 1rem; font-weight: 900; }
     .stat-best { color: #34d399; font-size: 1rem; font-weight: 900; }
     .stat-extra { color: #38bdf8; font-size: 0.95rem; font-weight: 900; }
     .game-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px; overflow: hidden; position: relative; width: 100%; max-width: 560px; margin: 0 auto; }
     canvas.game-canvas { display: block; width: 100%; max-width: 390px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); touch-action: none; background: #101521; }
-    .hint-text { margin-top: 10px; font-size: 0.8rem; color: var(--muted); font-weight: 700; text-align: center; }
 
     .overlay-card { position: absolute; inset: 0; background: rgba(11, 14, 20, 0.85); backdrop-filter: blur(5px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border-radius: 18px; padding: 20px; text-align: center; z-index: 10; }
-    .overlay-card.hidden { display: none; }
     .overlay-title { font-size: 1.6rem; font-weight: 900; color: #fbbf24; }
     .overlay-sub { font-size: 1rem; font-weight: 700; color: #e2e8f0; }
     .overlay-btn { background: linear-gradient(135deg, #10b981, #34d399); color: #052e16; padding: 11px 26px; border-radius: 14px; font-size: 0.95rem; font-weight: 900; }
@@ -99,8 +97,12 @@
     .mem-card.matched .mem-face { background: linear-gradient(135deg, #065f46, #047857); border-color: #34d399; color: #fff; }
 
     /* Aim */
-    .aim-arena { width: 100%; max-width: 380px; height: 390px; border-radius: 20px; background: #111622; border: 1px solid rgba(244,63,94,0.35); position: relative; overflow: hidden; touch-action: manipulation; }
-    .aim-target { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; cursor: pointer; transform: translate(-50%, -50%); background: radial-gradient(circle, #fda4af, #f43f5e); border: 3px solid #fff; box-shadow: 0 0 18px rgba(244,63,94,0.75); }
+    .aim-arena { width: 100%; max-width: 380px; height: 390px; border-radius: 20px; background: radial-gradient(circle at 50% 50%, rgba(244,63,94,0.12), #111622); border: 1.5px solid rgba(244,63,94,0.45); position: relative; overflow: hidden; touch-action: manipulation; }
+    .aim-guide { position: absolute; top: 12px; left: 12px; right: 12px; text-align: center; font-size: 0.85rem; color: #fda4af; font-weight: 800; pointer-events: none; background: rgba(0,0,0,0.4); padding: 5px 10px; border-radius: 12px; }
+    .aim-target { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.65rem; cursor: pointer; transform: translate(-50%, -50%); background: radial-gradient(circle, #fda4af, #f43f5e); border: 3px solid #fff; box-shadow: 0 0 22px rgba(244,63,94,0.85); animation: pulseTarget 0.7s infinite alternate; }
+    @keyframes pulseTarget { 0% { transform: translate(-50%, -50%) scale(0.95); } 100% { transform: translate(-50%, -50%) scale(1.08); } }
+    .aim-pop { position: absolute; color: #fde047; font-weight: 900; font-size: 1.1rem; pointer-events: none; transform: translate(-50%, -50%); animation: popUp 0.5s ease forwards; }
+    @keyframes popUp { 0% { opacity: 1; transform: translate(-50%, -50%); } 100% { opacity: 0; transform: translate(-50%, -140%); } }
   </style>
 </head>
 <body>
@@ -181,13 +183,15 @@
         footer: 'أركيد النجوم © 2027 • تابع لمنصة صائد النجوم للألعاب', playNow: 'العب الآن ▶',
         best: 'الأعلى:', back: 'رجوع', restart: 'إعادة', score: 'النقاط:', gameOver: 'انتهت اللعبة!',
         playAgain: 'العب مجدداً', adLbl: 'مساحة إعلانية',
+        aimGuide: 'المس الدوائر الحمراء بسرعة قبل انتهاء الـ 30 ثانية! 🎯',
+        dinoUnit: 'متر 🦖',
         games: [
           { id: 'flappy', title: 'طائر النجوم', tag: 'أركيد', desc: 'اضغط للطيران بين الأنابيب المضيئة وحقق أعلى رقم!', emoji: '🐦✨', bg: 'linear-gradient(135deg, #0ea5e9, #1d4ed8)', btn: 'linear-gradient(135deg, #38bdf8, #0ea5e9)' },
           { id: 'g2048', title: '2048', tag: 'ذكاء', desc: 'ادمج الأرقام المتشابهة بالانزلاق للوصول إلى 2048!', emoji: '🔢🔥', bg: 'linear-gradient(135deg, #f59e0b, #ea580c)', btn: 'linear-gradient(135deg, #fbbf24, #f59e0b)' },
           { id: 'brick', title: 'كاسر الطوب', tag: 'كلاسيك', desc: 'حرّك المضرب واكسر كل المكعبات الملونة!', emoji: '🧱🏓', bg: 'linear-gradient(135deg, #8b5cf6, #ec4899)', btn: 'linear-gradient(135deg, #c084fc, #a855f7)' },
           { id: 'memory', title: 'لعبة الذاكرة', tag: 'تركيز', desc: 'طابق البطاقات المتشابهة بأقل عدد من الحركات!', emoji: '🃏🧠', bg: 'linear-gradient(135deg, #10b981, #0f766e)', btn: 'linear-gradient(135deg, #34d399, #10b981)' },
-          { id: 'dino', title: 'دينو رن', tag: 'سرعة', desc: 'اقفز فوق الصبار واركض بأقصى سرعة في الصحراء!', emoji: '🦖🌵', bg: 'linear-gradient(135deg, #64748b, #334155)', btn: 'linear-gradient(135deg, #e2e8f0, #cbd5e1)' },
-          { id: 'aim', title: 'صائد الأهداف', tag: 'ردة فعل', desc: 'تحدي 30 ثانية: اضغط على الأهداف السريعة!', emoji: '🎯⚡', bg: 'linear-gradient(135deg, #f43f5e, #9f1239)', btn: 'linear-gradient(135deg, #fb7185, #f43f5e)' }
+          { id: 'dino', title: 'دينو رن', tag: 'سرعة', desc: 'اقفز فوق الصبار بالأمتار مع ديناصور حقيقي في الصحراء!', emoji: '🦖🌵', bg: 'linear-gradient(135deg, #15803d, #1e293b)', btn: 'linear-gradient(135deg, #4ade80, #22c55e)' },
+          { id: 'aim', title: 'صائد الأهداف', tag: 'ردة فعل', desc: 'تحدي 30 ثانية: اضغط على الأهداف الحمراء السريعة!', emoji: '🎯⚡', bg: 'linear-gradient(135deg, #f43f5e, #9f1239)', btn: 'linear-gradient(135deg, #fb7185, #f43f5e)' }
         ]
       },
       en: {
@@ -196,13 +200,15 @@
         footer: 'Star Arcade © 2027 • Part of Star Hunter Games', playNow: 'Play Now ▶',
         best: 'Best:', back: 'Back', restart: 'Restart', score: 'Score:', gameOver: 'Game Over!',
         playAgain: 'Play Again', adLbl: 'Sponsored Ad',
+        aimGuide: 'Tap the red targets quickly before 30s runs out! 🎯',
+        dinoUnit: 'm 🦖',
         games: [
           { id: 'flappy', title: 'Star Bird', tag: 'Arcade', desc: 'Tap to fly through glowing pipes and beat the record!', emoji: '🐦✨', bg: 'linear-gradient(135deg, #0ea5e9, #1d4ed8)', btn: 'linear-gradient(135deg, #38bdf8, #0ea5e9)' },
           { id: 'g2048', title: '2048', tag: 'Puzzle', desc: 'Slide and merge matching tiles to reach 2048!', emoji: '🔢🔥', bg: 'linear-gradient(135deg, #f59e0b, #ea580c)', btn: 'linear-gradient(135deg, #fbbf24, #f59e0b)' },
           { id: 'brick', title: 'Brick Breaker', tag: 'Classic', desc: 'Move the paddle and smash all colorful bricks!', emoji: '🧱🏓', bg: 'linear-gradient(135deg, #8b5cf6, #ec4899)', btn: 'linear-gradient(135deg, #c084fc, #a855f7)' },
           { id: 'memory', title: 'Memory Match', tag: 'Brain', desc: 'Match all pairs in the fewest possible moves!', emoji: '🃏🧠', bg: 'linear-gradient(135deg, #10b981, #0f766e)', btn: 'linear-gradient(135deg, #34d399, #10b981)' },
-          { id: 'dino', title: 'Dino Run', tag: 'Runner', desc: 'Jump over cacti and run fast in the night desert!', emoji: '🦖🌵', bg: 'linear-gradient(135deg, #64748b, #334155)', btn: 'linear-gradient(135deg, #e2e8f0, #cbd5e1)' },
-          { id: 'aim', title: 'Aim Hunter', tag: 'Reflex', desc: '30-second challenge: tap fast targets to score!', emoji: '🎯⚡', bg: 'linear-gradient(135deg, #f43f5e, #9f1239)', btn: 'linear-gradient(135deg, #fb7185, #f43f5e)' }
+          { id: 'dino', title: 'Dino Run', tag: 'Runner', desc: 'Jump over cacti with a real T-Rex & track meters!', emoji: '🦖🌵', bg: 'linear-gradient(135deg, #15803d, #1e293b)', btn: 'linear-gradient(135deg, #4ade80, #22c55e)' },
+          { id: 'aim', title: 'Aim Hunter', tag: 'Reflex', desc: '30-second challenge: tap fast red targets to score!', emoji: '🎯⚡', bg: 'linear-gradient(135deg, #f43f5e, #9f1239)', btn: 'linear-gradient(135deg, #fb7185, #f43f5e)' }
         ]
       }
     };
@@ -473,41 +479,164 @@
       });
     }
 
-    // 5. DINO RUN
+    // 5. DINO RUN (ديناصور حقيقي + شجر صبار + عداد الأمتار)
     function startDino() {
-      const c = document.createElement('canvas'); c.className = 'game-canvas'; c.width = 360; c.height = 320;
+      const c = document.createElement('canvas'); c.className = 'game-canvas'; c.width = 360; c.height = 340;
       stage.appendChild(c);
       const ctx = c.getContext('2d');
-      let dino = { x: 50, y: 230, vy: 0, grounded: true }, obs = [], frame = 0, score = 0, speed = 4.5;
-      c.onpointerdown = () => { if (dino.grounded) { dino.vy = -11.5; dino.grounded = false; beep(480,'sine',0.1); } };
+      const extra = document.getElementById('extraWrap');
+      const extraVal = document.getElementById('extraVal');
+      extra.style.display = 'inline-block';
+
+      let dino = { x: 48, y: 215, vy: 0, grounded: true, step: 0 };
+      let obs = [], clouds = [{x:80,y:50},{x:240,y:85},{x:340,y:40}];
+      let frame = 0, distance = 0, speed = 4.6, groundOffset = 0;
+
+      function jump() {
+        if (dino.grounded) {
+          dino.vy = -12.2;
+          dino.grounded = false;
+          beep(520, 'sine', 0.11);
+        }
+      }
+      c.onpointerdown = jump;
+
+      function drawDinoShape(x, y, step, grounded) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = '#22c55e'; // أخضر ديناصور
+        // الذيل
+        ctx.beginPath(); ctx.moveTo(0, 26); ctx.lineTo(-14, 18); ctx.lineTo(2, 34); ctx.fill();
+        // الجسم
+        ctx.beginPath(); ctx.roundRect(2, 16, 22, 22, 6); ctx.fill();
+        // البطن الفاتح
+        ctx.fillStyle = '#86efac';
+        ctx.beginPath(); ctx.roundRect(14, 20, 8, 14, 4); ctx.fill();
+        // الرأس والفك
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath(); ctx.roundRect(12, 0, 24, 18, 6); ctx.fill();
+        // العين
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(28, 6, 3.2, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(29, 6, 1.6, 0, Math.PI*2); ctx.fill();
+        // اليد الصغيرة
+        ctx.fillStyle = '#16a34a'; ctx.fillRect(24, 22, 7, 3.5);
+        // الأرجل المتحركة
+        ctx.fillStyle = '#15803d';
+        if (!grounded) {
+          ctx.fillRect(6, 36, 5, 8);
+          ctx.fillRect(16, 34, 5, 8);
+        } else if (step % 2 === 0) {
+          ctx.fillRect(6, 36, 5, 11);
+          ctx.fillRect(16, 36, 5, 6);
+        } else {
+          ctx.fillRect(6, 36, 5, 6);
+          ctx.fillRect(16, 36, 5, 11);
+        }
+        ctx.restore();
+      }
+
+      function drawCactus(x, y, h, big) {
+        ctx.save();
+        ctx.fillStyle = '#10b981';
+        ctx.strokeStyle = '#064e3b';
+        ctx.lineWidth = 1.5;
+        // الساق الرئيسية
+        ctx.beginPath(); ctx.roundRect(x + 7, y - h, 10, h, 5); ctx.fill(); ctx.stroke();
+        // الذراع اليسرى
+        ctx.beginPath(); ctx.roundRect(x, y - h * 0.65, 8, 5, 2); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(x, y - h * 0.85, 5, h * 0.25, 2); ctx.fill();
+        // الذراع اليمنى
+        ctx.beginPath(); ctx.roundRect(x + 16, y - h * 0.55, 8, 5, 2); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(x + 19, y - h * 0.78, 5, h * 0.28, 2); ctx.fill();
+        if (big) {
+          ctx.beginPath(); ctx.roundRect(x + 25, y - h * 0.75, 8, h * 0.75, 4); ctx.fill(); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
       function tick() {
         frame++;
-        if (frame % 8 === 0) { score++; updateScore('dino', score); speed = 4.5 + score * 0.015; }
-        dino.vy += 0.6; dino.y += dino.vy;
-        if (dino.y >= 230) { dino.y = 230; dino.vy = 0; dino.grounded = true; }
-        if (frame % 75 === 0) obs.push({ x: 380, w: 22, h: 36 });
+        if (frame % 6 === 0) {
+          distance++;
+          updateScore('dino', distance);
+          extraVal.innerText = distance + ' ' + I18N[lang].dinoUnit;
+          speed = 4.6 + distance * 0.014;
+        }
+        if (frame % 7 === 0) dino.step++;
 
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 360, 320);
-        ctx.fillStyle = '#334155'; ctx.fillRect(0, 266, 360, 4);
-        ctx.fillStyle = '#38bdf8'; ctx.fillRect(dino.x, dino.y, 30, 36);
+        dino.vy += 0.62;
+        dino.y += dino.vy;
+        const groundY = 262;
+        if (dino.y >= groundY - 47) {
+          dino.y = groundY - 47;
+          dino.vy = 0;
+          dino.grounded = true;
+        }
 
+        if (frame % Math.max(48, Math.floor(82 - distance * 0.1)) === 0) {
+          const big = Math.random() < 0.4;
+          obs.push({ x: 380, w: big ? 32 : 22, h: big ? 44 : 36, big });
+        }
+
+        // السماء الليلية والنجوم
+        const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+        sky.addColorStop(0, '#090d16'); sky.addColorStop(1, '#1e1b4b');
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, 360, groundY);
+
+        // القمر والغيوم
+        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(305, 48, 16, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        clouds.forEach(cl => {
+          cl.x -= 0.6; if (cl.x < -50) cl.x = 390;
+          ctx.beginPath(); ctx.roundRect(cl.x, cl.y, 46, 14, 7); ctx.fill();
+        });
+
+        // الأرضية الصحراوية المتحركة
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(0, groundY, 360, 340 - groundY);
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(360, groundY); ctx.stroke();
+
+        groundOffset = (groundOffset + speed) % 30;
+        ctx.fillStyle = '#475569';
+        for (let gx = -groundOffset; gx < 360; gx += 30) {
+          ctx.fillRect(gx, groundY + 12, 12, 3);
+          ctx.fillRect(gx + 15, groundY + 26, 8, 3);
+        }
+
+        // رسم الصبار وفحص التصادم
         for (let i = obs.length - 1; i >= 0; i--) {
           let o = obs[i]; o.x -= speed;
-          ctx.fillStyle = '#10b981'; ctx.fillRect(o.x, 266 - o.h, o.w, o.h);
-          if (dino.x + 26 > o.x && dino.x + 4 < o.x + o.w && dino.y + 34 > 266 - o.h) {
-            beep(140,'sawtooth',0.3); showGameOver('dino', score); return;
+          drawCactus(o.x, groundY, o.h, o.big);
+          if (dino.x + 28 > o.x + 4 && dino.x + 4 < o.x + o.w - 4 && dino.y + 42 > groundY - o.h + 4) {
+            beep(140, 'sawtooth', 0.35);
+            showGameOver('dino', distance);
+            return;
           }
-          if (o.x < -30) obs.splice(i, 1);
+          if (o.x < -45) obs.splice(i, 1);
         }
+
+        drawDinoShape(dino.x, dino.y, dino.step, dino.grounded);
+
+        // عداد الأمتار داخل اللعبة
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 15px Segoe UI, Tahoma';
+        ctx.textAlign = 'left';
+        ctx.fillText(`🦖 ${distance} m`, 14, 28);
+
         loopId = requestAnimationFrame(tick);
       }
+      extraVal.innerText = '0 ' + I18N[lang].dinoUnit;
       tick();
     }
 
-    // 6. AIM HUNTER
+    // 6. AIM HUNTER (صائد الأهداف مع شرح واضح)
     function startAim() {
       const arena = document.createElement('div'); arena.className = 'aim-arena';
+      const guide = document.createElement('div'); guide.className = 'aim-guide';
+      guide.innerText = I18N[lang].aimGuide;
+      arena.appendChild(guide);
       stage.appendChild(arena);
+
       const extra = document.getElementById('extraWrap');
       const extraVal = document.getElementById('extraVal');
       extra.style.display = 'inline-block';
@@ -515,15 +644,23 @@
       extraVal.innerText = '⏱️ ' + timeLeft + 's';
 
       function spawn() {
-        arena.innerHTML = '';
+        const old = arena.querySelector('.aim-target');
+        if (old) old.remove();
         const t = document.createElement('div'); t.className = 'aim-target';
-        t.style.width = '54px'; t.style.height = '54px';
-        t.style.left = (15 + Math.random() * 70) + '%';
-        t.style.top = (15 + Math.random() * 70) + '%';
+        t.style.width = '58px'; t.style.height = '58px';
+        const px = 16 + Math.random() * 68;
+        const py = 24 + Math.random() * 62;
+        t.style.left = px + '%';
+        t.style.top = py + '%';
         t.innerText = '🎯';
         t.onpointerdown = (e) => {
           e.stopPropagation();
-          score += 10; updateScore('aim', score); beep(650,'triangle',0.09);
+          score += 10; updateScore('aim', score); beep(680, 'triangle', 0.09);
+          const pop = document.createElement('div'); pop.className = 'aim-pop';
+          pop.style.left = px + '%'; pop.style.top = py + '%';
+          pop.innerText = '+10 🔥';
+          arena.appendChild(pop);
+          setTimeout(() => pop.remove(), 500);
           spawn();
         };
         arena.appendChild(t);
