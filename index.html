@@ -3,18 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صائد النجوم | منصة ألعاب الفضاء المجانية</title>
-    
-    <!-- ربط أيقونة التطبيق وملف PWA وصورة المشاركة -->
+    <title>صائد النجوم | منصة ألعاب أون لاين مجانية</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/jpeg" href="image_9279c73e.jpg">
     <link rel="apple-touch-icon" href="image_9279c73e.jpg">
     <meta property="og:title" content="صائد النجوم - ألعاب أون لاين مجانية">
-    <meta property="og:description" content="العب صائد النجوم مباشرة من متصفحك بدون تحميل! تحدى النيازك واجمع النجوم بالقمر السحري والمركبات الفضائية.">
+    <meta property="og:description" content="العب صائد النجوم وضربة حرة مباشرة من متصفحك بدون تحميل! تحدى رفقاتك واجمع النجوم.">
     <meta property="og:image" content="https://github.io">
     <meta name="theme-color" content="#0c0d10">
-    <meta name="description" content="العب صائد النجوم مباشرة من متصفحك بدون تحميل! تحدى النيازك واجمع النجوم بالقمر السحري والمركبات الفضائية.">
-
     <style>
         :root {
             --bg-main: #0c0d10;
@@ -27,357 +23,125 @@
             --text-muted: #9ca3af;
             --border-color: #272a36;
         }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; line-height: 1.6; overflow-x: hidden; }
+        .navbar { background: rgba(21, 23, 30, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); padding: 12px 18px; position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; }
+        .brand { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; color: var(--gold-light); text-decoration: none; }
+        .lang-btn { background: var(--bg-panel); border: 1px solid var(--gold); color: var(--gold-light); padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .wrapper { max-width: 680px; margin: 0 auto; padding: 20px 16px 50px; }
+        .hero-box { background: linear-gradient(145deg, #181a22 0%, #101116 100%); border: 1px solid var(--border-color); border-radius: 22px; padding: 24px 18px; text-align: center; margin-bottom: 24px; }
+        .hero-tag { display: inline-block; background: rgba(245, 158, 11, 0.15); color: var(--gold-light); padding: 4px 14px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
+        .hero-box h1 { font-size: 25px; margin-bottom: 8px; color: #ffffff; }
+        .hero-box h1 span { color: var(--gold-light); }
+        .hero-box p { color: var(--text-muted); font-size: 13.5px; max-width: 500px; margin: 0 auto 18px; }
+        .score-strip { display: flex; justify-content: center; gap: 16px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; }
+        .score-cell { flex: 1; text-align: center; }
+        .score-cell small { display: block; color: var(--text-muted); font-size: 11px; }
+        .score-cell strong { font-size: 17px; color: var(--gold-light); }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+        /* شبكة الألعاب المتاحة */
+        .section-heading { font-size: 18px; font-weight: bold; color: var(--gold-light); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 26px; }
+        .game-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: 0.2s; }
+        .game-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+        .badge-new { position: absolute; top: 10px; right: 10px; background: #ef4444; color: #fff; font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 20px; z-index: 2; }
+        .card-top { height: 115px; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+        .bg-space { background: linear-gradient(180deg, #1e1b4b 0%, #3b0764 100%); }
+        .bg-pitch { background: linear-gradient(180deg, #064e3b 0%, #047857 100%); }
+        .float-anim { animation: hoverAnim 2.5s ease-in-out infinite; display: inline-block; }
+        @keyframes hoverAnim { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+        .card-content { padding: 14px 12px; text-align: center; }
+        .card-title { font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 4px; }
+        .card-desc { font-size: 11px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4; }
+        .play-link { display: block; width: 100%; background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); color: #000; text-decoration: none; padding: 10px; border-radius: 10px; font-size: 13.5px; font-weight: 800; }
+        .play-link.green { background: linear-gradient(90deg, #10b981 0%, #059669 100%); color: #052e16; }
 
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            min-height: 100vh;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* شريط التنقل العلوي */
-        .navbar {
-            background: rgba(21, 23, 30, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            padding: 12px 18px;
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--gold-light);
-            text-decoration: none;
-        }
-
-        .lang-btn {
-            background: var(--bg-panel);
-            border: 1px solid var(--gold);
-            color: var(--gold-light);
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: 0.2s;
-        }
-
-        .lang-btn:active {
-            transform: scale(0.95);
-        }
-
-        .wrapper {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 24px 16px 50px;
-        }
-
-        /* قسم الترحيب */
-        .hero-box {
-            background: linear-gradient(145deg, #181a22 0%, #101116 100%);
-            border: 1px solid var(--border-color);
-            border-radius: 22px;
-            padding: 28px 20px;
-            text-align: center;
-            margin-bottom: 24px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-tag {
-            display: inline-block;
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--gold-light);
-            padding: 4px 14px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: bold;
-            margin-bottom: 12px;
-        }
-
-        .hero-box h1 {
-            font-size: 26px;
-            margin-bottom: 10px;
-            color: #ffffff;
-        }
-
-        .hero-box h1 span {
-            color: var(--gold-light);
-        }
-
-        .hero-box p {
-            color: var(--text-muted);
-            font-size: 14px;
-            max-width: 500px;
-            margin: 0 auto 20px;
-        }
-
-        /* شريط إنجازات اللاعب */
-        .score-strip {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            background: var(--bg-main);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px;
-            margin-bottom: 20px;
-        }
-
-        .score-cell {
-            flex: 1;
-            text-align: center;
-        }
-
-        .score-cell small {
-            display: block;
-            color: var(--text-muted);
-            font-size: 11px;
-        }
-
-        .score-cell strong {
-            font-size: 17px;
-            color: var(--gold-light);
-        }
-
-        .start-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
-            color: #000000;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 800;
-            padding: 14px 36px;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 300px;
-            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);
-            transition: 0.2s;
-        }
-
-        .start-btn:active {
-            transform: scale(0.97);
-        }
-
-        /* أقسام التعليمات والمواصفات */
-        .info-section {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .info-section h3 {
-            font-size: 17px;
-            color: var(--gold-light);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 8px;
-        }
-
-        .steps-list {
-            list-style: none;
-        }
-
-        .steps-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 10px;
-            font-size: 13.5px;
-            color: #e5e7eb;
-        }
-
-        .step-num {
-            background: var(--gold);
-            color: #000;
-            font-weight: bold;
-            width: 22px;
-            height: 22px;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .specs-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        .spec-card {
-            background: var(--bg-panel);
-            padding: 12px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-        }
-
-        .spec-card span {
-            display: block;
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-bottom: 3px;
-        }
-
-        .spec-card strong {
-            font-size: 13px;
-            color: #fff;
-        }
-
-        .whatsapp-share {
-            background: var(--emerald);
-            color: #052e16;
-            border: none;
-            width: 100%;
-            padding: 14px;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 800;
-            cursor: pointer;
-            margin-top: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        footer {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 12px;
-            margin-top: 30px;
-        }
+        /* التعليمات والمواصفات */
+        .info-section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 18px; margin-bottom: 18px; }
+        .info-section h3 { font-size: 16px; color: var(--gold-light); margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+        .steps-list { list-style: none; }
+        .steps-list li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 13px; color: #e5e7eb; }
+        .step-num { background: var(--gold); color: #000; font-weight: bold; width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+        .whatsapp-share { background: var(--emerald); color: #052e16; border: none; width: 100%; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        footer { text-align: center; color: var(--text-muted); font-size: 12px; margin-top: 24px; }
     </style>
 </head>
 <body>
 
-    <!-- الشريط العلوي -->
     <nav class="navbar">
         <a href="index.html" class="brand">🌙 <span data-key="brandName">صائد النجوم</span></a>
         <button class="lang-btn" onclick="toggleLanguage()" id="langToggleBtn">🌐 English</button>
     </nav>
 
     <div class="wrapper">
-        <!-- قسم المقدمة -->
         <div class="hero-box">
-            <div class="hero-tag" data-key="heroTag">⚡ تجربة لعب فورية بدون تحميل</div>
-            <h1 data-key="heroTitle">مغامرة الفضاء بين <span>النجوم والنيازك</span></h1>
-            <p data-key="heroDesc">تحكّم بالهلال السحري أو اختر مركبتك الفضائية، اجمع أكبر عدد من النجوم المتوهجة، واهرب بذكاء من النيازك المشتعلة!</p>
+            <div class="hero-tag" data-key="heroTag">⚡ ألعاب متصفح فورية بدون تحميل</div>
+            <h1 data-key="heroTitle">العب، اجمع النجوم، <span>وتحدّى رفقاتك</span></h1>
+            <p data-key="heroDesc">رصيد نجومك مشترك بين كل الألعاب! اجمع النجوم في أي لعبة واستعملها لتشتري مركبات وخلفيات جديدة.</p>
 
             <div class="score-strip">
                 <div class="score-cell">
-                    <small data-key="savedStarsLabel">رصيد نجومك المحفوظ</small>
+                    <small data-key="savedStarsLabel">رصيد نجومك المشترك</small>
                     <strong id="homeScore">0 ⭐</strong>
                 </div>
                 <div style="width: 1px; background: var(--border-color);"></div>
                 <div class="score-cell">
-                    <small data-key="bestLevelLabel">أعلى مرحلة وصلتلها</small>
+                    <small data-key="bestLevelLabel">أعلى مرحلة بصائد النجوم</small>
                     <strong id="homeLevel">1 🚀</strong>
                 </div>
             </div>
-
-            <a href="star-hunter.html" class="start-btn" data-key="playNowBtn">▶ ابدأ اللعب الآن</a>
         </div>
 
-        <!-- قسم طريقة اللعب -->
-        <div class="info-section">
-            <h3 data-key="howToTitle">🕹️ شلون بتلعب وتفوز؟</h3>
-            <ul class="steps-list">
-                <li>
-                    <span class="step-num">1</span>
-                    <span data-key="step1">حرّك السلة والمركبة يمين ويسار باللمس على الشاشة أو باستخدام أزرار الأسهم.</span>
-                </li>
-                <li>
-                    <span class="step-num">2</span>
-                    <span data-key="step2">القط النجوم الذهبية والزرقاء والقوس قزحية لترفع رصيدك قبل ما يخلص وقت المرحلة (60 ثانية).</span>
-                </li>
-                <li>
-                    <span class="step-num">3</span>
-                    <span data-key="step3">انتبه من النيازك الحمراء! أي اصطدام بينقص قلب من قلوبك الثلاثة، وإذا خلصوا بتنفجر المركبة.</span>
-                </li>
-                <li>
-                    <span class="step-num">4</span>
-                    <span data-key="step4">استعمل النجوم اللي جمعتها لتشتري درع حماية، مغناطيس، مركبات جديدة، وخلفيات فضائية خيالية!</span>
-                </li>
-            </ul>
-        </div>
-
-        <!-- قسم أسرار الاحتراف -->
-        <div class="info-section">
-            <h3 data-key="tipsTitle">💡 أسرار لتجيب أعلى رقم قياسي</h3>
-            <ul class="steps-list">
-                <li>
-                    <span class="step-num">★</span>
-                    <span data-key="tip1">لا تلحق نجمة بعيدة إذا كان في نيزك نازل بطريقك؛ سلامة قلوبك أهم من نجمة وحدة!</span>
-                </li>
-                <li>
-                    <span class="step-num">★</span>
-                    <span data-key="tip2">فعّل "الدرع الواقي" من قائمة الترقيات أول ما تجمع 250 نجمة، لأنه بينقذك من انفجار مؤكد.</span>
-                </li>
-                <li>
-                    <span class="step-num">★</span>
-                    <span data-key="tip3">خلي عينك دايماً على أعلى الشاشة لتشوف مكان سقوط النيازك والنجوم النادرة قبل ما توصل لعندك.</span>
-                </li>
-            </ul>
-        </div>
-
-        <!-- بطاقة تفاصيل اللعبة -->
-        <div class="info-section">
-            <h3 data-key="specsTitle">📋 بطاقة اللعبة</h3>
-            <div class="specs-grid">
-                <div class="spec-card">
-                    <span data-key="spec1Label">الأجهزة المدعومة</span>
-                    <strong data-key="spec1Val">موبايل، تابلت، كمبيوتر</strong>
+        <!-- قائمة الألعاب -->
+        <div class="section-heading" data-key="gamesHeading">🎮 اختر لعبتك المفضلة</div>
+        <div class="games-grid">
+            <!-- اللعبة الأولى: صائد النجوم -->
+            <div class="game-card">
+                <div class="card-top bg-space">
+                    <span class="float-anim">🧺⭐</span>
                 </div>
-                <div class="spec-card">
-                    <span data-key="spec2Label">نظام الحفظ</span>
-                    <strong data-key="spec2Val">حفظ تلقائي للنجوم والمركبات</strong>
-                </div>
-                <div class="spec-card">
-                    <span data-key="spec3Label">المركبات المتاحة</span>
-                    <strong data-key="spec3Val">الهلال، الصاروخ، العربة، الصحن الطائر</strong>
-                </div>
-                <div class="spec-card">
-                    <span data-key="spec4Label">الاشتراك والتكلفة</span>
-                    <strong data-key="spec4Val">مجانية 100% بدون تسجيل</strong>
+                <div class="card-content">
+                    <div class="card-title" data-key="g1Title">صائد النجوم</div>
+                    <div class="card-desc" data-key="g1Desc">اجمع النجوم بالسلة واهرب من النيازك النارية ☄️</div>
+                    <a href="star-hunter.html" class="play-link" data-key="playBtn">▶ العب الآن</a>
                 </div>
             </div>
 
+            <!-- اللعبة الثانية: ضربة حرة -->
+            <div class="game-card">
+                <span class="badge-new" data-key="newBadge">جديد 🔥</span>
+                <div class="card-top bg-pitch">
+                    <span class="float-anim" style="animation-delay: 0.8s;">⚽🥅</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-title" data-key="g2Title">ضربة حرة</div>
+                    <div class="card-desc" data-key="g2Desc">سدد ركلات الجزاء بذكاء واربح نجوم مضاعفة 🎯</div>
+                    <a href="penalty.html" class="play-link green" data-key="playBtn2">▶ العب الآن</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- طريقة اللعب -->
+        <div class="info-section">
+            <h3 data-key="howToTitle">💡 شلون بيشتغل نظام النجوم المشترك؟</h3>
+            <ul class="steps-list">
+                <li>
+                    <span class="step-num">1</span>
+                    <span data-key="step1">أي نجمة بتجمعها بلعبة "صائد النجوم" أو هدف بتسجله بلعبة "ضربة حرة" بينضاف فوراً لرصيدك العام.</span>
+                </li>
+                <li>
+                    <span class="step-num">2</span>
+                    <span data-key="step2">استعمل نجومك لتفتح مركبات فضائية جديدة (صاروخ، عربة، صحن طائر) وخلفيات خيالية.</span>
+                </li>
+                <li>
+                    <span class="step-num">3</span>
+                    <span data-key="step3">كل الألعاب شغالة مباشرة عالهاتف والكمبيوتر بدون تحميل أو تسجيل حساب.</span>
+                </li>
+            </ul>
             <button class="whatsapp-share" onclick="shareGame()" data-key="shareBtn">📲 ابعت التحدي لرفقاتك عالواتساب</button>
         </div>
 
-        <footer data-key="footerText">جميع الحقوق محفوظة © لعبة صائد النجوم</footer>
+        <footer data-key="footerText">جميع الحقوق محفوظة © منصة صائد النجوم للألعاب</footer>
     </div>
 
     <script>
@@ -391,96 +155,73 @@
             ar: {
                 brandName: "صائد النجوم",
                 langBtn: "🌐 English",
-                heroTag: "⚡ تجربة لعب فورية بدون تحميل",
-                heroTitle: "مغامرة الفضاء بين <span>النجوم والنيازك</span>",
-                heroDesc: "تحكّم بالهلال السحري أو اختر مركبتك الفضائية، اجمع أكبر عدد من النجوم المتوهجة، واهرب بذكاء من النيازك المشتعلة!",
-                savedStarsLabel: "رصيد نجومك المحفوظ",
-                bestLevelLabel: "أعلى مرحلة وصلتلها",
-                playNowBtn: "▶ ابدأ اللعب الآن",
-                howToTitle: "🕹️ شلون بتلعب وتفوز؟",
-                step1: "حرّك السلة والمركبة يمين ويسار باللمس على الشاشة أو باستخدام أزرار الأسهم.",
-                step2: "القط النجوم الذهبية والزرقاء والقوس قزحية لترفع رصيدك قبل ما يخلص وقت المرحلة (60 ثانية).",
-                step3: "انتبه من النيازك الحمراء! أي اصطدام بينقص قلب من قلوبك الثلاثة، وإذا خلصوا بتنفجر المركبة.",
-                step4: "استعمل النجوم اللي جمعتها لتشتري درع حماية، مغناطيس، مركبات جديدة، وخلفيات فضائية خيالية!",
-                tipsTitle: "💡 أسرار لتجيب أعلى رقم قياسي",
-                tip1: "لا تلحق نجمة بعيدة إذا كان في نيزك نازل بطريقك؛ سلامة قلوبك أهم من نجمة وحدة!",
-                tip2: "فعّل 'الدرع الواقي' من قائمة الترقيات أول ما تجمع 250 نجمة، لأنه بينقذك من انفجار مؤكد.",
-                tip3: "خلي عينك دايماً على أعلى الشاشة لتشوف مكان سقوط النيازك والنجوم النادرة قبل ما توصل لعندك.",
-                specsTitle: "📋 بطاقة اللعبة",
-                spec1Label: "الأجهزة المدعومة",
-                spec1Val: "موبايل، تابلت، كمبيوتر",
-                spec2Label: "نظام الحفظ",
-                spec2Val: "حفظ تلقائي للنجوم والمركبات",
-                spec3Label: "المركبات المتاحة",
-                spec3Val: "الهلال، الصاروخ، العربة، الصحن الطائر",
-                spec4Label: "الاشتراك والتكلفة",
-                spec4Val: "مجانية 100% بدون تسجيل",
+                heroTag: "⚡ ألعاب متصفح فورية بدون تحميل",
+                heroTitle: "العب، اجمع النجوم، <span>وتحدّى رفقاتك</span>",
+                heroDesc: "رصيد نجومك مشترك بين كل الألعاب! اجمع النجوم في أي لعبة واستعملها لتشتري مركبات وخلفيات جديدة.",
+                savedStarsLabel: "رصيد نجومك المشترك",
+                bestLevelLabel: "أعلى مرحلة بصائد النجوم",
+                gamesHeading: "🎮 اختر لعبتك المفضلة",
+                g1Title: "صائد النجوم",
+                g1Desc: "اجمع النجوم بالسلة واهرب من النيازك النارية ☄️",
+                g2Title: "ضربة حرة",
+                g2Desc: "سدد ركلات الجزاء بذكاء واربح نجوم مضاعفة 🎯",
+                newBadge: "جديد 🔥",
+                playBtn: "▶ العب الآن",
+                playBtn2: "▶ العب الآن",
+                howToTitle: "💡 شلون بيشتغل نظام النجوم المشترك؟",
+                step1: "أي نجمة بتجمعها بلعبة 'صائد النجوم' أو هدف بتسجله بلعبة 'ضربة حرة' بينضاف فوراً لرصيدك العام.",
+                step2: "استعمل نجومك لتفتح مركبات فضائية جديدة (صاروخ، عربة، صحن طائر) وخلفيات خيالية.",
+                step3: "كل الألعاب شغالة مباشرة عالهاتف والكمبيوتر بدون تحميل أو تسجيل حساب.",
                 shareBtn: "📲 ابعت التحدي لرفقاتك عالواتساب",
-                footerText: "جميع الحقوق محفوظة © لعبة صائد النجوم"
+                footerText: "جميع الحقوق محفوظة © منصة صائد النجوم للألعاب"
             },
             en: {
                 brandName: "Star Hunter",
                 langBtn: "🌐 عربي",
-                heroTag: "⚡ Instant Browser Play • No Download",
-                heroTitle: "Space Adventure Between <span>Stars & Meteors</span>",
-                heroDesc: "Control the magical crescent or unlock space vehicles, catch glowing stars, and dodge fiery meteors!",
-                savedStarsLabel: "Your Saved Stars",
-                bestLevelLabel: "Highest Level Reached",
-                playNowBtn: "▶ Play Now",
-                howToTitle: "🕹️ How to Play & Win",
-                step1: "Move your basket and ship left or right by touching the screen or using arrow buttons.",
-                step2: "Catch gold, blue, and rainbow stars to boost your score before the 60-second timer runs out.",
-                step3: "Watch out for red meteors! Hitting one costs a heart, and losing all 3 hearts explodes your ship.",
-                step4: "Spend your collected stars on shields, magnets, new space vehicles, and cosmic backgrounds!",
-                tipsTitle: "💡 Pro Tips for High Scores",
-                tip1: "Never chase a far star if a meteor is blocking your path; keeping your hearts is the top priority!",
-                tip2: "Buy the 'Protective Shield' upgrade as soon as you hit 250 stars to survive a direct meteor hit.",
-                tip3: "Keep your eyes near the top of the screen to spot incoming meteors and rare rainbow stars early.",
-                specsTitle: "📋 Game Overview",
-                spec1Label: "Supported Devices",
-                spec1Val: "Mobile, Tablet & Desktop",
-                spec2Label: "Progress System",
-                spec2Val: "Auto-Save Stars & Unlocks",
-                spec3Label: "Space Fleet",
-                spec3Val: "Crescent, Rocket, Rover, UFO",
-                spec4Label: "Price & Access",
-                spec4Val: "100% Free • No Sign-up",
+                heroTag: "⚡ Instant Browser Games • No Download",
+                heroTitle: "Play, Collect Stars, <span>& Challenge Friends</span>",
+                heroDesc: "Your star balance is shared across all games! Earn stars in any game and spend them on ships & worlds.",
+                savedStarsLabel: "Shared Star Balance",
+                bestLevelLabel: "Star Hunter Best Level",
+                gamesHeading: "🎮 Choose Your Game",
+                g1Title: "Star Hunter",
+                g1Desc: "Catch glowing stars and dodge fiery meteors ☄️",
+                g2Title: "Free Kick",
+                g2Desc: "Score penalty kicks and hit 2X targets 🎯",
+                newBadge: "NEW 🔥",
+                playBtn: "▶ Play Now",
+                playBtn2: "▶ Play Now",
+                howToTitle: "💡 How Shared Stars Work",
+                step1: "Every star caught in 'Star Hunter' or goal scored in 'Free Kick' is added directly to your shared balance.",
+                step2: "Spend your stars to unlock new space vehicles (Rocket, Rover, UFO) and cosmic backgrounds.",
+                step3: "All games run instantly on mobile and desktop with zero downloads or sign-ups.",
                 shareBtn: "📲 Challenge Friends on WhatsApp",
-                footerText: "All Rights Reserved © Star Hunter Game"
+                footerText: "All Rights Reserved © Star Hunter Games"
             }
         };
 
         let currentLang = localStorage.getItem('siteLang') || 'ar';
-
         function applyLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('siteLang', lang);
             const htmlRoot = document.getElementById('htmlRoot');
             htmlRoot.lang = lang;
             htmlRoot.dir = lang === 'ar' ? 'rtl' : 'ltr';
-
             document.getElementById('langToggleBtn').innerText = translations[lang].langBtn;
-
             document.querySelectorAll('[data-key]').forEach(el => {
                 const key = el.getAttribute('data-key');
-                if (translations[lang][key]) {
-                    el.innerHTML = translations[lang][key];
-                }
+                if (translations[lang][key]) el.innerHTML = translations[lang][key];
             });
         }
-
-        function toggleLanguage() {
-            applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
-        }
-
+        function toggleLanguage() { applyLanguage(currentLang === 'ar' ? 'en' : 'ar'); }
         applyLanguage(currentLang);
 
         function shareGame() {
-            const bestLvl = saved ? (saved.bestLevel || 1) : 1;
+            const stars = saved ? (saved.score || 0) : 0;
             const url = window.location.href;
             const text = currentLang === 'ar'
-                ? `🌙🚀 جربت لعبة "صائد النجوم"؟ وصلت للمرحلة ${bestLvl}! اتحداك تكسر رقمي وتتفادى النيازك بدون تحميل:\n${url}`
-                : `🌙🚀 Have you tried "Star Hunter"? I reached Level ${bestLvl}! Beat my record right in your browser:\n${url}`;
+                ? `🎮🔥 جربت منصة ألعاب "صائد النجوم"؟ جمعت ${stars} نجمة ⭐! ادخل العب "صائد النجوم" و"ضربة حرة" بدون تحميل:\n${url}`
+                : `🎮🔥 Check out "Star Hunter" browser games! I collected ${stars} stars ⭐! Play Star Hunter & Free Kick right now:\n${url}`;
             window.open(`https://wa.me{encodeURIComponent(text)}`, '_blank');
         }
     </script>
