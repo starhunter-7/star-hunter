@@ -1,1212 +1,658 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" id="gameHtml">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>عالم صيد النجوم الخيالي</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-user-select: none;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: #0b0e17;
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            height: 100dvh;
-            overflow: hidden;
-            padding: 6px;
-        }
-
-        .top-bar {
-            width: 100%;
-            max-width: 450px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 5px;
-            margin-bottom: 5px;
-            flex-shrink: 0;
-        }
-
-        .stat-box {
-            background: #151b2b;
-            border: 1px solid #2a3550;
-            border-radius: 20px;
-            padding: 4px 8px;
-            font-size: 12px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 3px;
-            flex: 1;
-            justify-content: center;
-        }
-
-        .stat-level { color: #38bdf8; }
-        .stat-score { color: #fbbf24; }
-        .stat-lives { color: #ef4444; letter-spacing: 1px; }
-        .stat-time { color: #a78bfa; }
-
-        .game-container {
-            position: relative;
-            width: 100%;
-            max-width: 450px;
-            flex: 1;
-            min-height: 200px;
-            background: linear-gradient(180deg, #1e1b4b 0%, #3b0764 65%, #1e1b4b 100%);
-            border: 2px solid #2e1065;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
-            transition: transform 0.05s;
-        }
-
-        .inner-hud {
-            position: absolute;
-            top: 8px;
-            left: 12px;
-            right: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        .speed-tag {
-            align-self: flex-end;
-            background: rgba(15, 23, 42, 0.6);
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-size: 11px;
-            color: #38bdf8;
-            font-weight: bold;
-            margin-bottom: 4px;
-        }
-
-        .tip-banner {
-            font-size: 12px;
-            color: #e2e8f0;
-            background: rgba(15, 23, 42, 0.55);
-            padding: 4px 12px;
-            border-radius: 20px;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
-        }
-
-        canvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .controls-bar {
-            width: 100%;
-            max-width: 450px;
-            background: #151b2b;
-            border: 1px solid #2a3550;
-            border-radius: 10px;
-            padding: 5px 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 5px;
-            flex-shrink: 0;
-        }
-
-        .arrow-btn {
-            background: #1e293b;
-            border: 1px solid #334155;
-            color: #fbbf24;
-            font-size: 18px;
-            width: 52px;
-            height: 36px;
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .arrow-btn:active {
-            background: #334155;
-            transform: scale(0.95);
-        }
-
-        .controls-hint {
-            font-size: 11px;
-            color: #94a3b8;
-        }
-
-        .action-grid {
-            width: 100%;
-            max-width: 450px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 5px;
-            margin-top: 5px;
-            flex-shrink: 0;
-        }
-
-        .action-btn {
-            background: #151b2b;
-            border: 1px solid #2a3550;
-            color: #e2e8f0;
-            padding: 8px 4px;
-            border-radius: 8px;
-            font-size: 11.5px;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-        }
-
-        .action-btn:active { transform: scale(0.97); }
-        .btn-sound { background: #064e3b; border-color: #059669; }
-        .btn-upgrade { background: #4c1d95; border-color: #7c3aed; color: #fff; }
-        .btn-vehicles { background: #78350f; border-color: #d97706; color: #fef3c7; }
-        .btn-bg { background: #1e3a8a; border-color: #3b82f6; color: #dbeafe; }
-
-        .modal-overlay {
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(5, 8, 17, 0.92);
-            backdrop-filter: blur(4px);
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 10px;
-            z-index: 100;
-        }
-
-        .modal-box {
-            position: relative;
-            background: #161e31;
-            border: 1px solid #334155;
-            border-radius: 16px;
-            width: 100%;
-            max-width: 380px;
-            max-height: 95%;
-            overflow-y: auto;
-            padding: 14px;
-            text-align: center;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.9);
-        }
-
-        .top-close-x {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: #ef4444;
-            color: #ffffff;
-            border: none;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5);
-            z-index: 10;
-        }
-
-        .modal-title {
-            color: #fbbf24;
-            font-size: 18px;
-            margin-bottom: 3px;
-        }
-
-        .modal-subtitle {
-            color: #94a3b8;
-            font-size: 11px;
-            margin-bottom: 10px;
-        }
-
-        .list-item {
-            background: #0f1523;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 8px 10px;
-            margin-bottom: 7px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .item-info {
-            text-align: right;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .item-sub {
-            font-size: 10px;
-            color: #94a3b8;
-            font-weight: normal;
-            display: block;
-        }
-
-        .item-btn {
-            background: #10b981;
-            color: #fff;
-            border: none;
-            padding: 6px 10px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 11px;
-            cursor: pointer;
-            min-width: 80px;
-        }
-
-        .item-btn.equipped { background: #3b82f6; }
-        .item-btn.select { background: #d97706; }
-        .item-btn:disabled {
-            background: #334155;
-            color: #94a3b8;
-            cursor: not-allowed;
-        }
-
-        .restart-btn {
-            width: 100%;
-            background: #3b82f6;
-            color: white;
-            border: none;
-            padding: 11px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: bold;
-            margin-top: 10px;
-            cursor: pointer;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>صائد النجوم</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#0b0e17;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100vh;height:100dvh;overflow:hidden;padding:6px;touch-action:none}
+.top-bar{width:100%;max-width:450px;display:flex;justify-content:space-between;gap:5px;margin-bottom:5px;flex-shrink:0}
+.stat-box{background:#151b2b;border:1px solid #2a3550;border-radius:20px;padding:4px 8px;font-size:12px;font-weight:bold;display:flex;align-items:center;gap:3px;flex:1;justify-content:center}
+.stat-level{color:#38bdf8}.stat-score{color:#fbbf24}.stat-lives{color:#ef4444}.stat-time{color:#a78bfa}
+.game-container{position:relative;width:100%;max-width:450px;flex:1;min-height:220px;background:linear-gradient(180deg,#1e1b4b 0%,#3b0764 65%,#1e1b4b 100%);border:2px solid #2e1065;border-radius:16px;overflow:hidden;transition:transform 0.05s}
+.inner-hud{position:absolute;top:8px;left:12px;right:12px;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:5}
+.speed-tag{align-self:flex-end;background:rgba(15,23,42,0.6);padding:2px 8px;border-radius:10px;font-size:11px;color:#38bdf8;font-weight:bold;margin-bottom:4px;transition:0.3s}
+.speed-tag.rush{background:rgba(220,38,38,0.8);color:#fef08a;box-shadow:0 0 10px rgba(239,68,68,0.6)}
+.tip-banner{font-size:12px;color:#e2e8f0;background:rgba(15,23,42,0.55);padding:4px 12px;border-radius:20px}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.controls-bar{width:100%;max-width:450px;background:#151b2b;border:1px solid #2a3550;border-radius:10px;padding:5px 12px;display:flex;justify-content:space-between;align-items:center;margin-top:5px;flex-shrink:0}
+.arrow-btn{background:#1e293b;border:1px solid #334155;color:#fbbf24;font-size:18px;width:52px;height:36px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:none}
+.controls-hint{font-size:11px;color:#94a3b8}
+.action-grid{width:100%;max-width:450px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:5px;flex-shrink:0}
+.action-btn{background:#151b2b;border:1px solid #2a3550;color:#e2e8f0;padding:8px 4px;border-radius:8px;font-size:11.5px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
+.btn-sound{background:#064e3b;border-color:#059669}.btn-upgrade{background:#4c1d95;border-color:#7c3aed;color:#fff}.btn-vehicles{background:#78350f;border-color:#d97706;color:#fef3c7}.btn-bg{background:#1e3a8a;border-color:#3b82f6;color:#dbeafe}
+.modal-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(5,8,17,0.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:10px;z-index:100}
+.modal-box{position:relative;background:#161e31;border:1px solid #334155;border-radius:16px;width:100%;max-width:380px;max-height:95%;overflow-y:auto;padding:14px;text-align:center}
+.top-close-x{position:absolute;top:10px;left:10px;background:#ef4444;color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:15px;font-weight:bold;cursor:pointer;z-index:10}
+.modal-title{color:#fbbf24;font-size:18px;margin-bottom:3px}.modal-subtitle{color:#94a3b8;font-size:11px;margin-bottom:10px}
+.list-item{background:#0f1523;border:1px solid #1e293b;border-radius:10px;padding:8px 10px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item-info{text-align:right;font-size:12px;font-weight:bold}.item-sub{font-size:10px;color:#94a3b8;font-weight:normal;display:block}
+.item-btn{background:#10b981;color:#fff;border:none;padding:6px 10px;border-radius:8px;font-weight:bold;font-size:11px;cursor:pointer;min-width:80px}
+.item-btn.equipped{background:#3b82f6}.item-btn.select{background:#d97706}.item-btn:disabled{background:#334155;color:#94a3b8;cursor:not-allowed}
+.restart-btn{width:100%;background:#3b82f6;color:#fff;border:none;padding:11px;border-radius:10px;font-size:14px;font-weight:bold;margin-top:10px;cursor:pointer}
+</style>
 </head>
 <body>
 
-    <div class="top-bar">
-        <div class="stat-box stat-level"><span id="lblLvl">م</span> <span id="levelDisplay">1</span></div>
-        <div class="stat-box stat-score">⭐ <span id="scoreDisplay">0</span></div>
-        <div class="stat-box stat-lives" id="livesDisplay">❤️❤️❤️</div>
-        <div class="stat-box stat-time">⏱️ <span id="timeDisplay">60</span></div>
+<div class="top-bar">
+  <div class="stat-box stat-level"><span id="lblLvl">م</span> <span id="levelDisplay">1</span></div>
+  <div class="stat-box stat-score">⭐ <span id="scoreDisplay">0</span></div>
+  <div class="stat-box stat-lives" id="livesDisplay">❤️❤️❤️</div>
+  <div class="stat-box stat-time">⏱️ <span id="timeDisplay">60</span></div>
+</div>
+
+<div class="game-container" id="gameContainer">
+  <div class="inner-hud">
+    <div class="speed-tag" id="speedDisplay">سرعة 1.0x</div>
+    <div class="tip-banner" id="tipBanner">العب على مهلك — شوف الهدف وبعدين اتحرك</div>
+  </div>
+  <canvas id="gameCanvas"></canvas>
+
+  <div class="modal-overlay" id="upgradeModal">
+    <div class="modal-box">
+      <button class="top-close-x" onclick="closeAllModals()">✖</button>
+      <h2 class="modal-title" id="tUpgTitle">🛠️ ترقية القدرات</h2>
+      <p class="modal-subtitle"><span id="tUpgBal">رصيدك:</span> <span class="modalScoreSpan" style="color:#fbbf24;font-weight:bold;">0</span> ⭐</p>
+      <div class="list-item"><div class="item-info" id="tUpg1">🧲 مغناطيس المجرة</div><button class="item-btn" id="btnMagnet" onclick="buyUpgrade('magnet')">ترقية 300 ⭐</button></div>
+      <div class="list-item"><div class="item-info" id="tUpg2">✨ توسيع السلة</div><button class="item-btn" id="btnAura" onclick="buyUpgrade('aura')">ترقية 400 ⭐</button></div>
+      <div class="list-item"><div class="item-info" id="tUpg3">🌈 حظ النجوم</div><button class="item-btn" id="btnLuck" onclick="buyUpgrade('luck')">ترقية 350 ⭐</button></div>
+      <div class="list-item"><div class="item-info" id="tUpg4">⚡ مضاعفة النقاط</div><button class="item-btn" id="btnMulti" onclick="buyUpgrade('multi')">ترقية 300 ⭐</button></div>
+      <div class="list-item"><div class="item-info">🛡️ <span id="tUpg5">درع النيازك</span> (<span id="shieldStatus">غير مفعل</span>)</div><button class="item-btn" id="btnShield" onclick="buyUpgrade('shield')">شراء 250 ⭐</button></div>
+      <div class="list-item"><div class="item-info" id="tUpg6">❤️ قلب إضافي</div><button class="item-btn" id="btnHeart" onclick="buyUpgrade('heart')">شراء 200 ⭐</button></div>
     </div>
+  </div>
 
-    <div class="game-container" id="gameContainer">
-        <div class="inner-hud">
-            <div class="speed-tag" id="speedDisplay">سرعة 1.0x</div>
-            <div class="tip-banner" id="tipBanner">العب على مهلك — شوف الهدف وبعدين اتحرك</div>
-        </div>
-
-        <canvas id="gameCanvas"></canvas>
-
-        <div class="modal-overlay" id="upgradeModal">
-            <div class="modal-box">
-                <button class="top-close-x" onclick="closeAllModals()">✖</button>
-                <h2 class="modal-title" id="tUpgTitle">🛠️ ترقية القدرات</h2>
-                <p class="modal-subtitle"><span id="tUpgBal">رصيدك الحالي:</span> <span class="modalScoreSpan" style="color:#fbbf24;font-weight:bold;">0</span> ⭐</p>
-
-                <div class="list-item">
-                    <div class="item-info" id="tUpg1">🧲 مغناطيس المجرة (م 0/5)</div>
-                    <button class="item-btn" id="btnMagnet" onclick="buyUpgrade('magnet')">ترقية 300 ⭐</button>
-                </div>
-
-                <div class="list-item">
-                    <div class="item-info" id="tUpg2">✨ توسيع سلة الالتقاط (م 0/5)</div>
-                    <button class="item-btn" id="btnAura" onclick="buyUpgrade('aura')">ترقية 400 ⭐</button>
-                </div>
-
-                <div class="list-item">
-                    <div class="item-info" id="tUpg3">🌈 حظ النجوم القوس قزحية (م 0/5)</div>
-                    <button class="item-btn" id="btnLuck" onclick="buyUpgrade('luck')">ترقية 350 ⭐</button>
-                </div>
-
-                <div class="list-item">
-                    <div class="item-info" id="tUpg4">⚡ مضاعفة النقاط (م 0/5)</div>
-                    <button class="item-btn" id="btnMulti" onclick="buyUpgrade('multi')">ترقية 300 ⭐</button>
-                </div>
-
-                <div class="list-item">
-                    <div class="item-info">🛡️ <span id="tUpg5">درع ضد النيازك</span> (<span id="shieldStatus">غير مفعل</span>)</div>
-                    <button class="item-btn" id="btnShield" onclick="buyUpgrade('shield')">شراء 250 ⭐</button>
-                </div>
-
-                <div class="list-item">
-                    <div class="item-info" id="tUpg6">❤️ استعادة قلب إضافي</div>
-                    <button class="item-btn" id="btnHeart" onclick="buyUpgrade('heart')">شراء 200 ⭐</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="modal-overlay" id="vehiclesModal">
-            <div class="modal-box">
-                <button class="top-close-x" onclick="closeAllModals()">✖</button>
-                <h2 class="modal-title" id="tVehTitle">🚀 أسطول المركبات الفضائية</h2>
-                <p class="modal-subtitle"><span id="tVehSub">اختر أو اشترِ مركبتك المفضلة • رصيدك:</span> <span class="modalScoreSpan" style="color:#fbbf24;font-weight:bold;">0</span> ⭐</p>
-                <div id="vehiclesListContainer"></div>
-            </div>
-        </div>
-
-        <div class="modal-overlay" id="bgModal">
-            <div class="modal-box">
-                <button class="top-close-x" onclick="closeAllModals()">✖</button>
-                <h2 class="modal-title" id="tBgTitle">🌌 العوالم والخلفيات الخيالية</h2>
-                <p class="modal-subtitle"><span id="tBgSub">اختر عالمك الفضائي • رصيدك:</span> <span class="modalScoreSpan" style="color:#fbbf24;font-weight:bold;">0</span> ⭐</p>
-                <div id="bgListContainer"></div>
-            </div>
-        </div>
-
-        <div class="modal-overlay" id="gameOverModal">
-            <div class="modal-box">
-                <h2 class="modal-title" id="tOverTitle">💥 انفجرت المركبة!</h2>
-                <p class="modal-subtitle" id="tOverSub">اصطدمت بنيزك فضائي مدمر!</p>
-                <div style="font-size: 15px; margin: 8px 0; color: #fbbf24;">
-                    <span id="tOverScore">رصيد نجومك المحفوظ:</span> <span id="finalScore">0</span> ⭐
-                </div>
-                <div style="font-size: 12px; color: #38bdf8;">
-                    <span id="tOverLvl">أعلى مرحلة وصلت لها:</span> <span id="bestLevelDisplay">1</span>
-                </div>
-                <button class="restart-btn" id="tRestartBtn" onclick="restartGame()">🔄 العب من الأول</button>
-            </div>
-        </div>
+  <div class="modal-overlay" id="vehiclesModal">
+    <div class="modal-box">
+      <button class="top-close-x" onclick="closeAllModals()">✖</button>
+      <h2 class="modal-title" id="tVehTitle">🚀 المركبات الفضائية</h2>
+      <p class="modal-subtitle"><span id="tVehSub">رصيدك:</span> <span class="modalScoreSpan" style="color:#fbbf24;font-weight:bold;">0</span> ⭐</p>
+      <div id="vehiclesListContainer"></div>
     </div>
+  </div>
 
-    <div class="controls-bar">
-        <button class="arrow-btn" id="btnRight">▶</button>
-        <span class="controls-hint" id="tCtrlHint">أزرار التحكم 🎮 أو المس الشاشة</span>
-        <button class="arrow-btn" id="btnLeft">◀</button>
+  <div class="modal-overlay" id="bgModal">
+    <div class="modal-box">
+      <button class="top-close-x" onclick="closeAllModals()">✖</button>
+      <h2 class="modal-title" id="tBgTitle">🌌 الخلفيات الخيالية</h2>
+      <p class="modal-subtitle"><span id="tBgSub">رصيدك:</span> <span class="modalScoreSpan" style="color:#fbbf24;font-weight:bold;">0</span> ⭐</p>
+      <div id="bgListContainer"></div>
     </div>
+  </div>
 
-    <div class="action-grid">
-        <button class="action-btn btn-vehicles" id="btnVehMenu" onclick="openVehiclesMenu()">🚀 المركبات</button>
-        <button class="action-btn btn-bg" id="btnBgMenu" onclick="openBgMenu()">🌌 الخلفيات</button>
-        <button class="action-btn btn-upgrade" id="btnUpgMenu" onclick="openUpgradeMenu()">🛠️ الترقيات</button>
-        <button class="action-btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 الصوت</button>
-        <button class="action-btn" id="pauseBtn" onclick="togglePause()">⏸️ إيقاف</button>
-        <button class="action-btn" id="btnHome" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
+  <div class="modal-overlay" id="gameOverModal">
+    <div class="modal-box">
+      <h2 class="modal-title" id="tOverTitle">💥 انفجرت المركبة!</h2>
+      <p class="modal-subtitle" id="tOverSub">اصطدمت بنيزك فضائي!</p>
+      <div style="font-size:15px;margin:8px 0;color:#fbbf24;"><span id="tOverScore">النجوم المحفوظة:</span> <span id="finalScore">0</span> ⭐</div>
+      <div style="font-size:12px;color:#38bdf8;"><span id="tOverLvl">أعلى مرحلة:</span> <span id="bestLevelDisplay">1</span></div>
+      <button class="restart-btn" id="tRestartBtn" onclick="restartGame()">🔄 العب من الأول</button>
     </div>
+  </div>
+</div>
 
-    <script>
-        const canvas = document.getElementById('gameCanvas');
-        const ctx = canvas.getContext('2d');
-        const gameContainer = document.getElementById('gameContainer');
+<div class="controls-bar">
+  <button class="arrow-btn" id="btnRight">▶</button>
+  <span class="controls-hint" id="tCtrlHint">أزرار التحكم 🎮 أو المس الشاشة</span>
+  <button class="arrow-btn" id="btnLeft">◀</button>
+</div>
 
-        function resizeCanvas() {
-            canvas.width = gameContainer.clientWidth || 360;
-            canvas.height = gameContainer.clientHeight || 500;
+<div class="action-grid">
+  <button class="action-btn btn-vehicles" id="btnVehMenu" onclick="openVehiclesMenu()">🚀 المركبات</button>
+  <button class="action-btn btn-bg" id="btnBgMenu" onclick="openBgMenu()">🌌 الخلفيات</button>
+  <button class="action-btn btn-upgrade" id="btnUpgMenu" onclick="openUpgradeMenu()">🛠️ الترقيات</button>
+  <button class="action-btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 الصوت</button>
+  <button class="action-btn" id="pauseBtn" onclick="togglePause()">⏸️ إيقاف</button>
+  <button class="action-btn" id="btnHome" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
+</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const gameContainer = document.getElementById('gameContainer');
+
+function resizeCanvas() {
+  const rect = gameContainer.getBoundingClientRect();
+  canvas.width = rect.width > 0 ? rect.width : 360;
+  canvas.height = rect.height > 0 ? rect.height : 480;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+const isEn = (localStorage.getItem('siteLang') || 'ar') === 'en';
+if (isEn) {
+  document.getElementById('gameHtml').lang = 'en';
+  document.getElementById('gameHtml').dir = 'ltr';
+  document.getElementById('lblLvl').innerText = 'Lvl';
+  document.getElementById('tipBanner').innerText = 'Take it easy — spot the target then move';
+  document.getElementById('tCtrlHint').innerText = 'Controls 🎮 or Touch Screen';
+  document.getElementById('btnVehMenu').innerText = '🚀 Fleet';
+  document.getElementById('btnBgMenu').innerText = '🌌 Worlds';
+  document.getElementById('btnUpgMenu').innerText = '🛠️ Upgrades';
+  document.getElementById('soundBtn').innerText = '🔊 Sound';
+  document.getElementById('pauseBtn').innerText = '⏸️ Pause';
+  document.getElementById('btnHome').innerText = '🏠 Home';
+  document.getElementById('tUpgTitle').innerText = '🛠️ Upgrades';
+  document.getElementById('tUpgBal').innerText = 'Balance:';
+  document.getElementById('tVehTitle').innerText = '🚀 Space Fleet';
+  document.getElementById('tVehSub').innerText = 'Balance:';
+  document.getElementById('tBgTitle').innerText = '🌌 Cosmic Worlds';
+  document.getElementById('tBgSub').innerText = 'Balance:';
+  document.getElementById('tOverTitle').innerText = '💥 Ship Exploded!';
+  document.getElementById('tOverSub').innerText = 'You hit a meteor!';
+  document.getElementById('tOverScore').innerText = 'Saved Stars:';
+  document.getElementById('tOverLvl').innerText = 'Best Level:';
+  document.getElementById('tRestartBtn').innerText = '🔄 Play Again';
+  document.getElementById('tUpg5').innerText = 'Meteor Shield';
+  document.getElementById('tUpg6').innerText = '❤️ Extra Heart';
+}
+
+let soundEnabled = true;
+let audioCtx = null;
+function playTone(f, t, d, v) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = t; o.frequency.setValueAtTime(f, audioCtx.currentTime);
+    g.gain.setValueAtTime(v || 0.1, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + d);
+    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + d);
+  } catch (e) {}
+}
+
+const vehiclesCatalog = [
+  { id: 'basket', name: isEn ? '🧺 Glowing Star Basket' : '🧺 سلة النجوم المضيئة', desc: isEn ? 'Classic glowing basket' : 'سلة صيد النجوم الأساسية', cost: 0 },
+  { id: 'rocket', name: isEn ? '🚀 Classic Rocket' : '🚀 الصاروخ الكلاسيكي', desc: isEn ? 'Fast space rocket' : 'سريع ومتوازن للمراوغة', cost: 0 },
+  { id: 'rover', name: isEn ? '🏎️ Space Rover' : '🏎️ عربة الفضاء المدرعة', desc: isEn ? '4-wheel lunar rover' : 'عربة قمرية بـ 4 عجلات وإضاءة', cost: 400 },
+  { id: 'ufo', name: isEn ? '🛸 Flying Saucer' : '🛸 الصحن الطائر الخارق', desc: isEn ? 'Alien UFO ship' : 'مركبة فضائية بأضواء متوهجة', cost: 700 },
+  { id: 'phoenix', name: isEn ? '🔥 Golden Phoenix' : '🔥 الصاروخ الذهبي الناري', desc: isEn ? 'Twin-thruster starship' : 'صاروخ لهب مزدوج وأجنحة ذهبية', cost: 1000 }
+];
+
+const bgCatalog = [
+  { id: 'nebula', name: isEn ? '🌠 Purple Night Sky' : '🌠 سماء الليل البنفسجية', desc: isEn ? 'Clouds & moon ground' : 'سماء خيالية مع غيوم وأرضية قمرية', cost: 0, css: 'linear-gradient(180deg, #1e1b4b 0%, #3b0764 70%, #1e1b4b 100%)' },
+  { id: 'deep', name: isEn ? '🌌 Deep Cosmos' : '🌌 الفضاء العميق', desc: isEn ? 'Dark universe' : 'ظلام الكون الهادئ مع النجوم', cost: 0, css: 'radial-gradient(circle at center, #111827 0%, #050811 100%)' },
+  { id: 'saturn', name: isEn ? '🪐 Saturn & Rings' : '🪐 كوكب زحل وحلقاته', desc: isEn ? 'Ringed planet view' : 'منظر خيالي لكوكب زحل', cost: 300, css: 'radial-gradient(circle at top right, #451a03 0%, #0f172a 70%)' },
+  { id: 'aurora', name: isEn ? '☀️ Magic Aurora' : '☀️ الشفق القطبي السحري', desc: isEn ? 'Emerald lights' : 'أضواء زمردية وزرقاء متوهجة', cost: 500, css: 'linear-gradient(180deg, #064e3b 0%, #1e1b4b 50%, #050811 100%)' },
+  { id: 'blackhole', name: isEn ? '🕳️ Golden Black Hole' : '🕳️ الثقب الأسود الذهبي', desc: isEn ? 'Golden vortex' : 'دوامة طاقة ذهبية عملاقة', cost: 800, css: 'radial-gradient(circle at center, #78350f 0%, #1c1917 45%, #000000 100%)' }
+];
+
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem('starCatcherSaveV2')); } catch (e) {}
+if (!saved) {
+  let oldS = 0;
+  try { oldS = Number(JSON.parse(localStorage.getItem('starCatcherSave')).score) || 0; } catch (e) {}
+  saved = {
+    score: oldS, bestLevel: 1, currentVehicle: 'basket', unlockedVehicles: ['basket', 'rocket'],
+    currentBg: 'nebula', unlockedBgs: ['nebula', 'deep'],
+    upgrades: { magnet: { level: 0, cost: 300, max: 5 }, aura: { level: 0, cost: 400, max: 5 }, luck: { level: 0, cost: 350, max: 5 }, multi: { level: 0, cost: 300, max: 5 }, shield: { active: false, cost: 250 } }
+  };
+}
+
+let score = saved.score || 0, bestLevel = saved.bestLevel || 1;
+let currentVehicle = (saved.currentVehicle === 'moon' || !saved.currentVehicle) ? 'basket' : saved.currentVehicle;
+let unlockedVehicles = saved.unlockedVehicles || ['basket', 'rocket'];
+if (!unlockedVehicles.includes('basket')) unlockedVehicles.push('basket');
+
+let currentBg = saved.currentBg || 'nebula', unlockedBgs = saved.unlockedBgs || ['nebula', 'deep'];
+let upgrades = saved.upgrades;
+let level = 1, lives = 3, invuln = 0, timeLeft = 60, isPaused = false, isGameOver = false;
+let lastMeteorTime = Date.now(); // لتوقيت نزول النيزك كل 4 ثواني
+
+function saveGame() {
+  try {
+    localStorage.setItem('starCatcherSaveV2', JSON.stringify({ score, bestLevel: Math.max(bestLevel, level), currentVehicle, unlockedVehicles, currentBg, unlockedBgs, upgrades }));
+    localStorage.setItem('starCatcherSave', JSON.stringify({ score, bestLevel: Math.max(bestLevel, level) }));
+  } catch (e) {}
+}
+
+function applyBg() {
+  const b = bgCatalog.find(x => x.id === currentBg) || bgCatalog[0];
+  gameContainer.style.background = b.css;
+}
+applyBg();
+document.getElementById('scoreDisplay').innerText = score;
+document.getElementById('speedDisplay').innerText = isEn ? 'Speed 1.0x' : 'سرعة 1.0x';
+
+const player = { x: canvas.width / 2, y: canvas.height - 55, speed: 8.5, targetX: null, tilt: 0 };
+let stars = [], rocks = [], particles = [], texts = [], bgStars = [];
+for (let i = 0; i < 45; i++) bgStars.push({ x: Math.random() * 450, y: Math.random() * 700, s: Math.random() * 2 + 0.5, sp: Math.random() * 0.4 + 0.1 });
+
+let moveLeft = false, moveRight = false;
+const bL = document.getElementById('btnLeft'), bR = document.getElementById('btnRight');
+
+bL.addEventListener('pointerdown', () => { moveLeft = true; player.targetX = null; });
+bL.addEventListener('pointerup', () => moveLeft = false);
+bL.addEventListener('pointerleave', () => moveLeft = false);
+
+bR.addEventListener('pointerdown', () => { moveRight = true; player.targetX = null; });
+bR.addEventListener('pointerup', () => moveRight = false);
+bR.addEventListener('pointerleave', () => moveRight = false);
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (!isPaused && !isGameOver) player.targetX = e.clientX - canvas.getBoundingClientRect().left;
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (!isPaused && !isGameOver && e.buttons > 0) player.targetX = e.clientX - canvas.getBoundingClientRect().left;
+});
+canvas.addEventListener('touchmove', (e) => {
+  if (!isPaused && !isGameOver && e.touches.length > 0) player.targetX = e.touches[0].clientX - canvas.getBoundingClientRect().left;
+}, { passive: true });
+
+function closeAllModals() {
+  document.getElementById('upgradeModal').style.display = 'none';
+  document.getElementById('vehiclesModal').style.display = 'none';
+  document.getElementById('bgModal').style.display = 'none';
+  isPaused = false;
+  lastMeteorTime = Date.now(); // إعادة ضبط مؤقت النيزك عند الإغلاق
+}
+
+function updateScoresUI() {
+  document.querySelectorAll('.modalScoreSpan').forEach(el => el.innerText = score);
+  document.getElementById('scoreDisplay').innerText = score;
+}
+
+function openUpgradeMenu() {
+  isPaused = true; updateScoresUI();
+  const uT = isEn ? 'Upgrade' : 'ترقية', bT = isEn ? 'Buy' : 'شراء', mT = isEn ? 'Maxed' : 'مكتمل';
+  document.getElementById('tUpg1').innerText = isEn ? `🧲 Magnet (${upgrades.magnet.level}/5)` : `🧲 مغناطيس (${upgrades.magnet.level}/5)`;
+  document.getElementById('btnMagnet').innerText = upgrades.magnet.level >= 5 ? mT : `${uT} ${upgrades.magnet.cost} ⭐`;
+  document.getElementById('btnMagnet').disabled = score < upgrades.magnet.cost || upgrades.magnet.level >= 5;
+
+  document.getElementById('tUpg2').innerText = isEn ? `✨ Basket (${upgrades.aura.level}/5)` : `✨ السلة (${upgrades.aura.level}/5)`;
+  document.getElementById('btnAura').innerText = upgrades.aura.level >= 5 ? mT : `${uT} ${upgrades.aura.cost} ⭐`;
+  document.getElementById('btnAura').disabled = score < upgrades.aura.cost || upgrades.aura.level >= 5;
+
+  document.getElementById('tUpg3').innerText = isEn ? `🌈 Luck (${upgrades.luck.level}/5)` : `🌈 الحظ (${upgrades.luck.level}/5)`;
+  document.getElementById('btnLuck').innerText = upgrades.luck.level >= 5 ? mT : `${uT} ${upgrades.luck.cost} ⭐`;
+  document.getElementById('btnLuck').disabled = score < upgrades.luck.cost || upgrades.luck.level >= 5;
+
+  document.getElementById('tUpg4').innerText = isEn ? `⚡ Multiplier (${upgrades.multi.level}/5)` : `⚡ مضاعفة (${upgrades.multi.level}/5)`;
+  document.getElementById('btnMulti').innerText = upgrades.multi.level >= 5 ? mT : `${uT} ${upgrades.multi.cost} ⭐`;
+  document.getElementById('btnMulti').disabled = score < upgrades.multi.cost || upgrades.multi.level >= 5;
+
+  document.getElementById('shieldStatus').innerText = upgrades.shield.active ? (isEn ? 'On ✅' : 'مفعل ✅') : (isEn ? 'Off' : 'غير مفعل');
+  document.getElementById('btnShield').innerText = upgrades.shield.active ? (isEn ? 'Ready' : 'جاهز') : `${bT} ${upgrades.shield.cost} ⭐`;
+  document.getElementById('btnShield').disabled = score < upgrades.shield.cost || upgrades.shield.active;
+
+  document.getElementById('btnHeart').innerText = lives >= 3 ? (isEn ? 'Full' : 'ممتلئ') : `${bT} 200 ⭐`;
+  document.getElementById('btnHeart').disabled = score < 200 || lives >= 3;
+
+  document.getElementById('upgradeModal').style.display = 'flex';
+}
+
+function buyUpgrade(t) {
+  if (t === 'shield' && score >= upgrades.shield.cost && !upgrades.shield.active) { score -= upgrades.shield.cost; upgrades.shield.active = true; playTone(600, 'triangle', 0.2); }
+  else if (t === 'heart' && score >= 200 && lives < 3) { score -= 200; lives++; updateLives(); playTone(600, 'triangle', 0.2); }
+  else if (upgrades[t] && score >= upgrades[t].cost && upgrades[t].level < 5) { score -= upgrades[t].cost; upgrades[t].level++; upgrades[t].cost = Math.floor(upgrades[t].cost * 1.4); playTone(600, 'triangle', 0.2); }
+  saveGame(); openUpgradeMenu();
+}
+
+function openVehiclesMenu() {
+  isPaused = true; updateScoresUI();
+  const c = document.getElementById('vehiclesListContainer'); c.innerHTML = '';
+  vehiclesCatalog.forEach(v => {
+    const un = unlockedVehicles.includes(v.id), eq = currentVehicle === v.id;
+    const txt = eq ? (isEn ? 'Selected ✅' : 'مُختارة ✅') : (un ? (isEn ? 'Select' : 'اختيار') : (isEn ? `Buy ${v.cost} ⭐` : `شراء ${v.cost} ⭐`));
+    const cls = 'item-btn' + (eq ? ' equipped' : (un ? ' select' : ''));
+    c.innerHTML += `<div class="list-item"><div class="item-info" style="text-align:${isEn?'left':'right'}">${v.name}<span class="item-sub">${v.desc}</span></div><button class="${cls}" ${(eq||(!un&&score<v.cost))?'disabled':''} onclick="pickVeh('${v.id}',${v.cost})">${txt}</button></div>`;
+  });
+  document.getElementById('vehiclesModal').style.display = 'flex';
+}
+
+function pickVeh(id, cost) {
+  if (unlockedVehicles.includes(id)) currentVehicle = id;
+  else if (score >= cost) { score -= cost; unlockedVehicles.push(id); currentVehicle = id; }
+  playTone(700, 'triangle', 0.2); saveGame(); openVehiclesMenu();
+}
+
+function openBgMenu() {
+  isPaused = true; updateScoresUI();
+  const c = document.getElementById('bgListContainer'); c.innerHTML = '';
+  bgCatalog.forEach(b => {
+    const un = unlockedBgs.includes(b.id), eq = currentBg === b.id;
+    const txt = eq ? (isEn ? 'Active ✅' : 'مُفعّلة ✅') : (un ? (isEn ? 'Activate' : 'تفعيل') : (isEn ? `Buy ${b.cost} ⭐` : `شراء ${b.cost} ⭐`));
+    const cls = 'item-btn' + (eq ? ' equipped' : (un ? ' select' : ''));
+    c.innerHTML += `<div class="list-item"><div class="item-info" style="text-align:${isEn?'left':'right'}">${b.name}<span class="item-sub">${b.desc}</span></div><button class="${cls}" ${(eq||(!un&&score<b.cost))?'disabled':''} onclick="pickBg('${b.id}',${b.cost})">${txt}</button></div>`;
+  });
+  document.getElementById('bgModal').style.display = 'flex';
+}
+
+function pickBg(id, cost) {
+  if (unlockedBgs.includes(id)) currentBg = id;
+  else if (score >= cost) { score -= cost; unlockedBgs.push(id); currentBg = id; }
+  applyBg(); playTone(700, 'triangle', 0.2); saveGame(); openBgMenu();
+}
+
+function updateLives() {
+  document.getElementById('livesDisplay').innerText = '❤️'.repeat(lives) + '🖤'.repeat(3 - lives);
+}
+
+// مؤقت الجولة والسرعة الإضافية عند نصف النهاية (آخر 30 ثانية)
+setInterval(() => {
+  if (!isPaused && !isGameOver) {
+    timeLeft--;
+    document.getElementById('timeDisplay').innerText = timeLeft;
+
+    const speedEl = document.getElementById('speedDisplay');
+    const tipEl = document.getElementById('tipBanner');
+    const baseMult = 1 + (level - 1) * 0.2;
+
+    if (timeLeft === 30) {
+      // تنبيه عند الوصول لنصف النهاية!
+      addText(canvas.width / 2, canvas.height * 0.4, isEn ? '🔥 HALF-TIME RUSH!' : '🔥 سرعة نصف النهاية!', '#fbbf24', 20);
+      playTone(600, 'triangle', 0.15);
+      setTimeout(() => playTone(850, 'triangle', 0.25), 120);
+    }
+
+    if (timeLeft <= 30 && timeLeft > 0) {
+      const rushMult = (baseMult + 0.5).toFixed(1);
+      speedEl.innerText = isEn ? `🔥 Speed ${rushMult}x` : `🔥 سرعة ${rushMult}x`;
+      speedEl.classList.add('rush');
+      tipEl.innerText = isEn ? '🔥 Fast stars rush! Catch as many as you can!' : '🔥 النجوم عم تنزل أسرع! لحّق اجمع أكبر عدد!';
+    } else {
+      speedEl.innerText = isEn ? `Speed ${baseMult.toFixed(1)}x` : `سرعة ${baseMult.toFixed(1)}x`;
+      speedEl.classList.remove('rush');
+      tipEl.innerText = isEn ? 'Take it easy — spot the target then move' : 'العب على مهلك — شوف الهدف وبعدين اتحرك';
+    }
+
+    if (timeLeft <= 0) {
+      level++; timeLeft = 60;
+      document.getElementById('levelDisplay').innerText = level;
+      saveGame(); playTone(800, 'triangle', 0.25);
+    }
+  }
+}, 1000);
+
+function spawnStar() {
+  const r = Math.random(), lb = upgrades.luck.level * 0.05;
+  let col = '#fbbf24', pts = 10, rad = 17;
+  if (r < 0.08 + lb) { col = '#e879f9'; pts = 50; rad = 21; }
+  else if (r < 0.30 + lb) { col = '#38bdf8'; pts = 25; rad = 18; }
+  
+  // زيادة سرعة النجوم عند نصف النهاية (آخر 30 ثانية)
+  const isHalfTimeRush = timeLeft <= 30;
+  const speedBoost = isHalfTimeRush ? 1.5 : 0;
+
+  stars.push({
+    x: Math.random() * (canvas.width - 50) + 25,
+    y: -25,
+    r: rad,
+    sp: (Math.random() * 1.6 + 2.0) + (level * 0.3) + speedBoost,
+    col, pts,
+    aura: Math.random() < 0.35
+  });
+}
+
+// نيزك صغير وأنيق ينزل واحد كل 4 ثواني ☄️
+function spawnRock() {
+  const rad = Math.random() * 3 + 10; // حجم صغير (نصف قطر 10 إلى 13 بكسل)
+  const isHalfTimeRush = timeLeft <= 30;
+  rocks.push({
+    x: Math.random() * (canvas.width - rad * 2) + rad,
+    y: -30,
+    r: rad,
+    sp: (2.6 + level * 0.4) + (isHalfTimeRush ? 0.8 : 0)
+  });
+}
+
+function addText(x, y, txt, col, size) {
+  texts.push({ x: Math.max(40, Math.min(canvas.width - 40, x)), y, txt, col, a: 1, size: size || 17 });
+}
+
+function boom(x, y, col) {
+  for (let i = 0; i < 30; i++) particles.push({ x, y, vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.5) * 10, r: Math.random() * 4 + 2, col: i % 2 === 0 ? '#ef4444' : col, a: 1 });
+}
+
+function drawPlayer() {
+  if (invuln > 0 && Math.floor(Date.now() / 100) % 2 === 0) return;
+  player.y = canvas.height - 52;
+  ctx.save(); ctx.translate(player.x, player.y);
+
+  if (currentVehicle === 'basket') {
+    const bw = 40 + upgrades.aura.level * 10, bh = 24, topY = 2;
+    ctx.beginPath(); ctx.moveTo(-bw, topY); ctx.lineTo(bw, topY); ctx.lineTo(bw * 0.75, topY + bh); ctx.lineTo(-bw * 0.75, topY + bh); ctx.closePath();
+    ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fill();
+    ctx.strokeStyle = upgrades.shield.active ? '#10b981' : 'rgba(255,255,255,0.65)'; ctx.lineWidth = 2; ctx.stroke();
+
+    ctx.beginPath();
+    for (let x = -bw * 0.6; x <= bw * 0.6; x += bw * 0.3) {
+      ctx.moveTo(x, topY); ctx.lineTo(x * 0.8, topY + bh);
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.fillStyle = upgrades.shield.active ? '#10b981' : '#fff';
+    ctx.fillRect(-bw - 3, topY - 3, (bw + 3) * 2, 6);
+  } else {
+    ctx.beginPath(); ctx.arc(0, 0, 44 + upgrades.aura.level * 12, 0, Math.PI * 2);
+    ctx.strokeStyle = upgrades.shield.active ? 'rgba(16,185,129,0.8)' : 'rgba(251,191,36,0.22)'; ctx.lineWidth = upgrades.shield.active ? 3 : 1.5; ctx.stroke();
+    ctx.rotate(player.tilt);
+
+    if (currentVehicle === 'rocket') {
+      ctx.beginPath(); ctx.moveTo(-8, 22); ctx.lineTo(0, 36); ctx.lineTo(8, 22); ctx.fillStyle = '#38bdf8'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, -25); ctx.lineTo(15, 15); ctx.lineTo(15, 22); ctx.lineTo(-15, 22); ctx.lineTo(-15, 15); ctx.closePath(); ctx.fillStyle = '#f8fafc'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, -25); ctx.lineTo(8, -8); ctx.lineTo(-8, -8); ctx.closePath(); ctx.fillStyle = '#ef4444'; ctx.fill();
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(-20, 10, 5, 12); ctx.fillRect(15, 10, 5, 12);
+      ctx.beginPath(); ctx.arc(0, 2, 6, 0, Math.PI * 2); ctx.fillStyle = '#0284c7'; ctx.fill();
+    } else if (currentVehicle === 'rover') {
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-18, -12, 36, 26);
+      ctx.beginPath(); ctx.arc(0, -6, 11, Math.PI, 0); ctx.fillStyle = '#38bdf8'; ctx.fill();
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(-22, -10, 6, 10); ctx.fillRect(16, -10, 6, 10); ctx.fillRect(-22, 4, 6, 10); ctx.fillRect(16, 4, 6, 10);
+    } else if (currentVehicle === 'ufo') {
+      ctx.beginPath(); ctx.arc(0, -4, 14, Math.PI, 0); ctx.fillStyle = '#34d399'; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, 2, 26, 9, 0, 0, Math.PI * 2); ctx.fillStyle = '#94a3b8'; ctx.fill();
+    } else if (currentVehicle === 'phoenix') {
+      ctx.beginPath(); ctx.moveTo(0, -28); ctx.lineTo(16, 16); ctx.lineTo(16, 22); ctx.lineTo(-16, 22); ctx.lineTo(-16, 16); ctx.closePath(); ctx.fillStyle = '#fbbf24'; ctx.fill();
+      ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(-16, 5); ctx.lineTo(-26, 22); ctx.lineTo(-16, 22); ctx.moveTo(16, 5); ctx.lineTo(26, 22); ctx.lineTo(16, 22); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function drawStar(s) {
+  let rot = Math.PI / 2 * 3, step = Math.PI / 5, outR = s.r, inR = s.r * 0.48;
+  ctx.save();
+  if (s.aura) {
+    ctx.beginPath(); ctx.setLineDash([4, 4]); ctx.arc(s.x, s.y, outR + 7, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(253,224,71,0.5)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
+  }
+  ctx.beginPath(); ctx.moveTo(s.x, s.y - outR);
+  for (let i = 0; i < 5; i++) {
+    ctx.lineTo(s.x + Math.cos(rot) * outR, s.y + Math.sin(rot) * outR); rot += step;
+    ctx.lineTo(s.x + Math.cos(rot) * inR, s.y + Math.sin(rot) * inR); rot += step;
+  }
+  ctx.closePath(); ctx.fillStyle = s.col; ctx.fill(); ctx.restore();
+}
+
+// رسم النيزك الصغير المتوهج ☄️
+function drawRock(rk) {
+  ctx.save();
+  ctx.translate(rk.x, rk.y);
+
+  const flicker = Math.random() * 8;
+  const tailGrad = ctx.createLinearGradient(0, 0, 0, -rk.r * 3.2);
+  tailGrad.addColorStop(0, 'rgba(239, 68, 68, 0.9)');
+  tailGrad.addColorStop(0.5, 'rgba(249, 115, 22, 0.5)');
+  tailGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+
+  ctx.beginPath();
+  ctx.moveTo(-rk.r * 1.0, 0);
+  ctx.lineTo(0, -rk.r * 3.1 - flicker);
+  ctx.lineTo(rk.r * 1.0, 0);
+  ctx.closePath();
+  ctx.fillStyle = tailGrad;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(-rk.r * 0.6, 0);
+  ctx.lineTo(0, -rk.r * 1.8 - flicker * 0.4);
+  ctx.lineTo(rk.r * 0.6, 0);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(251, 191, 36, 0.85)';
+  ctx.fill();
+
+  ctx.shadowColor = '#f97316';
+  ctx.shadowBlur = 12;
+
+  ctx.beginPath();
+  ctx.arc(0, 0, rk.r, 0, Math.PI * 2);
+  ctx.fillStyle = '#ea580c';
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(0, 1.5, rk.r * 0.65, 0, Math.PI * 2);
+  ctx.fillStyle = '#fde047';
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(0, 2, rk.r * 0.32, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function gameLoop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.7)';
+  bgStars.forEach(s => {
+    if (!isPaused && !isGameOver) s.y += s.sp;
+    if (s.y > canvas.height) { s.y = 0; s.x = Math.random() * canvas.width; }
+    ctx.fillRect(s.x, s.y, s.s, s.s);
+  });
+
+  if (currentBg === 'nebula') {
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.beginPath(); ctx.arc(20, 65, 18, 0, Math.PI * 2); ctx.arc(40, 60, 22, 0, Math.PI * 2); ctx.arc(60, 68, 16, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(canvas.width - 55, 65, 16, 0, Math.PI * 2); ctx.arc(canvas.width - 35, 58, 22, 0, Math.PI * 2); ctx.arc(canvas.width - 15, 65, 18, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(139,92,246,0.25)';
+  ctx.beginPath(); ctx.ellipse(canvas.width / 2, canvas.height + 10, canvas.width * 0.75, 42, 0, Math.PI, 0); ctx.fill();
+
+  if (!isPaused && !isGameOver) {
+    if (invuln > 0) invuln--;
+    let px = player.x;
+    if (moveLeft) player.x -= player.speed;
+    if (moveRight) player.x += player.speed;
+    if (player.targetX !== null) player.x += (player.targetX - player.x) * 0.25;
+    player.tilt = (player.x - px) * 0.025;
+    if (player.x < 35) player.x = 35;
+    if (player.x > canvas.width - 35) player.x = canvas.width - 35;
+
+    // توليد النجوم (يزيد معدل ظهورها عند نصف النهاية آخر 30 ثانية!)
+    const starSpawnRate = timeLeft <= 30 ? 0.065 : 0.038;
+    if (Math.random() < starSpawnRate) spawnStar();
+
+    // توليد نيزك واحد كل 4 ثواني (4000 ملي ثانية)
+    const now = Date.now();
+    if (now - lastMeteorTime >= 4000) {
+      spawnRock();
+      lastMeteorTime = now;
+    }
+  }
+
+  const cRad = 48 + upgrades.aura.level * 12, mRng = upgrades.magnet.level * 60;
+  for (let i = stars.length - 1; i >= 0; i--) {
+    let s = stars[i];
+    if (!isPaused && !isGameOver) {
+      s.y += s.sp;
+      const d = Math.hypot(player.x - s.x, player.y - s.y);
+      if (mRng > 0 && d < mRng) { s.x += (player.x - s.x) * 0.09; s.y += (player.y - s.y) * 0.09; }
+      if (d < cRad) {
+        const earned = Math.floor(s.pts * (1 + upgrades.multi.level * 0.5));
+        score += earned; document.getElementById('scoreDisplay').innerText = score;
+        addText(player.x, player.y - 35, `+${earned}`, '#22c55e', 17);
+        saveGame(); playTone(700, 'sine', 0.12); stars.splice(i, 1); continue;
+      }
+      if (s.y > canvas.height - 25) {
+        addText(s.x, canvas.height - 35, isEn ? 'Missed!' : 'فاتك!', '#f97316', 16);
+        playTone(220, 'sine', 0.1, 0.05); stars.splice(i, 1); continue;
+      }
+    }
+    drawStar(s);
+  }
+
+  for (let i = rocks.length - 1; i >= 0; i--) {
+    let rk = rocks[i];
+    if (!isPaused && !isGameOver) {
+      rk.y += rk.sp;
+      if (Math.hypot(player.x - rk.x, player.y - rk.y) < rk.r + 18) {
+        if (upgrades.shield.active) {
+          upgrades.shield.active = false; saveGame(); boom(rk.x, rk.y, '#10b981');
+          addText(rk.x, rk.y, isEn ? 'Shield! 🛡️' : 'حماية الدرع! 🛡️', '#10b981', 17);
+          playTone(120, 'sawtooth', 0.3, 0.25); rocks.splice(i, 1); continue;
+        } else if (invuln === 0) {
+          lives--; updateLives(); boom(rk.x, rk.y, '#ef4444'); rocks.splice(i, 1);
+          if (lives <= 0) {
+            boom(player.x, player.y, '#fbbf24'); playTone(90, 'sawtooth', 0.5, 0.3); isGameOver = true; saveGame();
+            setTimeout(() => {
+              document.getElementById('finalScore').innerText = score;
+              document.getElementById('bestLevelDisplay').innerText = Math.max(bestLevel, level);
+              document.getElementById('gameOverModal').style.display = 'flex';
+            }, 600);
+          } else { playTone(140, 'sawtooth', 0.25, 0.2); invuln = 100; }
+          continue;
         }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        const lang = localStorage.getItem('siteLang') || 'ar';
-        const isEn = lang === 'en';
-
-        if (isEn) {
-            document.getElementById('gameHtml').lang = 'en';
-            document.getElementById('gameHtml').dir = 'ltr';
-            document.getElementById('lblLvl').innerText = 'Lvl';
-            document.getElementById('tipBanner').innerText = 'Take it easy — spot the target then move';
-            document.getElementById('tCtrlHint').innerText = 'Controls 🎮 or Touch Screen';
-            document.getElementById('btnVehMenu').innerText = '🚀 Fleet';
-            document.getElementById('btnBgMenu').innerText = '🌌 Worlds';
-            document.getElementById('btnUpgMenu').innerText = '🛠️ Upgrades';
-            document.getElementById('soundBtn').innerText = '🔊 Sound';
-            document.getElementById('pauseBtn').innerText = '⏸️ Pause';
-            document.getElementById('btnHome').innerText = '🏠 Home';
-            document.getElementById('tUpgTitle').innerText = '🛠️ Power Upgrades';
-            document.getElementById('tUpgBal').innerText = 'Your Balance:';
-            document.getElementById('tVehTitle').innerText = '🚀 Space Fleet';
-            document.getElementById('tVehSub').innerText = 'Choose or buy your ship • Balance:';
-            document.getElementById('tBgTitle').innerText = '🌌 Cosmic Worlds';
-            document.getElementById('tBgSub').innerText = 'Select your space world • Balance:';
-            document.getElementById('tOverTitle').innerText = '💥 Ship Exploded!';
-            document.getElementById('tOverSub').innerText = 'You hit a destructive meteor!';
-            document.getElementById('tOverScore').innerText = 'Saved Stars:';
-            document.getElementById('tOverLvl').innerText = 'Highest Level:';
-            document.getElementById('tRestartBtn').innerText = '🔄 Play Again';
-            document.getElementById('tUpg5').innerText = 'Meteor Shield';
-            document.getElementById('tUpg6').innerText = '❤️ Restore Extra Heart';
-        }
-
-        let soundEnabled = true;
-        let audioCtx = null;
-
-        function playTone(freq, type, duration, vol = 0.1) {
-            if (!soundEnabled) return;
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + duration);
-            } catch(e) {}
-        }
-
-        function playStarSound() { playTone(650 + Math.random()*200, 'sine', 0.15, 0.1); }
-        function playMissSound() { playTone(220, 'sine', 0.12, 0.05); }
-        function playUpgradeSound() { playTone(450, 'triangle', 0.1); setTimeout(() => playTone(850, 'triangle', 0.2), 100); }
-        function playHitSound() { playTone(140, 'sawtooth', 0.3, 0.25); }
-        function playExplosionSound() {
-            playTone(100, 'sawtooth', 0.5, 0.3);
-            playTone(60, 'square', 0.6, 0.3);
-        }
-
-        const vehiclesCatalog = [
-            { id: 'moon', name: isEn ? '🌙 Magic Crescent + Basket' : '🌙 الهلال السحري + سلة', desc: isEn ? 'Glowing crescent with star basket' : 'هلال ذهبي متوهج مع سلة التقاط النجوم', cost: 0 },
-            { id: 'rocket', name: isEn ? '🚀 Classic Rocket' : '🚀 الصاروخ الكلاسيكي', desc: isEn ? 'Fast and agile for dodging' : 'سريع ومتوازن للمراوغة', cost: 0 },
-            { id: 'rover', name: isEn ? '🏎️ Armored Space Rover' : '🏎️ عربة الفضاء المدرعة', desc: isEn ? '4-wheel lunar rover with headlights' : 'عربة قمرية بـ 4 عجلات وإضاءة أمامية', cost: 400 },
-            { id: 'ufo', name: isEn ? '🛸 Super Flying Saucer' : '🛸 الصحن الطائر الخارق', desc: isEn ? 'Alien UFO with green lights' : 'مركبة فضائية بأضواء متوهجة', cost: 700 },
-            { id: 'phoenix', name: isEn ? '🔥 Golden Phoenix Ship' : '🔥 الصاروخ الذهبي الناري', desc: isEn ? 'Twin-thruster golden starship' : 'أقوى صاروخ لهب مزدوج وأجنحة ذهبية', cost: 1000 }
-        ];
-
-        const bgCatalog = [
-            { id: 'nebula', name: isEn ? '🌠 Purple Night Sky' : '🌠 سماء الليل البنفسجية', desc: isEn ? 'Fantasy sky with clouds & moon ground' : 'سماء خيالية مع غيوم وأرضية قمرية', cost: 0, css: 'linear-gradient(180deg, #1e1b4b 0%, #3b0764 70%, #1e1b4b 100%)' },
-            { id: 'deep', name: isEn ? '🌌 Deep Cosmos' : '🌌 الفضاء العميق', desc: isEn ? 'Calm dark universe with stars' : 'ظلام الكون الهادئ مع النجوم', cost: 0, css: 'radial-gradient(circle at center, #111827 0%, #050811 100%)' },
-            { id: 'saturn', name: isEn ? '🪐 Saturn & Rings' : '🪐 كوكب زحل وحلقاته', desc: isEn ? 'Scenic view of ringed Saturn' : 'منظر خيالي لكوكب زحل في الخلفية', cost: 300, css: 'radial-gradient(circle at top right, #451a03 0%, #0f172a 70%)' },
-            { id: 'aurora', name: isEn ? '☀️ Magic Aurora' : '☀️ الشفق القطبي السحري', desc: isEn ? 'Glowing emerald and blue lights' : 'أضواء زمردية وزرقاء متوهجة', cost: 500, css: 'linear-gradient(180deg, #064e3b 0%, #1e1b4b 50%, #050811 100%)' },
-            { id: 'blackhole', name: isEn ? '🕳️ Golden Black Hole' : '🕳️ الثقب الأسود الذهبي', desc: isEn ? 'Giant golden vortex in space' : 'دوامة طاقة ذهبية عملاقة في الفضاء', cost: 800, css: 'radial-gradient(circle at center, #78350f 0%, #1c1917 45%, #000000 100%)' }
-        ];
-
-        let savedData = JSON.parse(localStorage.getItem('starCatcherSaveV2')) || {
-            score: Number(JSON.parse(localStorage.getItem('starCatcherSave'))?.score || 0),
-            bestLevel: 1,
-            currentVehicle: 'moon',
-            unlockedVehicles: ['moon', 'rocket'],
-            currentBg: 'nebula',
-            unlockedBgs: ['nebula', 'deep'],
-            upgrades: {
-                magnet: { level: 0, cost: 300, max: 5 },
-                aura: { level: 0, cost: 400, max: 5 },
-                luck: { level: 0, cost: 350, max: 5 },
-                multi: { level: 0, cost: 300, max: 5 },
-                shield: { active: false, cost: 250 }
-            }
-        };
-
-        let score = savedData.score;
-        let bestLevel = savedData.bestLevel;
-        let currentVehicle = savedData.currentVehicle;
-        let unlockedVehicles = savedData.unlockedVehicles;
-        let currentBg = savedData.currentBg;
-        let unlockedBgs = savedData.unlockedBgs;
-        let upgrades = savedData.upgrades;
-
-        let level = 1;
-        let lives = 3;
-        let invulnerableTimer = 0;
-        let timeLeft = 60;
-        let isPaused = false;
-        let isGameOver = false;
-
-        function saveGame() {
-            localStorage.setItem('starCatcherSaveV2', JSON.stringify({
-                score, bestLevel: Math.max(bestLevel, level),
-                currentVehicle, unlockedVehicles,
-                currentBg, unlockedBgs, upgrades
-            }));
-            localStorage.setItem('starCatcherSave', JSON.stringify({ score, bestLevel: Math.max(bestLevel, level) }));
-        }
-
-        function applyBackground() {
-            const bgObj = bgCatalog.find(b => b.id === currentBg) || bgCatalog[0];
-            gameContainer.style.background = bgObj.css;
-        }
-        applyBackground();
-
-        document.getElementById('scoreDisplay').innerText = score;
-        document.getElementById('speedDisplay').innerText = isEn ? 'Speed 1.0x' : 'سرعة 1.0x';
-
-        const player = {
-            x: canvas.width / 2,
-            y: canvas.height - 55,
-            speed: 8,
-            targetX: null,
-            tilt: 0
-        };
-
-        let stars = [];
-        let rocks = [];
-        let particles = [];
-        let floatingTexts = [];
-        let bgStars = [];
-
-        for (let i = 0; i < 45; i++) {
-            bgStars.push({
-                x: Math.random() * 450,
-                y: Math.random() * 700,
-                size: Math.random() * 2 + 0.5,
-                speed: Math.random() * 0.4 + 0.1
-            });
-        }
-
-        let moveLeft = false;
-        let moveRight = false;
-
-        document.getElementById('btnLeft').addEventListener('touchstart', (e) => { e.preventDefault(); moveLeft = true; player.targetX = null; });
-        document.getElementById('btnLeft').addEventListener('touchend', () => moveLeft = false);
-        document.getElementById('btnLeft').addEventListener('mousedown', () => { moveLeft = true; player.targetX = null; });
-        document.getElementById('btnLeft').addEventListener('mouseup', () => moveLeft = false);
-
-        document.getElementById('btnRight').addEventListener('touchstart', (e) => { e.preventDefault(); moveRight = true; player.targetX = null; });
-        document.getElementById('btnRight').addEventListener('touchend', () => moveRight = false);
-        document.getElementById('btnRight').addEventListener('mousedown', () => { moveRight = true; player.targetX = null; });
-        document.getElementById('btnRight').addEventListener('mouseup', () => moveRight = false);
-
-        canvas.addEventListener('touchmove', (e) => {
-            if (isPaused || isGameOver) return;
-            const rect = canvas.getBoundingClientRect();
-            player.targetX = e.touches[0].clientX - rect.left;
-        });
-        canvas.addEventListener('touchstart', (e) => {
-            if (isPaused || isGameOver) return;
-            const rect = canvas.getBoundingClientRect();
-            player.targetX = e.touches[0].clientX - rect.left;
-        });
-
-        function updateModalScores() {
-            document.querySelectorAll('.modalScoreSpan').forEach(el => el.innerText = score);
-            document.getElementById('scoreDisplay').innerText = score;
-        }
-
-        function closeAllModals() {
-            document.getElementById('upgradeModal').style.display = 'none';
-            document.getElementById('vehiclesModal').style.display = 'none';
-            document.getElementById('bgModal').style.display = 'none';
-            isPaused = false;
-        }
-
-        window.addEventListener('popstate', () => closeAllModals());
-
-        function openUpgradeMenu() {
-            isPaused = true;
-            updateModalScores();
-            updateUpgradeUI();
-            document.getElementById('upgradeModal').style.display = 'flex';
-            history.pushState({ modal: true }, '');
-        }
-
-        function updateUpgradeUI() {
-            const upgTxt = isEn ? 'Upgrade' : 'ترقية';
-            const buyTxt = isEn ? 'Buy' : 'شراء';
-            const maxTxt = isEn ? 'Maxed' : 'مكتمل';
-
-            document.getElementById('tUpg1').innerHTML = isEn ? `🧲 Galaxy Magnet (Lvl ${upgrades.magnet.level}/5)` : `🧲 مغناطيس المجرة (م ${upgrades.magnet.level}/5)`;
-            document.getElementById('btnMagnet').innerText = upgrades.magnet.level >= 5 ? maxTxt : `${upgTxt} ${upgrades.magnet.cost} ⭐`;
-            document.getElementById('btnMagnet').disabled = score < upgrades.magnet.cost || upgrades.magnet.level >= 5;
-
-            document.getElementById('tUpg2').innerHTML = isEn ? `✨ Wider Basket (Lvl ${upgrades.aura.level}/5)` : `✨ توسيع سلة الالتقاط (م ${upgrades.aura.level}/5)`;
-            document.getElementById('btnAura').innerText = upgrades.aura.level >= 5 ? maxTxt : `${upgTxt} ${upgrades.aura.cost} ⭐`;
-            document.getElementById('btnAura').disabled = score < upgrades.aura.cost || upgrades.aura.level >= 5;
-
-            document.getElementById('tUpg3').innerHTML = isEn ? `🌈 Rainbow Luck (Lvl ${upgrades.luck.level}/5)` : `🌈 حظ النجوم القوس قزحية (م ${upgrades.luck.level}/5)`;
-            document.getElementById('btnLuck').innerText = upgrades.luck.level >= 5 ? maxTxt : `${upgTxt} ${upgrades.luck.cost} ⭐`;
-            document.getElementById('btnLuck').disabled = score < upgrades.luck.cost || upgrades.luck.level >= 5;
-
-            document.getElementById('tUpg4').innerHTML = isEn ? `⚡ Score Multiplier (Lvl ${upgrades.multi.level}/5)` : `⚡ مضاعفة النقاط (م ${upgrades.multi.level}/5)`;
-            document.getElementById('btnMulti').innerText = upgrades.multi.level >= 5 ? maxTxt : `${upgTxt} ${upgrades.multi.cost} ⭐`;
-            document.getElementById('btnMulti').disabled = score < upgrades.multi.cost || upgrades.multi.level >= 5;
-
-            document.getElementById('shieldStatus').innerText = upgrades.shield.active ? (isEn ? 'Active ✅' : 'مفعل ✅') : (isEn ? 'Off' : 'غير مفعل');
-            document.getElementById('btnShield').innerText = upgrades.shield.active ? (isEn ? 'Ready' : 'جاهز') : `${buyTxt} ${upgrades.shield.cost} ⭐`;
-            document.getElementById('btnShield').disabled = score < upgrades.shield.cost || upgrades.shield.active;
-
-            document.getElementById('btnHeart').innerText = lives >= 3 ? (isEn ? 'Full' : 'ممتلئ') : `${buyTxt} 200 ⭐`;
-            document.getElementById('btnHeart').disabled = score < 200 || lives >= 3;
-        }
-
-        function buyUpgrade(type) {
-            if (type === 'shield' && score >= upgrades.shield.cost && !upgrades.shield.active) {
-                score -= upgrades.shield.cost;
-                upgrades.shield.active = true;
-                playUpgradeSound();
-            } else if (type === 'heart' && score >= 200 && lives < 3) {
-                score -= 200;
-                lives++;
-                updateLivesUI();
-                playUpgradeSound();
-            } else if (upgrades[type]) {
-                let upg = upgrades[type];
-                if (score >= upg.cost && upg.level < upg.max) {
-                    score -= upg.cost;
-                    upg.level++;
-                    upg.cost = Math.floor(upg.cost * 1.4);
-                    playUpgradeSound();
-                }
-            }
-            updateModalScores();
-            saveGame();
-            updateUpgradeUI();
-        }
-
-        function openVehiclesMenu() {
-            isPaused = true;
-            updateModalScores();
-            renderVehiclesList();
-            document.getElementById('vehiclesModal').style.display = 'flex';
-            history.pushState({ modal: true }, '');
-        }
-
-        function renderVehiclesList() {
-            const container = document.getElementById('vehiclesListContainer');
-            container.innerHTML = '';
-            vehiclesCatalog.forEach(v => {
-                const isUnlocked = unlockedVehicles.includes(v.id);
-                const isEquipped = currentVehicle === v.id;
-                let btnText = isEquipped ? (isEn ? 'Selected ✅' : 'مُختارة ✅') : (isUnlocked ? (isEn ? 'Select' : 'اختيار') : (isEn ? `Buy ${v.cost} ⭐` : `شراء ${v.cost} ⭐`));
-                let btnClass = 'item-btn' + (isEquipped ? ' equipped' : (isUnlocked ? ' select' : ''));
-                let disabled = isEquipped || (!isUnlocked && score < v.cost);
-
-                container.innerHTML += `
-                    <div class="list-item">
-                        <div class="item-info" style="text-align:${isEn ? 'left' : 'right'}">${v.name}<span class="item-sub">${v.desc}</span></div>
-                        <button class="${btnClass}" ${disabled ? 'disabled' : ''} onclick="handleVehicleAction('${v.id}', ${v.cost})">${btnText}</button>
-                    </div>
-                `;
-            });
-        }
-
-        function handleVehicleAction(id, cost) {
-            if (unlockedVehicles.includes(id)) {
-                currentVehicle = id;
-                playUpgradeSound();
-            } else if (score >= cost) {
-                score -= cost;
-                unlockedVehicles.push(id);
-                currentVehicle = id;
-                playUpgradeSound();
-            }
-            updateModalScores();
-            saveGame();
-            renderVehiclesList();
-        }
-
-        function openBgMenu() {
-            isPaused = true;
-            updateModalScores();
-            renderBgList();
-            document.getElementById('bgModal').style.display = 'flex';
-            history.pushState({ modal: true }, '');
-        }
-
-        function renderBgList() {
-            const container = document.getElementById('bgListContainer');
-            container.innerHTML = '';
-            bgCatalog.forEach(b => {
-                const isUnlocked = unlockedBgs.includes(b.id);
-                const isEquipped = currentBg === b.id;
-                let btnText = isEquipped ? (isEn ? 'Active ✅' : 'مُفعّلة ✅') : (isUnlocked ? (isEn ? 'Activate' : 'تفعيل') : (isEn ? `Buy ${b.cost} ⭐` : `شراء ${b.cost} ⭐`));
-                let btnClass = 'item-btn' + (isEquipped ? ' equipped' : (isUnlocked ? ' select' : ''));
-                let disabled = isEquipped || (!isUnlocked && score < b.cost);
-
-                container.innerHTML += `
-                    <div class="list-item">
-                        <div class="item-info" style="text-align:${isEn ? 'left' : 'right'}">${b.name}<span class="item-sub">${b.desc}</span></div>
-                        <button class="${btnClass}" ${disabled ? 'disabled' : ''} onclick="handleBgAction('${b.id}', ${b.cost})">${btnText}</button>
-                    </div>
-                `;
-            });
-        }
-
-        function handleBgAction(id, cost) {
-            if (unlockedBgs.includes(id)) {
-                currentBg = id;
-                applyBackground();
-                playUpgradeSound();
-            } else if (score >= cost) {
-                score -= cost;
-                unlockedBgs.push(id);
-                currentBg = id;
-                applyBackground();
-                playUpgradeSound();
-            }
-            updateModalScores();
-            saveGame();
-            renderBgList();
-        }
-
-        function updateLivesUI() {
-            let hearts = '';
-            for (let i = 0; i < lives; i++) hearts += '❤️';
-            for (let i = lives; i < 3; i++) hearts += '🖤';
-            document.getElementById('livesDisplay').innerText = hearts;
-        }
-
-        setInterval(() => {
-            if (!isPaused && !isGameOver) {
-                timeLeft--;
-                document.getElementById('timeDisplay').innerText = timeLeft;
-                if (timeLeft <= 0) {
-                    level++;
-                    timeLeft = 60;
-                    document.getElementById('levelDisplay').innerText = level;
-                    const speedMult = (1 + (level - 1) * 0.2).toFixed(1);
-                    document.getElementById('speedDisplay').innerText = isEn ? `Speed ${speedMult}x` : `سرعة ${speedMult}x`;
-                    saveGame();
-                    playUpgradeSound();
-                }
-            }
-        }, 1000);
-
-        function spawnStar() {
-            const rand = Math.random();
-            const luckBonus = upgrades.luck.level * 0.05;
-            let color = '#fbbf24';
-            let points = 10;
-            let radius = 17;
-
-            if (rand < 0.08 + luckBonus) {
-                color = '#e879f9';
-                points = 50;
-                radius = 21;
-            } else if (rand < 0.30 + luckBonus) {
-                color = '#38bdf8';
-                points = 25;
-                radius = 18;
-            }
-
-            stars.push({
-                x: Math.random() * (canvas.width - 50) + 25,
-                y: -25,
-                radius,
-                speed: (Math.random() * 1.8 + 2.2) + (level * 0.35),
-                color,
-                points,
-                hasAura: Math.random() < 0.35
-            });
-        }
-
-        function spawnRock() {
-            const radius = Math.random() * 11 + 16;
-            rocks.push({
-                x: Math.random() * (canvas.width - radius * 2) + radius,
-                y: -35,
-                radius,
-                speed: (Math.random() * 2 + 2.6) + (level * 0.5),
-                angle: 0,
-                spin: (Math.random() - 0.5) * 0.12
-            });
-        }
-
-        function addFloatingText(x, y, text, color) {
-            floatingTexts.push({
-                x: Math.max(35, Math.min(canvas.width - 35, x)),
-                y: y,
-                text: text,
-                color: color,
-                alpha: 1,
-                vy: -1.5
-            });
-        }
-
-        function createExplosion(x, y, color) {
-            for (let i = 0; i < 35; i++) {
-                particles.push({
-                    x, y,
-                    vx: (Math.random() - 0.5) * 10,
-                    vy: (Math.random() - 0.5) * 10,
-                    radius: Math.random() * 4.5 + 2,
-                    color: i % 2 === 0 ? '#ef4444' : color,
-                    alpha: 1
-                });
-            }
-        }
-
-        function shakeScreen() {
-            gameContainer.style.transform = 'translate(6px, 4px)';
-            setTimeout(() => gameContainer.style.transform = 'translate(-6px, -4px)', 50);
-            setTimeout(() => gameContainer.style.transform = 'translate(0, 0)', 120);
-        }
-
-        function drawScenery() {
-            if (currentBg === 'nebula') {
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-                ctx.beginPath();
-                ctx.arc(20, 65, 18, 0, Math.PI * 2);
-                ctx.arc(40, 60, 22, 0, Math.PI * 2);
-                ctx.arc(60, 68, 16, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.beginPath();
-                ctx.arc(canvas.width - 55, 65, 16, 0, Math.PI * 2);
-                ctx.arc(canvas.width - 35, 58, 22, 0, Math.PI * 2);
-                ctx.arc(canvas.width - 15, 65, 18, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            ctx.fillStyle = 'rgba(139, 92, 246, 0.25)';
-            ctx.beginPath();
-            ctx.ellipse(canvas.width / 2, canvas.height + 10, canvas.width * 0.75, 42, 0, Math.PI, 0);
-            ctx.fill();
-
-            ctx.fillStyle = 'rgba(30, 27, 75, 0.45)';
-            ctx.beginPath();
-            ctx.ellipse(canvas.width * 0.25, canvas.height - 10, 14, 5, 0, 0, Math.PI * 2);
-            ctx.ellipse(canvas.width * 0.78, canvas.height - 12, 18, 6, 0, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        function drawSpecialBackgroundEffects() {
-            if (currentBg === 'saturn') {
-                ctx.save();
-                ctx.translate(canvas.width * 0.78, canvas.height * 0.22);
-                ctx.rotate(-0.3);
-                ctx.beginPath();
-                ctx.arc(0, 0, 32, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(245, 158, 11, 0.25)';
-                ctx.fill();
-                ctx.beginPath();
-                ctx.ellipse(0, 0, 65, 14, 0, 0, Math.PI * 2);
-                ctx.strokeStyle = 'rgba(253, 224, 71, 0.3)';
-                ctx.lineWidth = 5;
-                ctx.stroke();
-                ctx.restore();
-            } else if (currentBg === 'blackhole') {
-                ctx.save();
-                ctx.translate(canvas.width * 0.5, canvas.height * 0.35);
-                ctx.beginPath();
-                ctx.arc(0, 0, 45, 0, Math.PI * 2);
-                ctx.fillStyle = '#000000';
-                ctx.shadowColor = '#f59e0b';
-                ctx.shadowBlur = 25;
-                ctx.fill();
-                ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
-                ctx.lineWidth = 3;
-                ctx.stroke();
-                ctx.restore();
-            }
-        }
-
-        function drawBasket() {
-            const bw = 38 + upgrades.aura.level * 10;
-            const bh = 22;
-            const topY = 6;
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(-bw, topY);
-            ctx.lineTo(bw, topY);
-            ctx.lineTo(bw * 0.75, topY + bh);
-            ctx.lineTo(-bw * 0.75, topY + bh);
-            ctx.closePath();
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-            ctx.fill();
-            ctx.strokeStyle = upgrades.shield.active ? '#10b981' : 'rgba(255, 255, 255, 0.6)';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-
-            ctx.beginPath();
-            for (let x = -bw * 0.6; x <= bw * 0.6; x += bw * 0.3) {
-                ctx.moveTo(x, topY);
-                ctx.lineTo(x * 0.8, topY + bh);
-            }
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-
-            ctx.fillStyle = upgrades.shield.active ? '#10b981' : '#ffffff';
-            ctx.fillRect(-bw - 3, topY - 3, (bw + 3) * 2, 6);
-            ctx.restore();
-        }
-
-        function drawPlayer() {
-            if (invulnerableTimer > 0 && Math.floor(Date.now() / 100) % 2 === 0) return;
-
-            player.y = canvas.height - 52;
-            ctx.save();
-            ctx.translate(player.x, player.y);
-
-            if (currentVehicle === 'moon') {
-                drawBasket();
-                ctx.save();
-                ctx.rotate(player.tilt);
-                ctx.shadowColor = '#fbbf24';
-                ctx.shadowBlur = 18;
-                ctx.fillStyle = '#fde047';
-                ctx.beginPath();
-                ctx.arc(0, -14, 22, 0.15 * Math.PI, 1.15 * Math.PI, false);
-                ctx.arc(-6, -20, 18, 1.1 * Math.PI, 0.2 * Math.PI, true);
-                ctx.closePath();
-                ctx.fill();
-                ctx.restore();
-            } else {
-                const auraRadius = 44 + (upgrades.aura.level * 12);
-                ctx.beginPath();
-                ctx.arc(0, 0, auraRadius, 0, Math.PI * 2);
-                ctx.strokeStyle = upgrades.shield.active ? 'rgba(16, 185, 129, 0.8)' : 'rgba(251, 191, 36, 0.22)';
-                ctx.lineWidth = upgrades.shield.active ? 3 : 1.5;
-                ctx.stroke();
-
-                ctx.rotate(player.tilt);
-
-                if (currentVehicle === 'rocket') {
-                    ctx.beginPath();
-                    ctx.moveTo(-8, 22); ctx.lineTo(0, 35 + Math.random() * 10); ctx.lineTo(8, 22);
-                    ctx.fillStyle = '#38bdf8'; ctx.fill();
-
-                    ctx.beginPath();
-                    ctx.moveTo(0, -25); ctx.lineTo(15, 15); ctx.lineTo(15, 22); ctx.lineTo(-15, 22); ctx.lineTo(-15, 15);
-                    ctx.closePath(); ctx.fillStyle = '#f8fafc'; ctx.fill();
-
-                    ctx.beginPath();
-                    ctx.moveTo(0, -25); ctx.lineTo(8, -8); ctx.lineTo(-8, -8);
-                    ctx.closePath(); ctx.fillStyle = '#ef4444'; ctx.fill();
-
-                    ctx.fillStyle = '#ef4444';
-                    ctx.fillRect(-20, 10, 5, 12); ctx.fillRect(15, 10, 5, 12);
-
-                    ctx.beginPath(); ctx.arc(0, 2, 6, 0, Math.PI * 2);
-                    ctx.fillStyle = '#0284c7'; ctx.fill();
-                } else if (currentVehicle === 'rover') {
-                    ctx.beginPath();
-                    ctx.moveTo(-12, -10); ctx.lineTo(-22, -35); ctx.lineTo(22, -35); ctx.lineTo(12, -10);
-                    ctx.fillStyle = 'rgba(253, 224, 71, 0.18)'; ctx.fill();
-
-                    ctx.fillStyle = '#e2e8f0';
-                    ctx.fillRect(-18, -12, 36, 26);
-
-                    ctx.beginPath();
-                    ctx.arc(0, -6, 11, Math.PI, 0);
-                    ctx.fillStyle = '#38bdf8';
-                    ctx.fill();
-
-                    ctx.fillStyle = '#1e293b';
-                    ctx.strokeStyle = '#fbbf24';
-                    ctx.lineWidth = 1.5;
-                    [[-22, -10], [16, -10], [-22, 4], [16, 4]].forEach(([wx, wy]) => {
-                        ctx.fillRect(wx, wy, 6, 10);
-                        ctx.strokeRect(wx, wy, 6, 10);
-                    });
-                } else if (currentVehicle === 'ufo') {
-                    ctx.beginPath();
-                    ctx.arc(0, -4, 14, Math.PI, 0);
-                    ctx.fillStyle = '#34d399';
-                    ctx.fill();
-
-                    ctx.beginPath();
-                    ctx.ellipse(0, 2, 26, 9, 0, 0, Math.PI * 2);
-                    ctx.fillStyle = '#94a3b8';
-                    ctx.fill();
-
-                    [-15, 0, 15].forEach(lx => {
-                        ctx.beginPath();
-                        ctx.arc(lx, 2, 2.5, 0, Math.PI * 2);
-                        ctx.fillStyle = '#fbbf24';
-                        ctx.fill();
-                    });
-                } else if (currentVehicle === 'phoenix') {
-                    ctx.shadowColor = '#f59e0b';
-                    ctx.shadowBlur = 12;
-                    ctx.beginPath();
-                    ctx.moveTo(-12, 22); ctx.lineTo(-6, 38 + Math.random()*10); ctx.lineTo(0, 22);
-                    ctx.moveTo(0, 22); ctx.lineTo(6, 38 + Math.random()*10); ctx.lineTo(12, 22);
-                    ctx.fillStyle = '#ef4444'; ctx.fill();
-
-                    ctx.beginPath();
-                    ctx.moveTo(0, -28); ctx.lineTo(16, 16); ctx.lineTo(16, 22); ctx.lineTo(-16, 22); ctx.lineTo(-16, 16);
-                    ctx.closePath(); ctx.fillStyle = '#fbbf24'; ctx.fill();
-
-                    ctx.fillStyle = '#dc2626';
-                    ctx.beginPath();
-                    ctx.moveTo(-16, 5); ctx.lineTo(-26, 22); ctx.lineTo(-16, 22);
-                    ctx.moveTo(16, 5); ctx.lineTo(26, 22); ctx.lineTo(16, 22);
-                    ctx.fill();
-                }
-            }
-
-            ctx.restore();
-        }
-
-        function drawStar(s) {
-            let rot = Math.PI / 2 * 3;
-            let x = s.x, y = s.y;
-            let step = Math.PI / 5;
-            let outerRadius = s.radius;
-            let innerRadius = s.radius * 0.48;
-
-            ctx.save();
-            if (s.hasAura) {
-                ctx.beginPath();
-                ctx.setLineDash([4, 4]);
-                ctx.arc(s.x, s.y, outerRadius + 7, 0, Math.PI * 2);
-                ctx.strokeStyle = 'rgba(253, 224, 71, 0.5)';
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-                ctx.setLineDash([]);
-            }
-
-            ctx.beginPath();
-            ctx.moveTo(s.x, s.y - outerRadius);
-            for (let i = 0; i < 5; i++) {
-                x = s.x + Math.cos(rot) * outerRadius;
-                y = s.y + Math.sin(rot) * outerRadius;
-                ctx.lineTo(x, y);
-                rot += step;
-
-                x = s.x + Math.cos(rot) * innerRadius;
-                y = s.y + Math.sin(rot) * innerRadius;
-                ctx.lineTo(x, y);
-                rot += step;
-            }
-            ctx.lineTo(s.x, s.y - outerRadius);
-            ctx.closePath();
-            ctx.fillStyle = s.color;
-            ctx.shadowColor = s.color;
-            ctx.shadowBlur = 14;
-            ctx.fill();
-            ctx.restore();
-        }
-
-        function drawRock(rock) {
-            ctx.save();
-            ctx.translate(rock.x, rock.y);
-
-            ctx.beginPath();
-            ctx.moveTo(-rock.radius * 0.8, 0);
-            ctx.lineTo(0, -rock.radius * 2.2 - Math.random() * 8);
-            ctx.lineTo(rock.radius * 0.8, 0);
-            ctx.fillStyle = 'rgba(239, 68, 68, 0.45)';
-            ctx.fill();
-
-            ctx.rotate(rock.angle);
-
-            ctx.beginPath();
-            const sides = 7;
-            for (let i = 0; i < sides; i++) {
-                const angle = (i / sides) * Math.PI * 2;
-                const r = rock.radius * (i % 2 === 0 ? 1 : 0.85);
-                const px = Math.cos(angle) * r;
-                const py = Math.sin(angle) * r;
-                if (i === 0) ctx.moveTo(px, py);
-                else ctx.lineTo(px, py);
-            }
-            ctx.closePath();
-            ctx.fillStyle = '#475569';
-            ctx.fill();
-            ctx.strokeStyle = '#ef4444';
-            ctx.lineWidth = 2.5;
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(-rock.radius*0.3, -rock.radius*0.2, rock.radius*0.2, 0, Math.PI*2);
-            ctx.arc(rock.radius*0.3, rock.radius*0.3, rock.radius*0.15, 0, Math.PI*2);
-            ctx.fillStyle = '#1e293b';
-            ctx.fill();
-
-            ctx.restore();
-        }
-
-        function gameLoop() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            drawSpecialBackgroundEffects();
-
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-            bgStars.forEach(s => {
-                if (!isPaused && !isGameOver) s.y += s.speed;
-                if (s.y > canvas.height) { s.y = 0; s.x = Math.random() * canvas.width; }
-                ctx.fillRect(s.x, s.y, s.size, s.size);
-            });
-
-            drawScenery();
-
-            if (!isPaused && !isGameOver) {
-                if (invulnerableTimer > 0) invulnerableTimer--;
-
-                let prevX = player.x;
-                if (moveLeft) player.x -= player.speed;
-                if (moveRight) player.x += player.speed;
-                if (player.targetX !== null) {
-                    const dx = player.targetX - player.x;
-                    player.x += dx * 0.25;
-                }
-
-                let velocityX = player.x - prevX;
-                player.tilt = velocityX * 0.025;
-
-                if (player.x < 35) player.x = 35;
-                if (player.x > canvas.width - 35) player.x = canvas.width - 35;
-
-                if (Math.random() < 0.04) spawnStar();
-                if (Math.random() < 0.015 + (level * 0.005)) spawnRock();
-            }
-
-            const catchRadius = 48 + (upgrades.aura.level * 12);
-            const magnetRange = upgrades.magnet.level * 60;
-
-            for (let i = stars.length - 1; i >= 0; i--) {
-                let s = stars[i];
-                if (!isPaused && !isGameOver) {
-                    s.y += s.speed;
-
-                    const dist = Math.hypot(player.x - s.x, player.y - s.y);
-                    if (magnetRange > 0 && dist < magnetRange) {
-                        s.x += (player.x - s.x) * 0.09;
-                        s.y += (player.y - s.y) * 0.09;
-                    }
-
-                    if (dist < catchRadius) {
-                        const multiplier = 1 + (upgrades.multi.level * 0.5);
-                        const earned = Math.floor(s.points * multiplier);
-                        score += earned;
-                        document.getElementById('scoreDisplay').innerText = score;
-                        addFloatingText(player.x, player.y - 35, `+${earned}`, '#22c55e');
-                        saveGame();
-                        playStarSound();
-                        stars.splice(i, 1);
-                        continue;
-                    }
-
-                    if (s.y > canvas.height - 25) {
-                        addFloatingText(s.x, canvas.height - 35, isEn ? 'Missed!' : 'فاتك!', '#f97316');
-                        playMissSound();
-                        stars.splice(i, 1);
-                        continue;
-                    }
-                }
-
-                drawStar(s);
-            }
-
-            for (let i = rocks.length - 1; i >= 0; i--) {
-                let r = rocks[i];
-                if (!isPaused && !isGameOver) {
-                    r.y += r.speed;
-                    r.angle += r.spin;
-
-                    const dist = Math.hypot(player.x - r.x, player.y - r.y);
-                    if (dist < r.radius + 20) {
-                        if (upgrades.shield.active) {
-                            upgrades.shield.active = false;
-                            saveGame();
-                            createExplosion(r.x, r.y, '#10b981');
-                            addFloatingText(r.x, r.y, isEn ? 'Shield Saved! 🛡️' : 'حماية الدرع! 🛡️', '#10b981');
-                            playExplosionSound();
-                            rocks.splice(i, 1);
-                            continue;
-                        } else if (invulnerableTimer === 0) {
-                            lives--;
-                            updateLivesUI();
-                            shakeScreen();
-                            createExplosion(r.x, r.y, '#ef4444');
-                            rocks.splice(i, 1);
-
-                            if (lives <= 0) {
-                   
+      }
+      // لما يمر النيزك وما يصيبك -> تطلع 👍
+      if (rk.y > canvas.height - 15) {
+        addText(rk.x, canvas.height - 35, '👍', '#fbbf24', 24);
+        playTone(520, 'sine', 0.12, 0.08);
+        rocks.splice(i, 1);
+        continue;
+      }
+    }
+    drawRock(rk);
+  }
+
+  if (!isGameOver) drawPlayer();
+
+  for (let i = texts.length - 1; i >= 0; i--) {
+    let t = texts[i]; t.y -= 1.6; t.a -= 0.02;
+    ctx.save(); ctx.globalAlpha = Math.max(0, t.a); ctx.font = `bold ${t.size}px Segoe UI,Tahoma`;
+    ctx.textAlign = 'center'; ctx.fillStyle = t.col; ctx.fillText(t.txt, t.x, t.y); ctx.restore();
+    if (t.a <= 0) texts.splice(i, 1);
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    let p = particles[i]; p.x += p.vx; p.y += p.vy; p.a -= 0.02;
+    ctx.save(); ctx.globalAlpha = Math.max(0, p.a); ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.col; ctx.fill(); ctx.restore();
+    if (p.a <= 0) particles.splice(i, 1);
+  }
+
+  requestAnimationFrame(gameLoop);
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').innerText = soundEnabled ? (isEn ? '🔊 Sound' : '🔊 الصوت') : (isEn ? '🔇 Muted' : '🔇 صامت');
+}
+
+function togglePause() {
+  if (isGameOver) return;
+  isPaused = !isPaused;
+  if (!isPaused) lastMeteorTime = Date.now();
+  document.getElementById('pauseBtn').innerText = isPaused ? (isEn ? '▶️ Resume' : '▶️ استمرار') : (isEn ? '⏸️ Pause' : '⏸️ إيقاف');
+}
+
+function restartGame() {
+  level = 1; lives = 3; invuln = 0; timeLeft = 60; stars = []; rocks = []; particles = []; texts = [];
+  isGameOver = false; isPaused = false; player.x = canvas.width / 2; player.targetX = null;
+  lastMeteorTime = Date.now();
+  updateLives();
+  document.getElementById('levelDisplay').innerText = 1;
+  document.getElementById('timeDisplay').innerText = 60;
+  document.getElementById('speedDisplay').innerText = isEn ? 'Speed 1.0x' : 'سرعة 1.0x';
+  document.getElementById('speedDisplay').classList.remove('rush');
+  document.getElementById('gameOverModal').style.display = 'none';
+}
+
+resizeCanvas();
+player.x = canvas.width / 2;
+gameLoop();
+</script>
+</body>
+</html>
