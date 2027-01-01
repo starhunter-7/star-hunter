@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>برج المكعبات | منصة صائد النجوم</title>
+    <link rel="icon" type="image/jpeg" href="image_9279c73e.jpg">
+    <meta name="theme-color" content="#0c0d10">
+    <style>
+        :root {
+            --bg-main: #0c0d10;
+            --bg-card: #15171e;
+            --bg-panel: #1c1f28;
+            --gold: #f59e0b;
+            --gold-light: #fbbf24;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #272a36;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; -webkit-user-select: none; }
+        body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+        .navbar { width: 100%; background: rgba(21, 23, 30, 0.95); border-bottom: 1px solid var(--border-color); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+        .back-btn { background: var(--bg-panel); border: 1px solid var(--border-color); color: var(--text-main); text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; }
+        .brand { font-size: 16px; font-weight: 800; color: var(--gold-light); }
+        .lang-btn { background: var(--bg-panel); border: 1px solid var(--gold); color: var(--gold-light); padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+
+        .game-wrapper { width: 100%; max-width: 440px; padding: 14px; flex: 1; display: flex; flex-direction: column; align-items: center; }
+        .hud { width: 100%; display: flex; justify-content: space-between; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px 16px; margin-bottom: 12px; }
+        .hud-box { text-align: center; }
+        .hud-box small { display: block; font-size: 11px; color: var(--text-muted); }
+        .hud-box strong { font-size: 18px; color: var(--gold-light); }
+
+        .canvas-box { position: relative; width: 100%; max-width: 340px; border-radius: 18px; overflow: hidden; border: 2px solid var(--border-color); box-shadow: 0 10px 25px rgba(0,0,0,0.5); cursor: pointer; }
+        canvas { display: block; width: 100%; height: 430px; background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%); }
+
+        .overlay { position: absolute; inset: 0; background: rgba(12, 13, 16, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+        .overlay h2 { font-size: 24px; color: var(--gold-light); margin-bottom: 8px; }
+        .overlay p { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+        .start-btn { background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); color: #000; border: none; padding: 12px 28px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; }
+
+        .tap-hint { margin-top: 10px; font-size: 13px; color: var(--text-muted); }
+
+        .ad-container { width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px; margin-top: 16px; text-align: center; }
+        .ad-label { font-size: 10px; color: var(--text-muted); margin-bottom: 6px; display: block; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="back-btn" data-key="backBtn">🏠 الرئيسية</a>
+        <span class="brand" data-key="gameTitle">🏗️ برج المكعبات</span>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langToggleBtn">English</button>
+    </nav>
+
+    <div class="game-wrapper">
+        <div class="hud">
+            <div class="hud-box">
+                <small data-key="scoreLabel">الطوابق</small>
+                <strong id="scoreVal">0</strong>
+            </div>
+            <div class="hud-box">
+                <small data-key="comboLabel">تطابق مثالي</small>
+                <strong id="comboVal" style="color:#38bdf8;">0 🔥</strong>
+            </div>
+            <div class="hud-box">
+                <small data-key="bestLabel">أعلى برج</small>
+                <strong id="bestVal" style="color:#34d399;">0 🏗️</strong>
+            </div>
+        </div>
+
+        <div class="canvas-box" id="canvasBox">
+            <canvas id="stackCanvas" width="340" height="430"></canvas>
+            <div class="overlay" id="startOverlay">
+                <h2 id="overlayTitle" data-key="readyTitle">🏗️ برج المكعبات</h2>
+                <p id="overlayDesc" data-key="readyDesc">المس الشاشة في الوقت المناسب لإسقاط كل مكعب فوق الآخر وبناء أعلى برج!</p>
+                <button class="start-btn" onclick="startGame(event)" data-key="playBtn">▶ ابدأ البناء</button>
+            </div>
+        </div>
+
+        <div class="tap-hint" data-key="tapHint">👆 المس مربع اللعبة لإسقاط المكعب</div>
+
+        <div class="ad-container">
+            <span class="ad-label" data-key="adLabel">مساحة إعلانية</span>
+            <!-- BEGIN AADS AD UNIT 2467970 -->
+            <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+                <iframe data-aa='2467970' src='//acceptable.a-ads.com/2467970/?size=Adaptive'
+                        style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+            </div>
+            <!-- END AADS AD UNIT 2467970 -->
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('stackCanvas');
+        const ctx = canvas.getContext('2d');
+        const boxHeight = 28;
+        let blocks = [];
+        let currentBlock = null;
+        let score = 0;
+        let combo = 0;
+        let bestScore = parseInt(localStorage.getItem('stackBestV1')) || 0;
+        let isPlaying = false;
+        let cameraY = 0;
+        let targetCameraY = 0;
+        let animId;
+
+        document.getElementById('bestVal').innerText = bestScore + ' 🏗️';
+
+        function getColor(index) {
+            const hue = (index * 18 + 30) % 360;
+            return `hsl(${hue}, 80%, 55%)`;
+        }
+
+        function spawnBlock() {
+            const prev = blocks[blocks.length - 1];
+            const dir = blocks.length % 2 === 0 ? 1 : -1;
+            const speed = Math.min(6.5, 2.6 + score * 0.12);
+            currentBlock = {
+                x: dir === 1 ? -prev.w : canvas.width,
+                y: prev.y - boxHeight,
+                w: prev.w,
+                dir: dir,
+                speed: speed,
+                color: getColor(blocks.length)
+            };
+        }
+
+        function placeBlock() {
+            if (!isPlaying || !currentBlock) return;
+            const prev = blocks[blocks.length - 1];
+            const diff = currentBlock.x - prev.x;
+
+            if (Math.abs(diff) >= prev.w) {
+                gameOver();
+                return;
+            }
+
+            if (Math.abs(diff) <= 5) {
+                currentBlock.x = prev.x;
+                combo++;
+                if (combo >= 3 && currentBlock.w < 190) {
+                    currentBlock.w = Math.min(190, currentBlock.w + 10);
+                    currentBlock.x = Math.max(10, currentBlock.x - 5);
+                }
+            } else {
+                combo = 0;
+                if (diff > 0) {
+                    currentBlock.w -= diff;
+                } else {
+                    currentBlock.w += diff;
+                    currentBlock.x = prev.x;
+                }
+            }
+
+            blocks.push({
+                x: currentBlock.x,
+                y: currentBlock.y,
+                w: currentBlock.w,
+                color: currentBlock.color
+            });
+
+            score++;
+            document.getElementById('scoreVal').innerText = score;
+            document.getElementById('comboVal').innerText = combo + ' 🔥';
+
+            if (blocks.length > 7) {
+                targetCameraY = (blocks.length - 7) * boxHeight;
+            }
+
+            spawnBlock();
+        }
+
+        document.getElementById('canvasBox').addEventListener('pointerdown', (e) => {
+            if (e.target.tagName === 'BUTTON') return;
+            if (isPlaying) placeBlock();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (isPlaying) placeBlock();
+            }
+        });
+
+        function startGame(e) {
+            if (e) e.stopPropagation();
+            blocks = [{ x: 80, y: 380, w: 180, color: getColor(0) }];
+            score = 0;
+            combo = 0;
+            cameraY = 0;
+            targetCameraY = 0;
+            isPlaying = true;
+            document.getElementById('scoreVal').innerText = '0';
+            document.getElementById('comboVal').innerText = '0 🔥';
+            document.getElementById('startOverlay').style.display = 'none';
+            spawnBlock();
+            cancelAnimationFrame(animId);
+            loop();
+        }
+
+        function gameOver() {
+            isPlaying = false;
+            if (score > bestScore) {
+                bestScore = score;
+                localStorage.setItem('stackBestV1', bestScore);
+                document.getElementById('bestVal').innerText = bestScore + ' 🏗️';
+            }
+            const t = translations[currentLang];
+            document.getElementById('overlayTitle').innerText = t.overTitle;
+            document.getElementById('overlayDesc').innerText = t.overDesc + ' ' + score;
+            document.querySelector('.start-btn').innerText = t.retryBtn;
+            document.getElementById('startOverlay').style.display = 'flex';
+        }
+
+        function loop() {
+            if (!isPlaying) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            cameraY += (targetCameraY - cameraY) * 0.15;
+
+            if (currentBlock) {
+                currentBlock.x += currentBlock.dir * currentBlock.speed;
+                if (currentBlock.dir === 1 && currentBlock.x + currentBlock.w >= canvas.width) {
+                    currentBlock.dir = -1;
+                } else if (currentBlock.dir === -1 && currentBlock.x <= 0) {
+                    currentBlock.dir = 1;
+                }
+            }
+
+            ctx.save();
+            ctx.translate(0, cameraY);
+
+            blocks.forEach((b) => {
+                ctx.fillStyle = b.color;
+                ctx.beginPath();
+                ctx.roundRect(b.x, b.y, b.w, boxHeight - 2, 5);
+                ctx.fill();
+            });
+
+            if (currentBlock) {
+                ctx.fillStyle = currentBlock.color;
+                ctx.beginPath();
+                ctx.roundRect(currentBlock.x, currentBlock.y, currentBlock.w, boxHeight - 2, 5);
+                ctx.fill();
+            }
+
+            ctx.restore();
+            animId = requestAnimationFrame(loop);
+        }
+
+        const translations = {
+            ar: {
+                backBtn: "🏠 الرئيسية",
+                gameTitle: "🏗️ برج المكعبات",
+                scoreLabel: "الطوابق",
+                comboLabel: "تطابق مثالي",
+                bestLabel: "أعلى برج",
+                readyTitle: "🏗️ برج المكعبات",
+                readyDesc: "المس الشاشة في الوقت المناسب لإسقاط كل مكعب فوق الآخر وبناء أعلى برج!",
+                playBtn: "▶ ابدأ البناء",
+                tapHint: "👆 المس مربع اللعبة لإسقاط المكعب",
+                overTitle: "💥 سقط المكعب!",
+                overDesc: "انتهى البناء! ارتفاع برجك:",
+                retryBtn: "🔄 العب مجدداً",
+                adLabel: "مساحة إعلانية"
+            },
+            en: {
+                backBtn: "🏠 Home",
+                gameTitle: "🏗️ Stack Tower",
+                scoreLabel: "Floors",
+                comboLabel: "Combo",
+                bestLabel: "Best Tower",
+                readyTitle: "🏗️ Stack Tower",
+                readyDesc: "Tap at the exact moment to stack blocks and build the tallest tower!",
+                playBtn: "▶ Start Building",
+                tapHint: "👆 Tap the game area to drop block",
+                overTitle: "💥 Missed!",
+                overDesc: "Game Over! Tower Height:",
+                retryBtn: "🔄 Play Again",
+                adLabel: "Sponsored Ad"
+            }
+        };
+
+        let currentLang = localStorage.getItem('siteLang') || 'ar';
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('siteLang', lang);
+            document.getElementById('htmlRoot').lang = lang;
+            document.getElementById('htmlRoot').dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langToggleBtn').innerText = lang === 'ar' ? 'English' : 'عربي';
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const k = el.getAttribute('data-key');
+                if (translations[lang][k]) el.innerText = translations[lang][k];
+            });
+        }
+        function toggleLanguage() { applyLanguage(currentLang === 'ar' ? 'en' : 'ar'); }
+        applyLanguage(currentLang);
+    </script>
+</body>
+</html>
