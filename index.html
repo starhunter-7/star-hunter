@@ -203,7 +203,8 @@ function renderAll() {
 
 function toggleLang() { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('siteLang', lang); renderAll(); }
 function shareSite() {
-  var txt = (lang === 'ar' ? '🎮🔥 العب 11 لعبة مجانية بدون تحميل على منصة صائد النجوم:\n' : '🎮🔥 Play 11 free browser games on Star Hunter:\n') + window.location.href;
+  var prefix = lang === 'ar' ? '🎮🔥 العب 11 لعبة مجانية بدون تحميل على منصة صائد النجوم: ' : '🎮🔥 Play 11 free browser games on Star Hunter: ';
+  var txt = prefix + window.location.href;
   window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
 }
 
@@ -227,7 +228,11 @@ function updScore(id, v) {
 function endBox(id, v) {
   var t = TXT[lang];
   var d = document.createElement('div'); d.className = 'over-box';
-  d.innerHTML = '<h2 style="color:#fbbf24">' + t.over + '</h2><p>' + t.sc + ' ' + v + '</p><button class="btn-restart" style="padding:10px 22px" onclick="openModalGame(\'' + id + '\')">' + t.again + '</button>';
+  var h = document.createElement('h2'); h.style.color = '#fbbf24'; h.innerText = t.over;
+  var p = document.createElement('p'); p.innerText = t.sc + ' ' + v;
+  var btn = document.createElement('button'); btn.className = 'btn-restart'; btn.style.padding = '10px 22px'; btn.innerText = t.again;
+  btn.onclick = function() { openModalGame(id); };
+  d.appendChild(h); d.appendChild(p); d.appendChild(btn);
   stage.appendChild(d);
 }
 
