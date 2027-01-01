@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سباق النجوم | منصة صائد النجوم</title>
+    <link rel="icon" type="image/jpeg" href="image_9279c73e.jpg">
+    <meta name="theme-color" content="#0c0d10">
+    <style>
+        :root {
+            --bg-main: #0c0d10;
+            --bg-card: #15171e;
+            --bg-panel: #1c1f28;
+            --gold: #f59e0b;
+            --gold-light: #fbbf24;
+            --red: #ef4444;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #272a36;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; -webkit-user-select: none; }
+        body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+        .navbar { width: 100%; background: rgba(21, 23, 30, 0.95); border-bottom: 1px solid var(--border-color); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+        .back-btn { background: var(--bg-panel); border: 1px solid var(--border-color); color: var(--text-main); text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; }
+        .brand { font-size: 16px; font-weight: 800; color: var(--gold-light); }
+        .lang-btn { background: var(--bg-panel); border: 1px solid var(--gold); color: var(--gold-light); padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+        
+        .game-wrapper { width: 100%; max-width: 440px; padding: 14px; flex: 1; display: flex; flex-direction: column; align-items: center; }
+        .hud { width: 100%; display: flex; justify-content: space-between; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; }
+        .hud-box { text-align: center; }
+        .hud-box small { display: block; font-size: 11px; color: var(--text-muted); }
+        .hud-box strong { font-size: 17px; color: var(--gold-light); }
+
+        .canvas-box { position: relative; width: 100%; max-width: 340px; border-radius: 18px; overflow: hidden; border: 2px solid var(--border-color); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        canvas { display: block; width: 100%; height: 420px; background: #181a20; }
+        
+        .overlay { position: absolute; inset: 0; background: rgba(12, 13, 16, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+        .overlay h2 { font-size: 24px; color: var(--gold-light); margin-bottom: 8px; }
+        .overlay p { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+        .start-btn { background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); color: #000; border: none; padding: 12px 28px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; }
+
+        .controls { width: 100%; max-width: 340px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+        .ctrl-btn { background: var(--bg-card); border: 1px solid var(--border-color); color: #fff; padding: 16px; border-radius: 14px; font-size: 22px; font-weight: bold; cursor: pointer; active: transform: scale(0.96); }
+        .ctrl-btn:active { background: var(--bg-panel); border-color: var(--gold); }
+
+        .ad-container { width: 100%; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px; margin-top: 16px; text-align: center; }
+        .ad-label { font-size: 10px; color: var(--text-muted); margin-bottom: 6px; display: block; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="back-btn" data-key="backBtn">🏠 الرئيسية</a>
+        <span class="brand" data-key="gameTitle">🏎️ سباق النجوم</span>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langToggleBtn">English</button>
+    </nav>
+
+    <div class="game-wrapper">
+        <div class="hud">
+            <div class="hud-box">
+                <small data-key="scoreLabel">النقاط الحالية</small>
+                <strong id="scoreVal">0</strong>
+            </div>
+            <div class="hud-box">
+                <small data-key="speedLabel">السرعة</small>
+                <strong id="speedVal" style="color:#38bdf8;">1x</strong>
+            </div>
+            <div class="hud-box">
+                <small data-key="bestLabel">أعلى رقم</small>
+                <strong id="bestVal" style="color:#34d399;">0 🏎️</strong>
+            </div>
+        </div>
+
+        <div class="canvas-box">
+            <canvas id="raceCanvas" width="340" height="420"></canvas>
+            <div class="overlay" id="startOverlay">
+                <h2 id="overlayTitle" data-key="readyTitle">🏎️ سباق النجوم</h2>
+                <p id="overlayDesc" data-key="readyDesc">تجاوز السيارات واجمع العملات الذهبية! استخدم الأزرار بالأسفل أو أسهم الكيبورد.</p>
+                <button class="start-btn" onclick="startGame()" data-key="playBtn">▶ ابدأ السباق</button>
+            </div>
+        </div>
+
+        <div class="controls" dir="ltr">
+            <button class="ctrl-btn" ontouchstart="moveLeft(event)" onclick="moveLeft(event)">⬅️</button>
+            <button class="ctrl-btn" ontouchstart="moveRight(event)" onclick="moveRight(event)">➡️</button>
+        </div>
+
+        <div class="ad-container">
+            <span class="ad-label" data-key="adLabel">مساحة إعلانية</span>
+            <!-- BEGIN AADS AD UNIT 2467970 -->
+            <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+                <iframe data-aa='2467970' src='//acceptable.a-ads.com/2467970/?size=Adaptive'
+                        style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+            </div>
+            <!-- END AADS AD UNIT 2467970 -->
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('raceCanvas');
+        const ctx = canvas.getContext('2d');
+        const lanes = [45, 145, 245];
+        let playerLane = 1;
+        let obstacles = [];
+        let coins = [];
+        let score = 0;
+        let bestScore = parseInt(localStorage.getItem('carRaceBestV1')) || 0;
+        let speed = 4.5;
+        let roadOffset = 0;
+        let isPlaying = false;
+        let animId;
+        let frameCount = 0;
+
+        document.getElementById('bestVal').innerText = bestScore + ' 🏎️';
+
+        function moveLeft(e) {
+            if (e) e.preventDefault();
+            if (!isPlaying) return;
+            if (playerLane > 0) playerLane--;
+        }
+
+        function moveRight(e) {
+            if (e) e.preventDefault();
+            if (!isPlaying) return;
+            if (playerLane < 2) playerLane++;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') moveLeft();
+            if (e.key === 'ArrowRight') moveRight();
+        });
+
+        function drawCar(x, y, color, isPlayer) {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.roundRect(x, y, 50, 82, 10);
+            ctx.fill();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.roundRect(x + 7, y + (isPlayer ? 18 : 42), 36, 20, 4);
+            ctx.fill();
+
+            ctx.fillStyle = isPlayer ? '#fef08a' : '#ef4444';
+            ctx.fillRect(x + 6, isPlayer ? y + 2 : y + 76, 10, 4);
+            ctx.fillRect(x + 34, isPlayer ? y + 2 : y + 76, 10, 4);
+        }
+
+        function startGame() {
+            playerLane = 1;
+            obstacles = [];
+            coins = [];
+            score = 0;
+            speed = 4.5;
+            frameCount = 0;
+            isPlaying = true;
+            document.getElementById('scoreVal').innerText = '0';
+            document.getElementById('speedVal').innerText = '1.0x';
+            document.getElementById('startOverlay').style.display = 'none';
+            cancelAnimationFrame(animId);
+            gameLoop();
+        }
+
+        function gameOver() {
+            isPlaying = false;
+            if (score > bestScore) {
+                bestScore = score;
+                localStorage.setItem('carRaceBestV1', bestScore);
+                document.getElementById('bestVal').innerText = bestScore + ' 🏎️';
+            }
+            const t = translations[currentLang];
+            document.getElementById('overlayTitle').innerText = t.overTitle;
+            document.getElementById('overlayDesc').innerText = t.overDesc + ' ' + score;
+            document.querySelector('.start-btn').innerText = t.retryBtn;
+            document.getElementById('startOverlay').style.display = 'flex';
+        }
+
+        function gameLoop() {
+            if (!isPlaying) return;
+            frameCount++;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Road lines
+            roadOffset = (roadOffset + speed) % 40;
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 4;
+            ctx.setLineDash([20, 20]);
+            ctx.lineDashOffset = -roadOffset;
+            ctx.beginPath();
+            ctx.moveTo(118, 0); ctx.lineTo(118, 420);
+            ctx.moveTo(222, 0); ctx.lineTo(222, 420);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Spawn obstacles & coins
+            const spawnRate = Math.max(38, Math.floor(85 - speed * 4));
+            if (frameCount % spawnRate === 0) {
+                const lane = Math.floor(Math.random() * 3);
+                const colors = ['#ef4444', '#3b82f6', '#a855f7', '#10b981'];
+                obstacles.push({ lane, y: -90, color: colors[Math.floor(Math.random() * colors.length)] });
+                if (Math.random() > 0.45) {
+                    const coinLane = (lane + 1 + Math.floor(Math.random() * 2)) % 3;
+                    coins.push({ lane: coinLane, y: -70 });
+                }
+            }
+
+            // Update & draw coins
+            for (let i = coins.length - 1; i >= 0; i--) {
+                let c = coins[i];
+                c.y += speed;
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.arc(lanes[c.lane] + 25, c.y + 15, 13, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#78350f';
+                ctx.font = 'bold 14px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('★', lanes[c.lane] + 25, c.y + 20);
+
+                if (c.lane === playerLane && c.y + 28 > 320 && c.y < 400) {
+                    score += 5;
+                    document.getElementById('scoreVal').innerText = score;
+                    coins.splice(i, 1);
+                    continue;
+                }
+                if (c.y > 440) coins.splice(i, 1);
+            }
+
+            // Update & draw obstacles
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+                let obs = obstacles[i];
+                obs.y += speed;
+                drawCar(lanes[obs.lane], obs.y, obs.color, false);
+
+                if (obs.lane === playerLane && obs.y + 76 > 324 && obs.y + 6 < 398) {
+                    gameOver();
+                    return;
+                }
+                if (obs.y > 440) {
+                    score += 1;
+                    speed = Math.min(13, 4.5 + score * 0.04);
+                    document.getElementById('scoreVal').innerText = score;
+                    document.getElementById('speedVal').innerText = (speed / 4.5).toFixed(1) + 'x';
+                    obstacles.splice(i, 1);
+                }
+            }
+
+            // Draw player car
+            drawCar(lanes[playerLane], 320, '#f59e0b', true);
+            animId = requestAnimationFrame(gameLoop);
+        }
+
+        const translations = {
+            ar: {
+                backBtn: "🏠 الرئيسية",
+                gameTitle: "🏎️ سباق النجوم",
+                scoreLabel: "النقاط الحالية",
+                speedLabel: "السرعة",
+                bestLabel: "أعلى رقم",
+                readyTitle: "🏎️ سباق النجوم",
+                readyDesc: "تجاوز السيارات واجمع العملات الذهبية! استخدم الأزرار بالأسفل أو أسهم الكيبورد.",
+                playBtn: "▶ ابدأ السباق",
+                overTitle: "💥 اصطدام!",
+                overDesc: "انتهى السباق! مجموع نقاطك:",
+                retryBtn: "🔄 العب مجدداً",
+                adLabel: "مساحة إعلانية"
+            },
+            en: {
+                backBtn: "🏠 Home",
+                gameTitle: "🏎️ Star Racer",
+                scoreLabel: "Score",
+                speedLabel: "Speed",
+                bestLabel: "Best",
+                readyTitle: "🏎️ Star Racer",
+                readyDesc: "Dodge traffic and collect gold stars! Use buttons below or arrow keys.",
+                playBtn: "▶ Start Race",
+                overTitle: "💥 Crash!",
+                overDesc: "Race Over! Your Score:",
+                retryBtn: "🔄 Play Again",
+                adLabel: "Sponsored Ad"
+            }
+        };
+
+        let currentLang = localStorage.getItem('siteLang') || 'ar';
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('siteLang', lang);
+            document.getElementById('htmlRoot').lang = lang;
+            document.getElementById('htmlRoot').dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langToggleBtn').innerText = lang === 'ar' ? 'English' : 'عربي';
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const k = el.getAttribute('data-key');
+                if (translations[lang][k]) el.innerText = translations[lang][k];
+            });
+        }
+        function toggleLanguage() { applyLanguage(currentLang === 'ar' ? 'en' : 'ar'); }
+        applyLanguage(currentLang);
+    </script>
+</body>
+</html>
