@@ -21,9 +21,9 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            height: 100vh;
+            height: 100dvh; /* يتكيف تلقائياً مع شريط المتصفح */
             overflow: hidden;
-            padding: 8px;
+            padding: 6px;
         }
 
         /* الشريط العلوي */
@@ -33,20 +33,21 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 6px;
-            margin-bottom: 6px;
+            gap: 5px;
+            margin-bottom: 5px;
+            flex-shrink: 0;
         }
 
         .stat-box {
             background: #151b2b;
             border: 1px solid #2a3550;
             border-radius: 20px;
-            padding: 5px 10px;
-            font-size: 13px;
+            padding: 4px 8px;
+            font-size: 12px;
             font-weight: bold;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             flex: 1;
             justify-content: center;
         }
@@ -61,12 +62,13 @@
             position: relative;
             width: 100%;
             max-width: 450px;
-            flex-grow: 1;
+            flex: 1;
+            min-height: 200px;
             background: radial-gradient(circle at center, #111827 0%, #050811 100%);
             border: 2px solid #1e293b;
-            border-radius: 16px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
             transition: transform 0.05s;
         }
 
@@ -82,21 +84,22 @@
             max-width: 450px;
             background: #151b2b;
             border: 1px solid #2a3550;
-            border-radius: 12px;
-            padding: 6px 15px;
+            border-radius: 10px;
+            padding: 5px 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 6px;
+            margin-top: 5px;
+            flex-shrink: 0;
         }
 
         .arrow-btn {
             background: #1e293b;
             border: 1px solid #334155;
             color: #fbbf24;
-            font-size: 20px;
-            width: 55px;
-            height: 40px;
+            font-size: 18px;
+            width: 52px;
+            height: 36px;
             border-radius: 8px;
             cursor: pointer;
             display: flex;
@@ -110,27 +113,28 @@
         }
 
         .controls-hint {
-            font-size: 12px;
+            font-size: 11px;
             color: #94a3b8;
         }
 
-        /* شبكة الأزرار الإضافية */
+        /* شبكة الأزرار الإضافية (مضمونة الظهور بالكامل) */
         .action-grid {
             width: 100%;
             max-width: 450px;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            margin-top: 6px;
+            gap: 5px;
+            margin-top: 5px;
+            flex-shrink: 0;
         }
 
         .action-btn {
             background: #151b2b;
             border: 1px solid #2a3550;
             color: #e2e8f0;
-            padding: 9px 4px;
-            border-radius: 10px;
-            font-size: 12px;
+            padding: 8px 4px;
+            border-radius: 8px;
+            font-size: 11.5px;
             font-weight: bold;
             cursor: pointer;
             display: flex;
@@ -142,19 +146,20 @@
         .action-btn:active { transform: scale(0.97); }
         .btn-sound { background: #064e3b; border-color: #059669; }
         .btn-upgrade { background: #4c1d95; border-color: #7c3aed; color: #fff; }
-        .btn-char { background: #78350f; border-color: #d97706; color: #fef3c7; }
+        .btn-vehicles { background: #78350f; border-color: #d97706; color: #fef3c7; }
+        .btn-bg { background: #1e3a8a; border-color: #3b82f6; color: #dbeafe; }
 
         /* النوافذ المنبثقة */
         .modal-overlay {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(5, 8, 17, 0.9);
+            background: rgba(5, 8, 17, 0.92);
             backdrop-filter: blur(4px);
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 12px;
+            padding: 10px;
             z-index: 100;
         }
 
@@ -165,25 +170,24 @@
             border-radius: 16px;
             width: 100%;
             max-width: 380px;
-            max-height: 92%;
+            max-height: 95%;
             overflow-y: auto;
-            padding: 16px;
+            padding: 14px;
             text-align: center;
             box-shadow: 0 10px 25px rgba(0,0,0,0.9);
         }
 
-        /* زر X العلوي للإغلاق */
         .top-close-x {
             position: absolute;
-            top: 12px;
-            left: 12px;
+            top: 10px;
+            left: 10px;
             background: #ef4444;
             color: #ffffff;
             border: none;
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
             cursor: pointer;
             display: flex;
@@ -193,41 +197,44 @@
             z-index: 10;
         }
 
-        .top-close-x:active {
-            transform: scale(0.9);
-        }
-
         .modal-title {
             color: #fbbf24;
-            font-size: 19px;
-            margin-bottom: 4px;
-            padding-top: 2px;
+            font-size: 18px;
+            margin-bottom: 3px;
         }
 
         .modal-subtitle {
             color: #94a3b8;
             font-size: 11px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
-        .upgrade-item {
+        .list-item {
             background: #0f1523;
             border: 1px solid #1e293b;
             border-radius: 10px;
             padding: 8px 10px;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
         }
 
-        .upgrade-info {
+        .item-info {
             text-align: right;
             font-size: 12px;
             font-weight: bold;
         }
 
-        .upgrade-btn {
+        .item-sub {
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: normal;
+            display: block;
+        }
+
+        .item-btn {
             background: #10b981;
             color: #fff;
             border: none;
@@ -236,10 +243,18 @@
             font-weight: bold;
             font-size: 11px;
             cursor: pointer;
-            min-width: 82px;
+            min-width: 80px;
         }
 
-        .upgrade-btn:disabled {
+        .item-btn.equipped {
+            background: #3b82f6;
+        }
+
+        .item-btn.select {
+            background: #d97706;
+        }
+
+        .item-btn:disabled {
             background: #334155;
             color: #94a3b8;
             cursor: not-allowed;
@@ -250,11 +265,11 @@
             background: #3b82f6;
             color: white;
             border: none;
-            padding: 12px;
+            padding: 11px;
             border-radius: 10px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: bold;
-            margin-top: 12px;
+            margin-top: 10px;
             cursor: pointer;
         }
     </style>
@@ -273,56 +288,74 @@
     <div class="game-container" id="gameContainer">
         <canvas id="gameCanvas"></canvas>
 
-        <!-- نافذة ترقية القدرات -->
+        <!-- 1. نافذة ترقية القدرات -->
         <div class="modal-overlay" id="upgradeModal">
             <div class="modal-box">
-                <!-- زر X فوق بالزاوية -->
-                <button class="top-close-x" onclick="closeUpgradeMenu()" title="إغلاق">✖</button>
-                
+                <button class="top-close-x" onclick="closeAllModals()">✖</button>
                 <h2 class="modal-title">🛠️ ترقية القدرات</h2>
-                <p class="modal-subtitle">الترقية تتم من رصيد نجومك المكتسبة فقط</p>
+                <p class="modal-subtitle">رصيدك الحالي: <span class="modalScoreSpan" style="color:#fbbf24;font-weight:bold;">0</span> ⭐</p>
 
-                <div class="upgrade-item">
-                    <div class="upgrade-info">🧲 مغناطيس المجرة (م <span id="lvlMagnet">0</span>/5)</div>
-                    <button class="upgrade-btn" id="btnMagnet" onclick="buyUpgrade('magnet')">ترقية 300 ⭐</button>
+                <div class="list-item">
+                    <div class="item-info">🧲 مغناطيس المجرة (م <span id="lvlMagnet">0</span>/5)</div>
+                    <button class="item-btn" id="btnMagnet" onclick="buyUpgrade('magnet')">ترقية 300 ⭐</button>
                 </div>
 
-                <div class="upgrade-item">
-                    <div class="upgrade-info">✨ توسيع هالة الالتقاط (م <span id="lvlAura">0</span>/5)</div>
-                    <button class="upgrade-btn" id="btnAura" onclick="buyUpgrade('aura')">ترقية 400 ⭐</button>
+                <div class="list-item">
+                    <div class="item-info">✨ توسيع هالة الالتقاط (م <span id="lvlAura">0</span>/5)</div>
+                    <button class="item-btn" id="btnAura" onclick="buyUpgrade('aura')">ترقية 400 ⭐</button>
                 </div>
 
-                <div class="upgrade-item">
-                    <div class="upgrade-info">🌈 حظ النجوم القوس قزحية (م <span id="lvlLuck">0</span>/5)</div>
-                    <button class="upgrade-btn" id="btnLuck" onclick="buyUpgrade('luck')">ترقية 350 ⭐</button>
+                <div class="list-item">
+                    <div class="item-info">🌈 حظ النجوم القوس قزحية (م <span id="lvlLuck">0</span>/5)</div>
+                    <button class="item-btn" id="btnLuck" onclick="buyUpgrade('luck')">ترقية 350 ⭐</button>
                 </div>
 
-                <div class="upgrade-item">
-                    <div class="upgrade-info">⚡ مضاعفة النقاط (م <span id="lvlMulti">0</span>/5)</div>
-                    <button class="upgrade-btn" id="btnMulti" onclick="buyUpgrade('multi')">ترقية 300 ⭐</button>
+                <div class="list-item">
+                    <div class="item-info">⚡ مضاعفة النقاط (م <span id="lvlMulti">0</span>/5)</div>
+                    <button class="item-btn" id="btnMulti" onclick="buyUpgrade('multi')">ترقية 300 ⭐</button>
                 </div>
 
-                <div class="upgrade-item">
-                    <div class="upgrade-info">🛡️ درع ضد الحجارة (<span id="shieldStatus">غير مفعل</span>)</div>
-                    <button class="upgrade-btn" id="btnShield" onclick="buyUpgrade('shield')">شراء 250 ⭐</button>
+                <div class="list-item">
+                    <div class="item-info">🛡️ درع ضد الحجارة (<span id="shieldStatus">غير مفعل</span>)</div>
+                    <button class="item-btn" id="btnShield" onclick="buyUpgrade('shield')">شراء 250 ⭐</button>
                 </div>
 
-                <div class="upgrade-item">
-                    <div class="upgrade-info">❤️ استعادة قلب إضافي</div>
-                    <button class="upgrade-btn" id="btnHeart" onclick="buyUpgrade('heart')">شراء 200 ⭐</button>
+                <div class="list-item">
+                    <div class="item-info">❤️ استعادة قلب إضافي</div>
+                    <button class="item-btn" id="btnHeart" onclick="buyUpgrade('heart')">شراء 200 ⭐</button>
                 </div>
             </div>
         </div>
 
-        <!-- نافذة نهاية اللعبة -->
+        <!-- 2. نافذة قائمة المركبات والصواريخ -->
+        <div class="modal-overlay" id="vehiclesModal">
+            <div class="modal-box">
+                <button class="top-close-x" onclick="closeAllModals()">✖</button>
+                <h2 class="modal-title">🚀 أسطول المركبات الفضائية</h2>
+                <p class="modal-subtitle">اختر أو اشترِ مركبتك المفضلة • رصيدك: <span class="modalScoreSpan" style="color:#fbbf24;font-weight:bold;">0</span> ⭐</p>
+                <div id="vehiclesListContainer"></div>
+            </div>
+        </div>
+
+        <!-- 3. نافذة الخلفيات الخيالية -->
+        <div class="modal-overlay" id="bgModal">
+            <div class="modal-box">
+                <button class="top-close-x" onclick="closeAllModals()">✖</button>
+                <h2 class="modal-title">🌌 العوالم والخلفيات الخيالية</h2>
+                <p class="modal-subtitle">اختر عالمك الفضائي • رصيدك: <span class="modalScoreSpan" style="color:#fbbf24;font-weight:bold;">0</span> ⭐</p>
+                <div id="bgListContainer"></div>
+            </div>
+        </div>
+
+        <!-- 4. نافذة نهاية اللعبة -->
         <div class="modal-overlay" id="gameOverModal">
             <div class="modal-box">
                 <h2 class="modal-title">💥 انتهت الجولة!</h2>
                 <p class="modal-subtitle">تحطمت المركبة بسبب الحجارة الفضائية</p>
-                <div style="font-size: 16px; margin: 10px 0; color: #fbbf24;">
+                <div style="font-size: 15px; margin: 8px 0; color: #fbbf24;">
                     رصيد نجومك المحفوظ: <span id="finalScore">0</span> ⭐
                 </div>
-                <div style="font-size: 13px; color: #38bdf8;">
+                <div style="font-size: 12px; color: #38bdf8;">
                     أعلى مرحلة وصلت لها: المرحلة <span id="bestLevelDisplay">1</span>
                 </div>
                 <button class="restart-btn" onclick="restartGame()">🔄 جولة جديدة (بنفس نجومك وترقياتك)</button>
@@ -337,14 +370,14 @@
         <button class="arrow-btn" id="btnLeft">◀</button>
     </div>
 
-    <!-- الأزرار السفلية -->
+    <!-- الأزرار السفلية (6 أزرار واضحة ومرتبة) -->
     <div class="action-grid">
+        <button class="action-btn btn-vehicles" onclick="openVehiclesMenu()">🚀 المركبات</button>
+        <button class="action-btn btn-bg" onclick="openBgMenu()">🌌 الخلفيات</button>
+        <button class="action-btn btn-upgrade" onclick="openUpgradeMenu()">🛠️ الترقيات</button>
         <button class="action-btn btn-sound" id="soundBtn" onclick="toggleSound()">🔊 الصوت</button>
         <button class="action-btn" id="pauseBtn" onclick="togglePause()">⏸️ إيقاف</button>
-        <button class="action-btn" onclick="changeBackground()">🌌 الخلفية</button>
-        <button class="action-btn btn-upgrade" onclick="openUpgradeMenu()">🛠️ الترقيات</button>
-        <button class="action-btn btn-char" id="charBtn" onclick="toggleCharacter()">🌙 القمر</button>
-        <button class="action-btn" onclick="resetProgress()">🗑️ تصفير</button>
+        <button class="action-btn" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
     </div>
 
     <script>
@@ -357,9 +390,9 @@
             canvas.height = gameContainer.clientHeight;
         }
         window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
+        setTimeout(resizeCanvas, 50);
 
-        // نظام الصوت المدمج
+        // نظام الصوت
         let soundEnabled = true;
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -387,11 +420,32 @@
             playTone(60, 'square', 0.6, 0.3);
         }
 
+        // بيانات المركبات المتاحة
+        const vehiclesCatalog = [
+            { id: 'moon', name: '🌙 الهلال السحري', desc: 'يترك غبار النجوم المتلألئ', cost: 0 },
+            { id: 'rocket', name: '🚀 الصاروخ الكلاسيكي', desc: 'سريع ومتوازن للمراوغة', cost: 0 },
+            { id: 'rover', name: '🏎️ عربة الفضاء المدرعة', desc: 'عربة قمرية بـ 4 عجلات وإضاءة أمامية', cost: 400 },
+            { id: 'ufo', name: '🛸 الصحن الطائر الخارق', desc: 'مركبة فضائية بشعاع ضوئي أخضر', cost: 700 },
+            { id: 'phoenix', name: '🔥 الصاروخ الذهبي الناري', desc: 'أقوى صاروخ لهب مزدوج وأجنحة ذهبية', cost: 1000 }
+        ];
+
+        // بيانات الخلفيات الخيالية
+        const bgCatalog = [
+            { id: 'deep', name: '🌌 الفضاء العميق', desc: 'ظلام الكون الهادئ مع النجوم', cost: 0, css: 'radial-gradient(circle at center, #111827 0%, #050811 100%)' },
+            { id: 'nebula', name: '🌠 سديم المجرة البنفسجي', desc: 'غبار كوني بنفسجي ساحر', cost: 0, css: 'radial-gradient(circle at center, #2e1065 0%, #090514 100%)' },
+            { id: 'saturn', name: '🪐 كوكب زحل وحلقاته', desc: 'منظر خيالي لكوكب زحل في الخلفية', cost: 300, css: 'radial-gradient(circle at top right, #451a03 0%, #0f172a 70%)' },
+            { id: 'aurora', name: '☀️ الشفق القطبي السحري', desc: 'أضواء زمردية وزرقاء متوهجة', cost: 500, css: 'linear-gradient(180deg, #064e3b 0%, #1e1b4b 50%, #050811 100%)' },
+            { id: 'blackhole', name: '🕳️ الثقب الأسود الذهبي', desc: 'دوامة طاقة ذهبية عملاقة في الفضاء', cost: 800, css: 'radial-gradient(circle at center, #78350f 0%, #1c1917 45%, #000000 100%)' }
+        ];
+
         // تحميل البيانات المحفوظة
-        let savedData = JSON.parse(localStorage.getItem('starCatcherSave')) || {
-            score: 0,
+        let savedData = JSON.parse(localStorage.getItem('starCatcherSaveV2')) || {
+            score: Number(JSON.parse(localStorage.getItem('starCatcherSave'))?.score || 0),
             bestLevel: 1,
-            character: 'moon', // القمر هو الافتراضي!
+            currentVehicle: 'moon',
+            unlockedVehicles: ['moon', 'rocket'],
+            currentBg: 'deep',
+            unlockedBgs: ['deep', 'nebula'],
             upgrades: {
                 magnet: { level: 0, cost: 300, max: 5 },
                 aura: { level: 0, cost: 400, max: 5 },
@@ -403,56 +457,61 @@
 
         let score = savedData.score;
         let bestLevel = savedData.bestLevel;
-        let currentCharacter = savedData.character; // 'moon' أو 'rocket'
+        let currentVehicle = savedData.currentVehicle;
+        let unlockedVehicles = savedData.unlockedVehicles;
+        let currentBg = savedData.currentBg;
+        let unlockedBgs = savedData.unlockedBgs;
         let upgrades = savedData.upgrades;
 
         let level = 1;
         let lives = 3;
-        let invulnerableTimer = 0; // حماية مؤقتة بعد الاصطدام
+        let invulnerableTimer = 0;
         let timeLeft = 60;
         let isPaused = false;
         let isGameOver = false;
-        let bgIndex = 0;
-
-        const backgrounds = [
-            'radial-gradient(circle at center, #111827 0%, #050811 100%)',
-            'radial-gradient(circle at center, #1e1b4b 0%, #090d16 100%)',
-            'radial-gradient(circle at center, #31102f 0%, #09050d 100%)'
-        ];
 
         function saveGame() {
-            localStorage.setItem('starCatcherSave', JSON.stringify({
-                score: score,
+            localStorage.setItem('starCatcherSaveV2', JSON.stringify({
+                score,
                 bestLevel: Math.max(bestLevel, level),
-                character: currentCharacter,
-                upgrades: upgrades
+                currentVehicle,
+                unlockedVehicles,
+                currentBg,
+                unlockedBgs,
+                upgrades
             }));
+            // تحديث النسخة القديمة أيضاً لتظهر بالرئيسية
+            localStorage.setItem('starCatcherSave', JSON.stringify({ score, bestLevel: Math.max(bestLevel, level) }));
         }
 
-        // تحديث الواجهة عند البدء
+        function applyBackground() {
+            const bgObj = bgCatalog.find(b => b.id === currentBg) || bgCatalog[0];
+            gameContainer.style.background = bgObj.css;
+        }
+        applyBackground();
+
         document.getElementById('scoreDisplay').innerText = score;
-        document.getElementById('charBtn').innerText = currentCharacter === 'moon' ? '🌙 القمر' : '🚀 الصاروخ';
 
         // اللاعب
         const player = {
             x: canvas.width / 2,
-            y: canvas.height - 70,
+            y: canvas.height - 60,
             speed: 7.5,
             targetX: null,
-            tilt: 0 // ميلان الحركة
+            tilt: 0
         };
 
         let stars = [];
         let rocks = [];
         let particles = [];
-        let trailParticles = []; // غبار النجوم خلف القمر
+        let trailParticles = [];
         let bgStars = [];
 
-        for (let i = 0; i < 40; i++) {
+        for (let i = 0; i < 45; i++) {
             bgStars.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                size: Math.random() * 2,
+                x: Math.random() * 450,
+                y: Math.random() * 700,
+                size: Math.random() * 2 + 0.5,
                 speed: Math.random() * 0.5 + 0.2
             });
         }
@@ -482,32 +541,30 @@
             player.targetX = e.touches[0].clientX - rect.left;
         });
 
-        // نافذة الترقيات وزر X
-        function openUpgradeMenu() {
-            isPaused = true;
-            updateUpgradeUI();
-            document.getElementById('upgradeModal').style.display = 'flex';
-            history.pushState({ modal: 'upgrades' }, '');
+        // إدارة النوافذ
+        function updateModalScores() {
+            document.querySelectorAll('.modalScoreSpan').forEach(el => el.innerText = score);
+            document.getElementById('scoreDisplay').innerText = score;
         }
 
-        function closeUpgradeMenu() {
+        function closeAllModals() {
             document.getElementById('upgradeModal').style.display = 'none';
+            document.getElementById('vehiclesModal').style.display = 'none';
+            document.getElementById('bgModal').style.display = 'none';
             isPaused = false;
         }
 
         window.addEventListener('popstate', () => {
-            const modal = document.getElementById('upgradeModal');
-            if (modal.style.display === 'flex') {
-                modal.style.display = 'none';
-                isPaused = false;
-            }
+            closeAllModals();
         });
 
-        function updateLivesUI() {
-            let hearts = '';
-            for (let i = 0; i < lives; i++) hearts += '❤️';
-            for (let i = lives; i < 3; i++) hearts += '🖤';
-            document.getElementById('livesDisplay').innerText = hearts;
+        // 1. قائمة الترقيات
+        function openUpgradeMenu() {
+            isPaused = true;
+            updateModalScores();
+            updateUpgradeUI();
+            document.getElementById('upgradeModal').style.display = 'flex';
+            history.pushState({ modal: true }, '');
         }
 
         function updateUpgradeUI() {
@@ -536,20 +593,16 @@
         }
 
         function buyUpgrade(type) {
-            if (type === 'shield') {
-                if (score >= upgrades.shield.cost && !upgrades.shield.active) {
-                    score -= upgrades.shield.cost;
-                    upgrades.shield.active = true;
-                    playUpgradeSound();
-                }
-            } else if (type === 'heart') {
-                if (score >= 200 && lives < 3) {
-                    score -= 200;
-                    lives++;
-                    updateLivesUI();
-                    playUpgradeSound();
-                }
-            } else {
+            if (type === 'shield' && score >= upgrades.shield.cost && !upgrades.shield.active) {
+                score -= upgrades.shield.cost;
+                upgrades.shield.active = true;
+                playUpgradeSound();
+            } else if (type === 'heart' && score >= 200 && lives < 3) {
+                score -= 200;
+                lives++;
+                updateLivesUI();
+                playUpgradeSound();
+            } else if (upgrades[type]) {
                 let upg = upgrades[type];
                 if (score >= upg.cost && upg.level < upg.max) {
                     score -= upg.cost;
@@ -558,9 +611,134 @@
                     playUpgradeSound();
                 }
             }
-            document.getElementById('scoreDisplay').innerText = score;
+            updateModalScores();
             saveGame();
             updateUpgradeUI();
+        }
+
+        // 2. قائمة المركبات والصواريخ
+        function openVehiclesMenu() {
+            isPaused = true;
+            updateModalScores();
+            renderVehiclesList();
+            document.getElementById('vehiclesModal').style.display = 'flex';
+            history.pushState({ modal: true }, '');
+        }
+
+        function renderVehiclesList() {
+            const container = document.getElementById('vehiclesListContainer');
+            container.innerHTML = '';
+            vehiclesCatalog.forEach(v => {
+                const isUnlocked = unlockedVehicles.includes(v.id);
+                const isEquipped = currentVehicle === v.id;
+                let btnText = '';
+                let btnClass = 'item-btn';
+                let disabled = false;
+
+                if (isEquipped) {
+                    btnText = 'مُختارة ✅';
+                    btnClass += ' equipped';
+                    disabled = true;
+                } else if (isUnlocked) {
+                    btnText = 'اختيار';
+                    btnClass += ' select';
+                } else {
+                    btnText = `شراء ${v.cost} ⭐`;
+                    if (score < v.cost) disabled = true;
+                }
+
+                container.innerHTML += `
+                    <div class="list-item">
+                        <div class="item-info">
+                            ${v.name}
+                            <span class="item-sub">${v.desc}</span>
+                        </div>
+                        <button class="${btnClass}" ${disabled ? 'disabled' : ''} onclick="handleVehicleAction('${v.id}', ${v.cost})">${btnText}</button>
+                    </div>
+                `;
+            });
+        }
+
+        function handleVehicleAction(id, cost) {
+            if (unlockedVehicles.includes(id)) {
+                currentVehicle = id;
+                playUpgradeSound();
+            } else if (score >= cost) {
+                score -= cost;
+                unlockedVehicles.push(id);
+                currentVehicle = id;
+                playUpgradeSound();
+            }
+            updateModalScores();
+            saveGame();
+            renderVehiclesList();
+        }
+
+        // 3. قائمة الخلفيات الخيالية
+        function openBgMenu() {
+            isPaused = true;
+            updateModalScores();
+            renderBgList();
+            document.getElementById('bgModal').style.display = 'flex';
+            history.pushState({ modal: true }, '');
+        }
+
+        function renderBgList() {
+            const container = document.getElementById('bgListContainer');
+            container.innerHTML = '';
+            bgCatalog.forEach(b => {
+                const isUnlocked = unlockedBgs.includes(b.id);
+                const isEquipped = currentBg === b.id;
+                let btnText = '';
+                let btnClass = 'item-btn';
+                let disabled = false;
+
+                if (isEquipped) {
+                    btnText = 'مُفعّلة ✅';
+                    btnClass += ' equipped';
+                    disabled = true;
+                } else if (isUnlocked) {
+                    btnText = 'تفعيل';
+                    btnClass += ' select';
+                } else {
+                    btnText = `شراء ${b.cost} ⭐`;
+                    if (score < b.cost) disabled = true;
+                }
+
+                container.innerHTML += `
+                    <div class="list-item">
+                        <div class="item-info">
+                            ${b.name}
+                            <span class="item-sub">${b.desc}</span>
+                        </div>
+                        <button class="${btnClass}" ${disabled ? 'disabled' : ''} onclick="handleBgAction('${b.id}', ${b.cost})">${btnText}</button>
+                    </div>
+                `;
+            });
+        }
+
+        function handleBgAction(id, cost) {
+            if (unlockedBgs.includes(id)) {
+                currentBg = id;
+                applyBackground();
+                playUpgradeSound();
+            } else if (score >= cost) {
+                score -= cost;
+                unlockedBgs.push(id);
+                currentBg = id;
+                applyBackground();
+                playUpgradeSound();
+            }
+            updateModalScores();
+            saveGame();
+            renderBgList();
+        }
+
+        function updateLivesUI() {
+            let hearts = '';
+            for (let i = 0; i < lives; i++) hearts += '❤️';
+            for (let i = lives; i < 3; i++) hearts += '🖤';
+            document.getElementById('livesDisplay').innerText = hearts;
         }
 
         // مؤقت المراحل
@@ -581,16 +759,15 @@
         function spawnStar() {
             const rand = Math.random();
             const luckBonus = upgrades.luck.level * 0.05;
-            let type = 'gold';
             let color = '#fbbf24';
             let points = 10;
+            let radius = 11;
 
             if (rand < 0.08 + luckBonus) {
-                type = 'rainbow';
                 color = '#c084fc';
                 points = 50;
+                radius = 14;
             } else if (rand < 0.30 + luckBonus) {
-                type = 'blue';
                 color = '#38bdf8';
                 points = 25;
             }
@@ -598,10 +775,10 @@
             stars.push({
                 x: Math.random() * (canvas.width - 30) + 15,
                 y: -20,
-                radius: type === 'rainbow' ? 14 : 11,
+                radius,
                 speed: (Math.random() * 2 + 2) + (level * 0.3),
-                color: color,
-                points: points
+                color,
+                points
             });
         }
 
@@ -610,7 +787,7 @@
             rocks.push({
                 x: Math.random() * (canvas.width - radius * 2) + radius,
                 y: -30,
-                radius: radius,
+                radius,
                 speed: (Math.random() * 2 + 2.5) + (level * 0.45),
                 angle: 0,
                 spin: (Math.random() - 0.5) * 0.1
@@ -620,8 +797,7 @@
         function createExplosion(x, y, color) {
             for (let i = 0; i < 30; i++) {
                 particles.push({
-                    x: x,
-                    y: y,
+                    x, y,
                     vx: (Math.random() - 0.5) * 9,
                     vy: (Math.random() - 0.5) * 9,
                     radius: Math.random() * 4 + 2,
@@ -634,15 +810,48 @@
         function shakeScreen() {
             gameContainer.style.transform = 'translate(6px, 4px)';
             setTimeout(() => gameContainer.style.transform = 'translate(-6px, -4px)', 50);
-            setTimeout(() => gameContainer.style.transform = 'translate(4px, -4px)', 100);
-            setTimeout(() => gameContainer.style.transform = 'translate(0, 0)', 150);
+            setTimeout(() => gameContainer.style.transform = 'translate(0, 0)', 120);
         }
 
-        // رسم الشخصية (الهلال السحري أو الصاروخ)
+        // رسم عناصر الخلفيات الخيالية الخاصة (زحل أو الثقب الأسود)
+        function drawSpecialBackgroundEffects() {
+            if (currentBg === 'saturn') {
+                ctx.save();
+                ctx.translate(canvas.width * 0.78, canvas.height * 0.22);
+                ctx.rotate(-0.3);
+                // الكوكب
+                ctx.beginPath();
+                ctx.arc(0, 0, 32, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(245, 158, 11, 0.25)';
+                ctx.fill();
+                // الحلقات
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 65, 14, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(253, 224, 71, 0.3)';
+                ctx.lineWidth = 5;
+                ctx.stroke();
+                ctx.restore();
+            } else if (currentBg === 'blackhole') {
+                ctx.save();
+                ctx.translate(canvas.width * 0.5, canvas.height * 0.35);
+                ctx.beginPath();
+                ctx.arc(0, 0, 45, 0, Math.PI * 2);
+                ctx.fillStyle = '#000000';
+                ctx.shadowColor = '#f59e0b';
+                ctx.shadowBlur = 25;
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        // رسم جميع المركبات والهلال والعربة الفضائية
         function drawPlayer() {
-            // وميض أثناء الحماية المؤقتة
             if (invulnerableTimer > 0 && Math.floor(Date.now() / 100) % 2 === 0) return;
 
+            player.y = canvas.height - 55;
             ctx.save();
             ctx.translate(player.x, player.y);
 
@@ -650,65 +859,107 @@
             const auraRadius = 42 + (upgrades.aura.level * 12);
             ctx.beginPath();
             ctx.arc(0, 0, auraRadius, 0, Math.PI * 2);
-            ctx.strokeStyle = upgrades.shield.active ? 'rgba(16, 185, 129, 0.75)' : 'rgba(251, 191, 36, 0.2)';
+            ctx.strokeStyle = upgrades.shield.active ? 'rgba(16, 185, 129, 0.8)' : 'rgba(251, 191, 36, 0.22)';
             ctx.lineWidth = upgrades.shield.active ? 3 : 1.5;
             ctx.stroke();
 
             ctx.rotate(player.tilt);
 
-            if (currentCharacter === 'moon') {
-                // رسم الهلال الذهبي السحري المتوهج 🌙
+            if (currentVehicle === 'moon') {
+                // 1. الهلال السحري 🌙
                 ctx.shadowColor = '#fbbf24';
                 ctx.shadowBlur = 18;
                 ctx.fillStyle = '#fde047';
-
                 ctx.beginPath();
-                // القوس الخارجي للهلال (مفتوح للأعلى ليحضن النجوم!)
                 ctx.arc(0, -5, 24, 0.15 * Math.PI, 0.85 * Math.PI, false);
-                // القوس الداخلي للهلال
                 ctx.arc(0, -13, 20, 0.82 * Math.PI, 0.18 * Math.PI, true);
                 ctx.closePath();
                 ctx.fill();
+            } else if (currentVehicle === 'rocket') {
+                // 2. الصاروخ الكلاسيكي 🚀
+                ctx.beginPath();
+                ctx.moveTo(-8, 22); ctx.lineTo(0, 35 + Math.random() * 10); ctx.lineTo(8, 22);
+                ctx.fillStyle = '#38bdf8'; ctx.fill();
 
-                // لمعة داخلية بيضاء للهلال
-                ctx.fillStyle = '#fef9c3';
                 ctx.beginPath();
-                ctx.arc(0, 12, 3, 0, Math.PI * 2);
+                ctx.moveTo(0, -25); ctx.lineTo(15, 15); ctx.lineTo(15, 22); ctx.lineTo(-15, 22); ctx.lineTo(-15, 15);
+                ctx.closePath(); ctx.fillStyle = '#f8fafc'; ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(0, -25); ctx.lineTo(8, -8); ctx.lineTo(-8, -8);
+                ctx.closePath(); ctx.fillStyle = '#ef4444'; ctx.fill();
+
+                ctx.fillStyle = '#ef4444';
+                ctx.fillRect(-20, 10, 5, 12); ctx.fillRect(15, 10, 5, 12);
+
+                ctx.beginPath(); ctx.arc(0, 2, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#0284c7'; ctx.fill();
+            } else if (currentVehicle === 'rover') {
+                // 3. عربة الفضاء المدرعة 🏎️
+                // شعاع كشاف أمامي
+                ctx.beginPath();
+                ctx.moveTo(-12, -10); ctx.lineTo(-22, -35); ctx.lineTo(22, -35); ctx.lineTo(12, -10);
+                ctx.fillStyle = 'rgba(253, 224, 71, 0.18)'; ctx.fill();
+
+                // جسم العربة
+                ctx.fillStyle = '#e2e8f0';
+                ctx.beginPath();
+                ctx.roundRect(-18, -12, 36, 26, 6);
                 ctx.fill();
-            } else {
-                // رسم الصاروخ 🚀
+
+                // قبة زجاجية للسائق
                 ctx.beginPath();
-                ctx.moveTo(-8, 22);
-                ctx.lineTo(0, 35 + Math.random() * 10);
-                ctx.lineTo(8, 22);
+                ctx.arc(0, -6, 11, Math.PI, 0);
                 ctx.fillStyle = '#38bdf8';
                 ctx.fill();
 
+                // العجلات الأربع
+                ctx.fillStyle = '#1e293b';
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 1.5;
+                [[-22, -10], [16, -10], [-22, 4], [16, 4]].forEach(([wx, wy]) => {
+                    ctx.fillRect(wx, wy, 6, 10);
+                    ctx.strokeRect(wx, wy, 6, 10);
+                });
+            } else if (currentVehicle === 'ufo') {
+                // 4. الصحن الطائر الخارق 🛸
                 ctx.beginPath();
-                ctx.moveTo(0, -25);
-                ctx.lineTo(15, 15);
-                ctx.lineTo(15, 22);
-                ctx.lineTo(-15, 22);
-                ctx.lineTo(-15, 15);
-                ctx.closePath();
-                ctx.fillStyle = '#f8fafc';
+                ctx.arc(0, -4, 14, Math.PI, 0);
+                ctx.fillStyle = '#34d399';
                 ctx.fill();
 
                 ctx.beginPath();
-                ctx.moveTo(0, -25);
-                ctx.lineTo(8, -8);
-                ctx.lineTo(-8, -8);
-                ctx.closePath();
-                ctx.fillStyle = '#ef4444';
+                ctx.ellipse(0, 2, 26, 9, 0, 0, Math.PI * 2);
+                ctx.fillStyle = '#94a3b8';
                 ctx.fill();
 
-                ctx.fillStyle = '#ef4444';
-                ctx.fillRect(-20, 10, 5, 12);
-                ctx.fillRect(15, 10, 5, 12);
-
+                // أضواء الصحن
+                [-15, 0, 15].forEach(lx => {
+                    ctx.beginPath();
+                    ctx.arc(lx, 2, 2.5, 0, Math.PI * 2);
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.fill();
+                });
+            } else if (currentVehicle === 'phoenix') {
+                // 5. الصاروخ الذهبي الناري 🔥
+                ctx.shadowColor = '#f59e0b';
+                ctx.shadowBlur = 12;
+                // لهب مزدوج
                 ctx.beginPath();
-                ctx.arc(0, 2, 6, 0, Math.PI * 2);
-                ctx.fillStyle = '#0284c7';
+                ctx.moveTo(-12, 22); ctx.lineTo(-6, 38 + Math.random()*10); ctx.lineTo(0, 22);
+                ctx.moveTo(0, 22); ctx.lineTo(6, 38 + Math.random()*10); ctx.lineTo(12, 22);
+                ctx.fillStyle = '#ef4444'; ctx.fill();
+
+                // جسم ذهبي
+                ctx.beginPath();
+                ctx.moveTo(0, -28); ctx.lineTo(16, 16); ctx.lineTo(16, 22); ctx.lineTo(-16, 22); ctx.lineTo(-16, 16);
+                ctx.closePath(); ctx.fillStyle = '#fbbf24'; ctx.fill();
+
+                // أجنحة نارية
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.moveTo(-16, 5); ctx.lineTo(-26, 22); ctx.lineTo(-16, 22);
+                ctx.moveTo(16, 5); ctx.lineTo(26, 22); ctx.lineTo(16, 22);
                 ctx.fill();
             }
 
@@ -774,15 +1025,15 @@
             ctx.restore();
         }
 
-        // الحلقة الرئيسية
         function gameLoop() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // نجوم الخلفية
+            drawSpecialBackgroundEffects();
+
             ctx.fillStyle = '#ffffff';
             bgStars.forEach(s => {
                 if (!isPaused && !isGameOver) s.y += s.speed;
-                if (s.y > canvas.height) s.y = 0;
+                if (s.y > canvas.height) { s.y = 0; s.x = Math.random() * canvas.width; }
                 ctx.fillRect(s.x, s.y, s.size, s.size);
             });
 
@@ -797,17 +1048,15 @@
                     player.x += dx * 0.22;
                 }
 
-                // حساب زاوية الميلان حسب سرعة الحركة
                 let velocityX = player.x - prevX;
                 player.tilt = velocityX * 0.03;
 
-                // إضافة غبار نجوم خلف القمر أثناء الحركة
-                if (currentCharacter === 'moon' && Math.abs(velocityX) > 0.5 && Math.random() < 0.6) {
+                if (Math.abs(velocityX) > 0.5 && Math.random() < 0.5) {
                     trailParticles.push({
-                        x: player.x + (Math.random() - 0.5) * 20,
+                        x: player.x + (Math.random() - 0.5) * 18,
                         y: player.y + 15,
-                        size: Math.random() * 3 + 1,
-                        alpha: 0.9
+                        size: Math.random() * 2.5 + 1,
+                        alpha: 0.85
                     });
                 }
 
@@ -818,14 +1067,13 @@
                 if (Math.random() < 0.015 + (level * 0.005)) spawnRock();
             }
 
-            // رسم غبار النجوم خلف القمر
             for (let i = trailParticles.length - 1; i >= 0; i--) {
                 let tp = trailParticles[i];
                 tp.y += 1.5;
                 tp.alpha -= 0.03;
                 ctx.save();
                 ctx.globalAlpha = Math.max(0, tp.alpha);
-                ctx.fillStyle = '#fde047';
+                ctx.fillStyle = currentVehicle === 'ufo' ? '#34d399' : '#fde047';
                 ctx.beginPath();
                 ctx.arc(tp.x, tp.y, tp.size, 0, Math.PI * 2);
                 ctx.fill();
@@ -833,7 +1081,6 @@
                 if (tp.alpha <= 0) trailParticles.splice(i, 1);
             }
 
-            // النجوم
             const catchRadius = 42 + (upgrades.aura.level * 12);
             const magnetRange = upgrades.magnet.level * 55;
 
@@ -863,7 +1110,6 @@
                 if (s.y > canvas.height + 20) stars.splice(i, 1);
             }
 
-            // الحجارة
             for (let i = rocks.length - 1; i >= 0; i--) {
                 let r = rocks[i];
                 if (!isPaused && !isGameOver) {
@@ -898,7 +1144,7 @@
                                 }, 600);
                             } else {
                                 playHitSound();
-                                invulnerableTimer = 100; // حماية مؤقتة حوالي ثانيتين
+                                invulnerableTimer = 100;
                             }
                             continue;
                         }
@@ -911,7 +1157,6 @@
 
             if (!isGameOver) drawPlayer();
 
-            // جزيئات الانفجار
             for (let i = particles.length - 1; i >= 0; i--) {
                 let p = particles[i];
                 p.x += p.vx;
@@ -930,7 +1175,6 @@
             requestAnimationFrame(gameLoop);
         }
 
-        // الوظائف الإضافية
         function toggleSound() {
             soundEnabled = !soundEnabled;
             document.getElementById('soundBtn').innerText = soundEnabled ? '🔊 الصوت' : '🔇 صامت';
@@ -940,25 +1184,6 @@
             if (isGameOver) return;
             isPaused = !isPaused;
             document.getElementById('pauseBtn').innerText = isPaused ? '▶️ استمرار' : '⏸️ إيقاف';
-        }
-
-        function changeBackground() {
-            bgIndex = (bgIndex + 1) % backgrounds.length;
-            gameContainer.style.background = backgrounds[bgIndex];
-        }
-
-        function toggleCharacter() {
-            currentCharacter = currentCharacter === 'moon' ? 'rocket' : 'moon';
-            document.getElementById('charBtn').innerText = currentCharacter === 'moon' ? '🌙 القمر' : '🚀 الصاروخ';
-            saveGame();
-            playUpgradeSound();
-        }
-
-        function resetProgress() {
-            if (confirm('هل أنت متأكد أنك تريد تصفير النقاط والترقيات والبدء من الصفر؟')) {
-                localStorage.removeItem('starCatcherSave');
-                location.reload();
-            }
         }
 
         function restartGame() {
