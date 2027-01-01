@@ -16,9 +16,6 @@
             --gold: #f59e0b;
             --gold-light: #fbbf24;
             --emerald: #10b981;
-            --sky: #38bdf8;
-            --purple: #a855f7;
-            --rose: #f43f5e;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
             --border-color: #272a36;
@@ -57,7 +54,6 @@
         .whatsapp-share { background: var(--emerald); color: #052e16; border: none; width: 100%; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-bottom: 16px; }
         footer { text-align: center; color: var(--text-muted); font-size: 12px; }
 
-        /* Modal for embedded games */
         .modal { position: fixed; inset: 0; z-index: 80; background: #0b0e14; display: flex; flex-direction: column; }
         .modal.hidden { display: none; }
         .modal-top { background: #15171e; border-bottom: 1px solid var(--border-color); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; }
@@ -82,7 +78,7 @@
 <nav class="navbar">
     <a href="index.html" class="brand">🌙 <span data-key="brand">صائد النجوم</span></a>
     <div class="nav-right">
-        <div class="visitor-pill"><span class="dot-live"></span> <span data-key="vis">الزوار:</span> <span id="navVis">...</span></div>
+        <div class="visitor-pill"><span class="dot-live"></span> <span data-key="vis">الزوار:</span> <span id="navVis">1</span></div>
         <button class="lang-btn" onclick="toggleLang()" id="langBtn">🌐 English</button>
     </div>
 </nav>
@@ -92,7 +88,7 @@
         <div class="hero-tag" data-key="tag">⚡ 11 لعبة مجانية في مكان واحد</div>
         <h1 data-key="title">العب، حقق الأرقام، <span>وتحدّى رفقاتك</span></h1>
         <div class="visitors-bar">
-            <div class="v-item"><small data-key="totVis">👥 إجمالي الزيارات</small><strong id="globVis">...</strong></div>
+            <div class="v-item"><small data-key="totVis">👥 إجمالي الزيارات</small><strong id="globVis">1</strong></div>
             <div class="v-item"><small data-key="myVis">🎮 زياراتك</small><strong id="persVis" style="color:var(--gold-light)">1</strong></div>
         </div>
     </div>
@@ -130,17 +126,24 @@
 </div>
 
 <script>
-let lang = localStorage.getItem('siteLang') || 'ar';
-let myV = (parseInt(localStorage.getItem('starHunterPersonalVisits')) || 0) + 1;
+var lang = localStorage.getItem('siteLang') || 'ar';
+var myV = (parseInt(localStorage.getItem('starHunterPersonalVisits')) || 0) + 1;
 localStorage.setItem('starHunterPersonalVisits', myV);
 document.getElementById('persVis').innerText = myV;
+document.getElementById('globVis').innerText = myV;
+document.getElementById('navVis').innerText = myV;
 
 fetch('https://api.counterapi.dev/v1/starhunter-7-github-io/visits/up')
-  .then(r => r.json()).then(d => {
-    if (d && d.count) { document.getElementById('globVis').innerText = d.count; document.getElementById('navVis').innerText = d.count; }
-  }).catch(() => { document.getElementById('globVis').innerText = myV; document.getElementById('navVis').innerText = myV; });
+  .then(function(r) { return r.json(); })
+  .then(function(d) {
+    if (d && d.count) {
+      document.getElementById('globVis').innerText = d.count;
+      document.getElementById('navVis').innerText = d.count;
+    }
+  })
+  .catch(function() {});
 
-const TXT = {
+var TXT = {
   ar: { brand:'صائد النجوم', vis:'الزوار:', btn:'🌐 English', tag:'⚡ 11 لعبة مجانية في مكان واحد', title:'العب، حقق الأرقام، <span>وتحدّى رفقاتك</span>', totVis:'👥 إجمالي الزيارات', myVis:'🎮 زياراتك', head:'🎮 جميع الألعاب (11 لعبة)', ad:'مساحة إعلانية', share:'📲 ابعت التحدي لرفقاتك عالواتساب', foot:'جميع الحقوق محفوظة © منصة صائد النجوم للألعاب', play:'▶ العب', back:'رجوع', again:'إعادة', sc:'النقاط:', bst:'الأعلى:', over:'انتهت اللعبة!' },
   en: { brand:'Star Hunter', vis:'Visits:', btn:'🌐 عربي', tag:'⚡ 11 Free Games in One Place', title:'Play, Beat Records, <span>& Challenge Friends</span>', totVis:'👥 Total Visits', myVis:'🎮 Your Visits', head:'🎮 All Games (11 Games)', ad:'Sponsored Ad', share:'📲 Challenge Friends on WhatsApp', foot:'All Rights Reserved © Star Hunter Games', play:'▶ Play', back:'Back', again:'Restart', sc:'Score:', bst:'Best:', over:'Game Over!' }
 };
@@ -148,61 +151,66 @@ const TXT = {
 function getScore(key, field) {
   try {
     if (!field) return parseInt(localStorage.getItem(key)) || 0;
-    const o = JSON.parse(localStorage.getItem(key));
+    var o = JSON.parse(localStorage.getItem(key));
     return o ? (o[field] || 0) : 0;
   } catch(e) { return 0; }
 }
 
-const GAMES = [
-  { ar:'صائد النجوم', en:'Star Hunter', ico:'🧺⭐', bg:'linear-gradient(135deg,#1e1b4b,#4c1d95)', col:'#f59e0b', url:'star-hunter.html', best:()=>getScore('starCatcherSaveV2','score')+' ⭐' },
-  { ar:'ضربة حرة', en:'Free Kick', ico:'⚽🥅', bg:'linear-gradient(135deg,#064e3b,#047857)', col:'#10b981', url:'penalty.html', best:()=>getScore('penaltySaveV1','points')+' 🏆' },
-  { ar:'إكس أو (XO)', en:'Tic Tac Toe', ico:'❌⭕', bg:'linear-gradient(135deg,#172554,#1d4ed8)', col:'#38bdf8', url:'xo.html', best:()=>getScore('xoSaveV1','wins')+' ❌' },
-  { ar:'سباق النجوم', en:'Star Racer', ico:'🏎️🔥', bg:'linear-gradient(135deg,#4c0519,#be123c)', col:'#fb7185', url:'car-race.html', best:()=>getScore('carRaceBestV1')+' 🏎️' },
-  { ar:'برج الرافعة', en:'Crane Tower', ico:'🏗️🏢', bg:'linear-gradient(135deg,#3b0764,#7e22ce)', col:'#c084fc', url:'stack.html', best:()=>getScore('stackBestV1')+' 🏗️' },
-  { ar:'دينو رن', en:'Dino Run', ico:'🦖🌵', bg:'linear-gradient(135deg,#14532d,#15803d)', col:'#4ade80', id:'dino', best:()=>getScore('arc_best_dino')+' m' },
-  { ar:'طائر النجوم', en:'Star Bird', ico:'🐦✨', bg:'linear-gradient(135deg,#0c4a6e,#0284c7)', col:'#38bdf8', id:'flappy', best:()=>getScore('arc_best_flappy')+' ⭐' },
-  { ar:'2048', en:'2048', ico:'🔢🔥', bg:'linear-gradient(135deg,#78350f,#d97706)', col:'#fbbf24', id:'g2048', best:()=>getScore('arc_best_g2048')+' 🏆' },
-  { ar:'كاسر الطوب', en:'Brick Breaker', ico:'🧱🏓', bg:'linear-gradient(135deg,#581c87,#db2777)', col:'#f472b6', id:'brick', best:()=>getScore('arc_best_brick')+' 🏆' },
-  { ar:'لعبة الذاكرة', en:'Memory Match', ico:'🃏🧠', bg:'linear-gradient(135deg,#065f46,#0d9488)', col:'#2dd4bf', id:'memory', best:()=>getScore('arc_best_memory')+' 🏆' },
-  { ar:'صائد الأهداف', en:'Aim Hunter', ico:'🎯⚡', bg:'linear-gradient(135deg,#881337,#e11d48)', col:'#fb7185', id:'aim', best:()=>getScore('arc_best_aim')+' 🎯' }
+var GAMES = [
+  { ar:'صائد النجوم', en:'Star Hunter', ico:'🧺⭐', bg:'linear-gradient(135deg,#1e1b4b,#4c1d95)', col:'#f59e0b', url:'star-hunter.html', best:function(){return getScore('starCatcherSaveV2','score')+' ⭐';} },
+  { ar:'ضربة حرة', en:'Free Kick', ico:'⚽🥅', bg:'linear-gradient(135deg,#064e3b,#047857)', col:'#10b981', url:'penalty.html', best:function(){return getScore('penaltySaveV1','points')+' 🏆';} },
+  { ar:'إكس أو (XO)', en:'Tic Tac Toe', ico:'❌⭕', bg:'linear-gradient(135deg,#172554,#1d4ed8)', col:'#38bdf8', url:'xo.html', best:function(){return getScore('xoSaveV1','wins')+' ❌';} },
+  { ar:'سباق النجوم', en:'Star Racer', ico:'🏎️🔥', bg:'linear-gradient(135deg,#4c0519,#be123c)', col:'#fb7185', url:'car-race.html', best:function(){return getScore('carRaceBestV1')+' 🏎️';} },
+  { ar:'برج الرافعة', en:'Crane Tower', ico:'🏗️🏢', bg:'linear-gradient(135deg,#3b0764,#7e22ce)', col:'#c084fc', url:'stack.html', best:function(){return getScore('stackBestV1')+' 🏗️';} },
+  { ar:'دينو رن', en:'Dino Run', ico:'🦖🌵', bg:'linear-gradient(135deg,#14532d,#15803d)', col:'#4ade80', id:'dino', best:function(){return getScore('arc_best_dino')+' m';} },
+  { ar:'طائر النجوم', en:'Star Bird', ico:'🐦✨', bg:'linear-gradient(135deg,#0c4a6e,#0284c7)', col:'#38bdf8', id:'flappy', best:function(){return getScore('arc_best_flappy')+' ⭐';} },
+  { ar:'2048', en:'2048', ico:'🔢🔥', bg:'linear-gradient(135deg,#78350f,#d97706)', col:'#fbbf24', id:'g2048', best:function(){return getScore('arc_best_g2048')+' 🏆';} },
+  { ar:'كاسر الطوب', en:'Brick Breaker', ico:'🧱🏓', bg:'linear-gradient(135deg,#581c87,#db2777)', col:'#f472b6', id:'brick', best:function(){return getScore('arc_best_brick')+' 🏆';} },
+  { ar:'لعبة الذاكرة', en:'Memory Match', ico:'🃏🧠', bg:'linear-gradient(135deg,#065f46,#0d9488)', col:'#2dd4bf', id:'memory', best:function(){return getScore('arc_best_memory')+' 🏆';} },
+  { ar:'صائد الأهداف', en:'Aim Hunter', ico:'🎯⚡', bg:'linear-gradient(135deg,#881337,#e11d48)', col:'#fb7185', id:'aim', best:function(){return getScore('arc_best_aim')+' 🎯';} }
 ];
 
 function renderAll() {
-  const t = TXT[lang];
+  var t = TXT[lang];
   document.getElementById('htmlRoot').lang = lang;
   document.getElementById('htmlRoot').dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.getElementById('langBtn').innerText = t.btn;
-  document.querySelectorAll('[data-key]').forEach(el => {
-    const k = el.getAttribute('data-key');
+  document.querySelectorAll('[data-key]').forEach(function(el) {
+    var k = el.getAttribute('data-key');
     if (t[k]) el.innerHTML = t[k];
   });
-  const grid = document.getElementById('allGamesGrid');
+  var grid = document.getElementById('allGamesGrid');
   grid.innerHTML = '';
-  GAMES.forEach(g => {
-    const card = document.createElement('div');
-    card.className = 'game-card';
-    card.onclick = () => g.url ? (window.location.href = g.url) : openModalGame(g.id);
-    card.innerHTML = `
-      <div class="card-top" style="background:${g.bg}">${g.ico}</div>
-      <div class="card-content">
-        <div class="card-title">${lang==='ar'?g.ar:g.en}</div>
-        <div class="card-best">${t.bst} ${g.best()}</div>
-        <button class="play-btn" style="background:${g.col}">${t.play}</button>
-      </div>`;
-    grid.appendChild(card);
-  });
+  for (var i = 0; i < GAMES.length; i++) {
+    (function(g) {
+      var card = document.createElement('div');
+      card.className = 'game-card';
+      card.onclick = function() {
+        if (g.url) window.location.href = g.url;
+        else openModalGame(g.id);
+      };
+      card.innerHTML =
+        '<div class="card-top" style="background:' + g.bg + '">' + g.ico + '</div>' +
+        '<div class="card-content">' +
+          '<div class="card-title">' + (lang === 'ar' ? g.ar : g.en) + '</div>' +
+          '<div class="card-best">' + t.bst + ' ' + g.best() + '</div>' +
+          '<button class="play-btn" style="background:' + g.col + '">' + t.play + '</button>' +
+        '</div>';
+      grid.appendChild(card);
+    })(GAMES[i]);
+  }
 }
 
 function toggleLang() { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('siteLang', lang); renderAll(); }
 function shareSite() {
-  const txt = (lang==='ar' ? '🎮🔥 العب 11 لعبة مجانية بدون تحميل على منصة صائد النجوم:
+  var txt = (lang === 'ar' ? '🎮🔥 العب 11 لعبة مجانية بدون تحميل على منصة صائد النجوم:
 ' : '🎮🔥 Play 11 free browser games on Star Hunter:
 ') + window.location.href;
   window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
 }
 
-let curId = null, rafId = null, intId = null;
-const modal = document.getElementById('gModal'), stage = document.getElementById('gStage');
+var curId = null, rafId = null, intId = null;
+var modal = document.getElementById('gModal'), stage = document.getElementById('gStage');
 
 function clearModal() {
   if (rafId) cancelAnimationFrame(rafId);
@@ -214,20 +222,21 @@ function closeGame() { clearModal(); curId = null; modal.classList.add('hidden')
 function restartCurrent() { if (curId) openModalGame(curId); }
 function updScore(id, v) {
   document.getElementById('mScore').innerText = v;
-  const b = Math.max(v, getScore('arc_best_' + id));
+  var b = Math.max(v, getScore('arc_best_' + id));
   localStorage.setItem('arc_best_' + id, b);
   document.getElementById('mBest').innerText = b;
 }
 function endBox(id, v) {
-  const t = TXT[lang];
-  const d = document.createElement('div'); d.className = 'over-box';
-  d.innerHTML = `<h2 style="color:#fbbf24">${t.over}</h2><p>${t.sc} ${v}</p><button class="btn-restart" style="padding:10px 22px" onclick="openModalGame('${id}')">${t.again}</button>`;
+  var t = TXT[lang];
+  var d = document.createElement('div'); d.className = 'over-box';
+  d.innerHTML = '<h2 style="color:#fbbf24">' + t.over + '</h2><p>' + t.sc + ' ' + v + '</p><button class="btn-restart" style="padding:10px 22px" onclick="openModalGame('' + id + '')">' + t.again + '</button>';
   stage.appendChild(d);
 }
 
 function openModalGame(id) {
   clearModal(); curId = id;
-  const g = GAMES.find(x => x.id === id);
+  var g = null;
+  for (var i = 0; i < GAMES.length; i++) { if (GAMES[i].id === id) g = GAMES[i]; }
   document.getElementById('mTitle').innerText = lang === 'ar' ? g.ar : g.en;
   document.getElementById('mScore').innerText = '0';
   document.getElementById('mBest').innerText = getScore('arc_best_' + id);
@@ -242,10 +251,10 @@ function openModalGame(id) {
 }
 
 function runDino() {
-  const c = document.createElement('canvas'); c.className = 'g-canvas'; c.width = 360; c.height = 320; stage.appendChild(c);
-  const ctx = c.getContext('2d');
-  let dino = { x: 45, y: 205, vy: 0, g: true, s: 0 }, obs = [], f = 0, dist = 0, spd = 4.5, go = 0;
-  c.onpointerdown = () => { if (dino.g) { dino.vy = -12; dino.g = false; } };
+  var c = document.createElement('canvas'); c.className = 'g-canvas'; c.width = 360; c.height = 320; stage.appendChild(c);
+  var ctx = c.getContext('2d');
+  var dino = { x: 45, y: 205, vy: 0, g: true, s: 0 }, obs = [], f = 0, dist = 0, spd = 4.5, go = 0;
+  c.onpointerdown = function() { if (dino.g) { dino.vy = -12; dino.g = false; } };
   function loop() {
     f++; if (f % 6 === 0) { dist++; updScore('dino', dist); document.getElementById('mExtra').innerText = dist + ' m 🦖'; spd = 4.5 + dist * 0.015; }
     if (f % 7 === 0) dino.s++;
@@ -257,10 +266,10 @@ function runDino() {
     ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 252, 360, 68);
     ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 252); ctx.lineTo(360, 252); ctx.stroke();
     go = (go + spd) % 28; ctx.fillStyle = '#475569';
-    for (let x = -go; x < 360; x += 28) ctx.fillRect(x, 264, 12, 3);
+    for (var x = -go; x < 360; x += 28) ctx.fillRect(x, 264, 12, 3);
 
-    for (let i = obs.length - 1; i >= 0; i--) {
-      let o = obs[i]; o.x -= spd;
+    for (var i = obs.length - 1; i >= 0; i--) {
+      var o = obs[i]; o.x -= spd;
       ctx.fillStyle = '#10b981';
       ctx.fillRect(o.x + 6, 252 - o.h, 9, o.h);
       ctx.fillRect(o.x, 252 - o.h * 0.65, 7, 4); ctx.fillRect(o.x, 252 - o.h * 0.85, 4, o.h * 0.22);
@@ -268,7 +277,6 @@ function runDino() {
       if (dino.x + 26 > o.x + 3 && dino.x + 4 < o.x + 18 && dino.y + 42 > 252 - o.h + 4) { endBox('dino', dist); return; }
       if (o.x < -30) obs.splice(i, 1);
     }
-    // T-Rex
     ctx.save(); ctx.translate(dino.x, dino.y);
     ctx.fillStyle = '#22c55e';
     ctx.beginPath(); ctx.moveTo(0, 26); ctx.lineTo(-12, 18); ctx.lineTo(2, 34); ctx.fill();
@@ -285,21 +293,21 @@ function runDino() {
 }
 
 function runFlappy() {
-  const c = document.createElement('canvas'); c.className = 'g-canvas'; c.width = 360; c.height = 420; stage.appendChild(c);
-  const ctx = c.getContext('2d');
-  let b = { x: 80, y: 180, vy: 0 }, pipes = [], f = 0, sc = 0;
-  c.onpointerdown = () => b.vy = -6.2;
+  var c = document.createElement('canvas'); c.className = 'g-canvas'; c.width = 360; c.height = 420; stage.appendChild(c);
+  var ctx = c.getContext('2d');
+  var b = { x: 80, y: 180, vy: 0 }, pipes = [], f = 0, sc = 0;
+  c.onpointerdown = function() { b.vy = -6.2; };
   function loop() {
     f++; b.vy += 0.34; b.y += b.vy;
     if (f % 90 === 0) pipes.push({ x: 380, top: 50 + Math.random() * 180, p: false });
     ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 360, 420);
-    for (let p of pipes) {
-      p.x -= 2.4; ctx.fillStyle = '#10b981';
+    for (var i = 0; i < pipes.length; i++) {
+      var p = pipes[i]; p.x -= 2.4; ctx.fillStyle = '#10b981';
       ctx.fillRect(p.x, 0, 44, p.top); ctx.fillRect(p.x, p.top + 130, 44, 420);
       if (!p.p && p.x + 44 < b.x) { p.p = true; sc++; updScore('flappy', sc); }
       if (b.x + 12 > p.x && b.x - 12 < p.x + 44 && (b.y - 12 < p.top || b.y + 12 > p.top + 130)) { endBox('flappy', sc); return; }
     }
-    pipes = pipes.filter(p => p.x > -50);
+    pipes = pipes.filter(function(p) { return p.x > -50; });
     if (b.y > 410 || b.y < 0) { endBox('flappy', sc); return; }
     ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(b.x, b.y, 13, 0, 7); ctx.fill();
     rafId = requestAnimationFrame(loop);
@@ -308,83 +316,127 @@ function runFlappy() {
 }
 
 function run2048() {
-  const bd = document.createElement('div'); bd.className = 'g2048-board'; stage.appendChild(bd);
-  let g = Array(16).fill(0), sc = 0;
-  const cols = { 2:'#334155', 4:'#475569', 8:'#d97706', 16:'#ea580c', 32:'#dc2626', 64:'#e11d48', 128:'#7c3aed', 256:'#2563eb', 512:'#0284c7', 1024:'#10b981', 2048:'#f59e0b' };
-  const add = () => { let e = g.map((v,i)=>v===0?i:-1).filter(i=>i!==-1); if(e.length) g[e[Math.floor(Math.random()*e.length)]] = Math.random()<0.9?2:4; };
-  const draw = () => { bd.innerHTML = ''; g.forEach(v => { const d = document.createElement('div'); d.className = 'tile-cell'; d.style.background = cols[v] || 'rgba(255,255,255,0.06)'; d.innerText = v || ''; bd.appendChild(d); }); };
-  const slide = r => { let a = r.filter(v=>v); for(let i=0;i<a.length-1;i++) if(a[i]===a[i+1]){a[i]*=2;sc+=a[i];a[i+1]=0;} a=a.filter(v=>v); while(a.length<4)a.push(0); return a; };
-  const mv = dir => {
-    let old = g.join(',');
-    for(let i=0;i<4;i++){
-      let r=[]; for(let j=0;j<4;j++) r.push(dir==='L'||dir==='R'?g[i*4+j]:g[j*4+i]);
-      if(dir==='R'||dir==='D') r.reverse(); r=slide(r); if(dir==='R'||dir==='D') r.reverse();
-      for(let j=0;j<4;j++) if(dir==='L'||dir==='R') g[i*4+j]=r[j]; else g[j*4+i]=r[j];
+  var bd = document.createElement('div'); bd.className = 'g2048-board'; stage.appendChild(bd);
+  var g = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], sc = 0;
+  var cols = { 2:'#334155', 4:'#475569', 8:'#d97706', 16:'#ea580c', 32:'#dc2626', 64:'#e11d48', 128:'#7c3aed', 256:'#2563eb', 512:'#0284c7', 1024:'#10b981', 2048:'#f59e0b' };
+  function add() {
+    var e = [];
+    for (var i = 0; i < 16; i++) if (g[i] === 0) e.push(i);
+    if (e.length) g[e[Math.floor(Math.random() * e.length)]] = Math.random() < 0.9 ? 2 : 4;
+  }
+  function draw() {
+    bd.innerHTML = '';
+    for (var i = 0; i < 16; i++) {
+      var v = g[i], d = document.createElement('div'); d.className = 'tile-cell';
+      d.style.background = cols[v] || 'rgba(255,255,255,0.06)'; d.innerText = v || ''; bd.appendChild(d);
     }
-    if(old!==g.join(',')){ add(); updScore('g2048', sc); draw(); }
+  }
+  function slide(r) {
+    var a = r.filter(function(v) { return v; });
+    for (var i = 0; i < a.length - 1; i++) if (a[i] === a[i+1]) { a[i] *= 2; sc += a[i]; a[i+1] = 0; }
+    a = a.filter(function(v) { return v; });
+    while (a.length < 4) a.push(0);
+    return a;
+  }
+  function mv(dir) {
+    var old = g.join(',');
+    for (var i = 0; i < 4; i++) {
+      var r = [];
+      for (var j = 0; j < 4; j++) r.push(dir === 'L' || dir === 'R' ? g[i*4+j] : g[j*4+i]);
+      if (dir === 'R' || dir === 'D') r.reverse();
+      r = slide(r);
+      if (dir === 'R' || dir === 'D') r.reverse();
+      for (var j = 0; j < 4; j++) { if (dir === 'L' || dir === 'R') g[i*4+j] = r[j]; else g[j*4+i] = r[j]; }
+    }
+    if (old !== g.join(',')) { add(); updScore('g2048', sc); draw(); }
+  }
+  var sx = 0, sy = 0;
+  bd.ontouchstart = function(e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; };
+  bd.ontouchend = function(e) {
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 20 || Math.abs(dy) > 20) {
+      if (Math.abs(dx) > Math.abs(dy)) mv(dx > 0 ? 'R' : 'L');
+      else mv(dy > 0 ? 'D' : 'U');
+    }
   };
-  let sx=0, sy=0;
-  bd.ontouchstart = e => { sx=e.touches[0].clientX; sy=e.touches[0].clientY; };
-  bd.ontouchend = e => { let dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; if(Math.abs(dx)>20||Math.abs(dy)>20) Math.abs(dx)>Math.abs(dy)?mv(dx>0?'R':'L'):mv(dy>0?'D':'U'); };
   add(); add(); draw();
 }
 
 function runBrick() {
-  const c = document.createElement('canvas'); c.className = 'g-canvas'; c.width = 360; c.height = 420; stage.appendChild(c);
-  const ctx = c.getContext('2d');
-  let pad = 135, bl = { x:180, y:350, vx:3.4, vy:-3.4 }, br = [], sc = 0;
-  const mk = () => { br=[]; for(let r=0;r<4;r++) for(let k=0;k<6;k++) br.push({x:k*56+14,y:r*26+35,a:1,c:['#f43f5e','#f59e0b','#10b981','#38bdf8'][r]}); };
+  var c = document.createElement('canvas'); c.className = 'g-canvas'; c.width = 360; c.height = 420; stage.appendChild(c);
+  var ctx = c.getContext('2d');
+  var pad = 135, bl = { x: 180, y: 350, vx: 3.4, vy: -3.4 }, br = [], sc = 0;
+  function mk() {
+    br = [];
+    var colors = ['#f43f5e','#f59e0b','#10b981','#38bdf8'];
+    for (var r = 0; r < 4; r++) for (var k = 0; k < 6; k++) br.push({ x: k*56+14, y: r*26+35, a: 1, c: colors[r] });
+  }
   mk();
-  c.onpointermove = e => { const r = c.getBoundingClientRect(); pad = ((e.clientX - r.left)/r.width)*360 - 45; };
+  c.onpointermove = function(e) { var r = c.getBoundingClientRect(); pad = ((e.clientX - r.left) / r.width) * 360 - 45; };
   function loop() {
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,360,420);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 360, 420);
     bl.x += bl.vx; bl.y += bl.vy;
-    if(bl.x<8||bl.x>352) bl.vx*=-1; if(bl.y<8) bl.vy*=-1;
-    if(bl.y>388 && bl.x>pad && bl.x<pad+90) bl.vy = -Math.abs(bl.vy);
-    if(bl.y>420) { endBox('brick', sc); return; }
-    let left = 0;
-    br.forEach(b => {
-      if(!b.a) return; left++; ctx.fillStyle = b.c; ctx.fillRect(b.x,b.y,50,18);
-      if(bl.x>b.x && bl.x<b.x+50 && bl.y>b.y && bl.y<b.y+18) { b.a=0; bl.vy*=-1; sc+=10; updScore('brick',sc); }
-    });
-    if(!left) mk();
-    ctx.fillStyle='#38bdf8'; ctx.fillRect(pad,395,90,10);
-    ctx.fillStyle='#fbbf24'; ctx.beginPath(); ctx.arc(bl.x,bl.y,8,0,7); ctx.fill();
+    if (bl.x < 8 || bl.x > 352) bl.vx *= -1;
+    if (bl.y < 8) bl.vy *= -1;
+    if (bl.y > 388 && bl.x > pad && bl.x < pad + 90) bl.vy = -Math.abs(bl.vy);
+    if (bl.y > 420) { endBox('brick', sc); return; }
+    var left = 0;
+    for (var i = 0; i < br.length; i++) {
+      var b = br[i]; if (!b.a) continue;
+      left++; ctx.fillStyle = b.c; ctx.fillRect(b.x, b.y, 50, 18);
+      if (bl.x > b.x && bl.x < b.x + 50 && bl.y > b.y && bl.y < b.y + 18) { b.a = 0; bl.vy *= -1; sc += 10; updScore('brick', sc); }
+    }
+    if (!left) mk();
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(pad, 395, 90, 10);
+    ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(bl.x, bl.y, 8, 0, 7); ctx.fill();
     rafId = requestAnimationFrame(loop);
   }
   loop();
 }
 
 function runMemory() {
-  const gr = document.createElement('div'); gr.className = 'mem-grid'; stage.appendChild(gr);
-  const ic = ['🚀','⭐','🎮','⚽','🔥','💎','👑','🌙'];
-  let dk = [...ic,...ic].sort(()=>Math.random()-0.5), fl = [], mt = 0, sc = 100; updScore('memory', sc);
-  dk.forEach(em => {
-    const d = document.createElement('div'); d.className = 'mem-card'; d.innerText = '?';
-    d.onclick = () => {
-      if(d.classList.contains('open')||d.classList.contains('done')||fl.length===2) return;
-      d.classList.add('open'); d.innerText = em; fl.push({d, em});
-      if(fl.length===2) {
-        if(fl[0].em===fl[1].em) { fl.forEach(x=>x.d.classList.add('done')); mt+=2; sc+=20; updScore('memory',sc); fl=[]; if(mt===16) setTimeout(()=>endBox('memory',sc),300); }
-        else { sc=Math.max(10,sc-5); updScore('memory',sc); setTimeout(()=>{ fl.forEach(x=>{x.d.classList.remove('open');x.d.innerText='?';}); fl=[]; },600); }
-      }
-    };
-    gr.appendChild(d);
-  });
+  var gr = document.createElement('div'); gr.className = 'mem-grid'; stage.appendChild(gr);
+  var ic = ['🚀','⭐','🎮','⚽','🔥','💎','👑','🌙'];
+  var dk = ic.concat(ic).sort(function() { return Math.random() - 0.5; });
+  var fl = [], mt = 0, sc = 100; updScore('memory', sc);
+  for (var i = 0; i < dk.length; i++) {
+    (function(em) {
+      var d = document.createElement('div'); d.className = 'mem-card'; d.innerText = '?';
+      d.onclick = function() {
+        if (d.classList.contains('open') || d.classList.contains('done') || fl.length === 2) return;
+        d.classList.add('open'); d.innerText = em; fl.push({ d: d, em: em });
+        if (fl.length === 2) {
+          if (fl[0].em === fl[1].em) {
+            fl[0].d.classList.add('done'); fl[1].d.classList.add('done');
+            mt += 2; sc += 20; updScore('memory', sc); fl = [];
+            if (mt === 16) setTimeout(function() { endBox('memory', sc); }, 300);
+          } else {
+            sc = Math.max(10, sc - 5); updScore('memory', sc);
+            var pair = fl.slice(); fl = [];
+            setTimeout(function() { pair[0].d.classList.remove('open'); pair[0].d.innerText = '?'; pair[1].d.classList.remove('open'); pair[1].d.innerText = '?'; }, 600);
+          }
+        }
+      };
+      gr.appendChild(d);
+    })(dk[i]);
+  }
 }
 
 function runAim() {
-  const ar = document.createElement('div'); ar.className = 'aim-arena'; stage.appendChild(ar);
-  let sc = 0, tm = 30; document.getElementById('mExtra').innerText = '⏱️ 30s';
-  const sp = () => {
+  var ar = document.createElement('div'); ar.className = 'aim-arena'; stage.appendChild(ar);
+  var sc = 0, tm = 30; document.getElementById('mExtra').innerText = '⏱️ 30s';
+  function sp() {
     ar.innerHTML = '';
-    const t = document.createElement('div'); t.className = 'aim-target';
-    t.style.left = (15+Math.random()*70)+'%'; t.style.top = (15+Math.random()*70)+'%'; t.innerText = '🎯';
-    t.onpointerdown = e => { e.stopPropagation(); sc+=10; updScore('aim',sc); sp(); };
+    var t = document.createElement('div'); t.className = 'aim-target';
+    t.style.left = (15 + Math.random() * 70) + '%'; t.style.top = (15 + Math.random() * 70) + '%'; t.innerText = '🎯';
+    t.onpointerdown = function(e) { e.stopPropagation(); sc += 10; updScore('aim', sc); sp(); };
     ar.appendChild(t);
-  };
+  }
   sp();
-  intId = setInterval(() => { tm--; document.getElementById('mExtra').innerText = '⏱️ '+tm+'s'; if(tm<=0){ clearInterval(intId); endBox('aim',sc); } }, 1000);
+  intId = setInterval(function() {
+    tm--; document.getElementById('mExtra').innerText = '⏱️ ' + tm + 's';
+    if (tm <= 0) { clearInterval(intId); endBox('aim', sc); }
+  }, 1000);
 }
 
 renderAll();
