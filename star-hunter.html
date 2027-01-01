@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>صائد النجوم</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/jpeg" href="image_9279c73e.jpg">
+<link rel="apple-touch-icon" href="image_9279c73e.jpg">
+<meta name="theme-color" content="#0b0e17">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;font-family:'Segoe UI',Tahoma,sans-serif}
 body{background:#0b0e17;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100vh;height:100dvh;overflow:hidden;padding:6px;touch-action:none}
@@ -198,7 +202,7 @@ if (!unlockedVehicles.includes('basket')) unlockedVehicles.push('basket');
 let currentBg = saved.currentBg || 'nebula', unlockedBgs = saved.unlockedBgs || ['nebula', 'deep'];
 let upgrades = saved.upgrades;
 let level = 1, lives = 3, invuln = 0, timeLeft = 60, isPaused = false, isGameOver = false;
-let lastMeteorTime = Date.now(); // لتوقيت نزول النيزك كل 4 ثواني
+let lastMeteorTime = Date.now();
 
 function saveGame() {
   try {
@@ -245,7 +249,7 @@ function closeAllModals() {
   document.getElementById('vehiclesModal').style.display = 'none';
   document.getElementById('bgModal').style.display = 'none';
   isPaused = false;
-  lastMeteorTime = Date.now(); // إعادة ضبط مؤقت النيزك عند الإغلاق
+  lastMeteorTime = Date.now();
 }
 
 function updateScoresUI() {
@@ -329,7 +333,6 @@ function updateLives() {
   document.getElementById('livesDisplay').innerText = '❤️'.repeat(lives) + '🖤'.repeat(3 - lives);
 }
 
-// مؤقت الجولة والسرعة الإضافية عند نصف النهاية (آخر 30 ثانية)
 setInterval(() => {
   if (!isPaused && !isGameOver) {
     timeLeft--;
@@ -340,7 +343,6 @@ setInterval(() => {
     const baseMult = 1 + (level - 1) * 0.2;
 
     if (timeLeft === 30) {
-      // تنبيه عند الوصول لنصف النهاية!
       addText(canvas.width / 2, canvas.height * 0.4, isEn ? '🔥 HALF-TIME RUSH!' : '🔥 سرعة نصف النهاية!', '#fbbf24', 20);
       playTone(600, 'triangle', 0.15);
       setTimeout(() => playTone(850, 'triangle', 0.25), 120);
@@ -371,7 +373,6 @@ function spawnStar() {
   if (r < 0.08 + lb) { col = '#e879f9'; pts = 50; rad = 21; }
   else if (r < 0.30 + lb) { col = '#38bdf8'; pts = 25; rad = 18; }
   
-  // زيادة سرعة النجوم عند نصف النهاية (آخر 30 ثانية)
   const isHalfTimeRush = timeLeft <= 30;
   const speedBoost = isHalfTimeRush ? 1.5 : 0;
 
@@ -385,9 +386,8 @@ function spawnStar() {
   });
 }
 
-// نيزك صغير وأنيق ينزل واحد كل 4 ثواني ☄️
 function spawnRock() {
-  const rad = Math.random() * 3 + 10; // حجم صغير (نصف قطر 10 إلى 13 بكسل)
+  const rad = Math.random() * 3 + 10;
   const isHalfTimeRush = timeLeft <= 30;
   rocks.push({
     x: Math.random() * (canvas.width - rad * 2) + rad,
@@ -465,7 +465,6 @@ function drawStar(s) {
   ctx.closePath(); ctx.fillStyle = s.col; ctx.fill(); ctx.restore();
 }
 
-// رسم النيزك الصغير المتوهج ☄️
 function drawRock(rk) {
   ctx.save();
   ctx.translate(rk.x, rk.y);
@@ -541,11 +540,9 @@ function gameLoop() {
     if (player.x < 35) player.x = 35;
     if (player.x > canvas.width - 35) player.x = canvas.width - 35;
 
-    // توليد النجوم (يزيد معدل ظهورها عند نصف النهاية آخر 30 ثانية!)
     const starSpawnRate = timeLeft <= 30 ? 0.065 : 0.038;
     if (Math.random() < starSpawnRate) spawnStar();
 
-    // توليد نيزك واحد كل 4 ثواني (4000 ملي ثانية)
     const now = Date.now();
     if (now - lastMeteorTime >= 4000) {
       spawnRock();
@@ -596,7 +593,6 @@ function gameLoop() {
           continue;
         }
       }
-      // لما يمر النيزك وما يصيبك -> تطلع 👍
       if (rk.y > canvas.height - 15) {
         addText(rk.x, canvas.height - 35, '👍', '#fbbf24', 24);
         playTone(520, 'sine', 0.12, 0.08);
