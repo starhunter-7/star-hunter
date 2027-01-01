@@ -4,7 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>صائد النجوم | منصة ألعاب الفضاء المجانية</title>
+    
+    <!-- ربط أيقونة التطبيق وملف PWA وصورة المشاركة -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/jpeg" href="image_9279c73e.jpg">
+    <link rel="apple-touch-icon" href="image_9279c73e.jpg">
+    <meta property="og:title" content="صائد النجوم - ألعاب أون لاين مجانية">
+    <meta property="og:description" content="العب صائد النجوم مباشرة من متصفحك بدون تحميل! تحدى النيازك واجمع النجوم بالقمر السحري والمركبات الفضائية.">
+    <meta property="og:image" content="https://github.io">
+    <meta name="theme-color" content="#0c0d10">
     <meta name="description" content="العب صائد النجوم مباشرة من متصفحك بدون تحميل! تحدى النيازك واجمع النجوم بالقمر السحري والمركبات الفضائية.">
+
     <style>
         :root {
             --bg-main: #0c0d10;
@@ -33,7 +43,7 @@
             overflow-x: hidden;
         }
 
-        /* شريط التنقل العلوي الخاص بموقعك */
+        /* شريط التنقل العلوي */
         .navbar {
             background: rgba(21, 23, 30, 0.9);
             backdrop-filter: blur(10px);
@@ -150,43 +160,6 @@
             color: var(--gold-light);
         }
 
-        /* بطاقة اللعبة الرئيسية */
-        .featured-game {
-            background: var(--bg-card);
-            border: 2px solid var(--gold);
-            border-radius: 20px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            margin-bottom: 28px;
-            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.12);
-        }
-
-        .game-visual {
-            font-size: 60px;
-            margin-bottom: 10px;
-            animation: hoverAnim 2.5s ease-in-out infinite;
-        }
-
-        @keyframes hoverAnim {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-
-        .featured-game h2 {
-            font-size: 22px;
-            color: #fff;
-            margin-bottom: 6px;
-        }
-
-        .featured-game p {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 18px;
-        }
-
         .start-btn {
             display: inline-flex;
             align-items: center;
@@ -209,7 +182,7 @@
             transform: scale(0.97);
         }
 
-        /* أقسام التعليمات والمواصفات بتصميم خاص */
+        /* أقسام التعليمات والمواصفات */
         .info-section {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -257,7 +230,6 @@
             margin-top: 2px;
         }
 
-        /* جدول المواصفات المبتكر */
         .specs-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -283,7 +255,6 @@
             color: #fff;
         }
 
-        /* زر المشاركة */
         .whatsapp-share {
             background: var(--emerald);
             color: #052e16;
@@ -372,7 +343,7 @@
                 </li>
                 <li>
                     <span class="step-num">★</span>
-                    <span data-key="tip2">فعل "الدرع الواقي" من قائمة الترقيات أول ما تجمع 250 نجمة، لأنه بينقذك من انفجار مؤكد.</span>
+                    <span data-key="tip2">فعّل "الدرع الواقي" من قائمة الترقيات أول ما تجمع 250 نجمة، لأنه بينقذك من انفجار مؤكد.</span>
                 </li>
                 <li>
                     <span class="step-num">★</span>
@@ -394,7 +365,7 @@
                     <strong data-key="spec2Val">حفظ تلقائي للنجوم والمركبات</strong>
                 </div>
                 <div class="spec-card">
-                    <span class="spec3Label" data-key="spec3Label">المركبات المتاحة</span>
+                    <span data-key="spec3Label">المركبات المتاحة</span>
                     <strong data-key="spec3Val">الهلال، الصاروخ، العربة، الصحن الطائر</strong>
                 </div>
                 <div class="spec-card">
@@ -410,14 +381,12 @@
     </div>
 
     <script>
-        // جلب البيانات المحفوظة من اللعبة
         const saved = JSON.parse(localStorage.getItem('starCatcherSaveV2')) || JSON.parse(localStorage.getItem('starCatcherSave'));
         if (saved) {
             document.getElementById('homeScore').innerText = (saved.score || 0) + ' ⭐';
             document.getElementById('homeLevel').innerText = (saved.bestLevel || 1) + ' 🚀';
         }
 
-        // قاموس الترجمة الكامل (عربي سوري / إنجليزي)
         const translations = {
             ar: {
                 brandName: "صائد النجوم",
@@ -504,7 +473,6 @@
             applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
         }
 
-        // تطبيق اللغة المحفوظة عند الفتح
         applyLanguage(currentLang);
 
         function shareGame() {
