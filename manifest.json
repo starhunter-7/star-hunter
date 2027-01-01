@@ -1,12 +1,12 @@
 {
   "name": "صائد النجوم - Star Hunter",
   "short_name": "صائد النجوم",
-  "start_url": "./",
+  "start_url": "./star-hunter.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#070a14",
-  "theme_color": "#070a14",
+  "background_color": "#0b0e17",
+  "theme_color": "#0b0e17",
   "icons": [
     {
       "src": "./image_9279c73e.jpg",
