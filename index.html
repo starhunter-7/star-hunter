@@ -1,14 +1,12 @@
-<!DOCTYPE html><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl" id="htmlRoot">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صائد النجوم | منصة ألعاب أون لاين مجانية</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>صائد النجوم | منصة الألعاب الشاملة</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/jpeg" href="image_33a3d90c%20(1).jpg">
     <link rel="apple-touch-icon" href="image_33a3d90c%20(1).jpg">
-    <meta property="og:title" content="صائد النجوم - ألعاب أون لاين مجانية">
-    <meta property="og:description" content="العب 12 لعبة مجانية مباشرة من متصفحك بدون تحميل! تحدى رفقاتك واجمع النجوم.">
     <meta name="theme-color" content="#0c0d10">
     <style>
         :root {
@@ -25,825 +23,371 @@
             --text-muted: #9ca3af;
             --border-color: #272a36;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; line-height: 1.6; overflow-x: hidden; }
-        .navbar { background: rgba(21, 23, 30, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); padding: 12px 18px; position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; }
+        body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; line-height: 1.5; overflow-x: hidden; }
+        .navbar { background: rgba(21, 23, 30, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); padding: 12px 16px; position: sticky; top: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; }
         .brand { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; color: var(--gold-light); text-decoration: none; }
         .nav-right { display: flex; align-items: center; gap: 8px; }
         .visitor-pill { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #34d399; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; display: flex; align-items: center; gap: 5px; }
-        .dot-live { width: 7px; height: 7px; background: #10b981; border-radius: 50%; animation: pulseDot 1.5s infinite; }
-        @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
-        .lang-btn { background: var(--bg-panel); border: 1px solid var(--gold); color: var(--gold-light); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .dot-live { width: 7px; height: 7px; background: #10b981; border-radius: 50%; }
+        .lang-btn { background: var(--bg-panel); border: 1px solid var(--gold); color: var(--gold-light); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
 
-        .wrapper { max-width: 680px; margin: 0 auto; padding: 20px 16px 50px; }
-        .hero-box { background: linear-gradient(145deg, #181a22 0%, #101116 100%); border: 1px solid var(--border-color); border-radius: 22px; padding: 22px 16px; text-align: center; margin-bottom: 20px; }
-        .hero-tag { display: inline-block; background: rgba(245, 158, 11, 0.15); color: var(--gold-light); padding: 4px 14px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
-        .hero-box h1 { font-size: 24px; margin-bottom: 8px; color: #ffffff; }
+        .wrapper { max-width: 720px; margin: 0 auto; padding: 18px 14px 45px; }
+        .hero-box { background: linear-gradient(145deg, #181a22 0%, #101116 100%); border: 1px solid var(--border-color); border-radius: 20px; padding: 20px 14px; text-align: center; margin-bottom: 20px; }
+        .hero-tag { display: inline-block; background: rgba(245, 158, 11, 0.15); color: var(--gold-light); padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-bottom: 8px; }
+        .hero-box h1 { font-size: 22px; margin-bottom: 6px; color: #fff; }
         .hero-box h1 span { color: var(--gold-light); }
-        .hero-box p { color: var(--text-muted); font-size: 13px; max-width: 500px; margin: 0 auto 16px; }
-
-        .visitors-bar { display: flex; justify-content: space-around; align-items: center; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; }
+        .visitors-bar { display: flex; justify-content: space-around; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 12px; padding: 8px; margin-top: 12px; }
         .v-item small { display: block; color: var(--text-muted); font-size: 11px; }
         .v-item strong { font-size: 16px; color: #34d399; }
 
-        .score-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px; }
-        .score-cell { background: var(--bg-card); border-radius: 10px; padding: 8px 6px; text-align: center; }
-        .score-cell.full { grid-column: span 2; }
-        .score-cell small { display: block; color: var(--text-muted); font-size: 10.5px; }
-        .score-cell strong { font-size: 15px; color: var(--gold-light); }
-        .score-cell strong.green-txt { color: #34d399; }
-        .score-cell strong.blue-txt { color: #38bdf8; }
-        .score-cell strong.red-txt { color: #fb7185; }
-        .score-cell strong.purple-txt { color: #c084fc; }
-
-        /* بطاقة قسم أركيد النجوم المميزة */
-        .arcade-banner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 50%, #0f172a 100%);
-            border: 1.5px solid #8b5cf6;
-            border-radius: 18px;
-            padding: 16px;
-            margin-bottom: 22px;
-            text-decoration: none;
-            color: #fff;
-            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.25);
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-        .arcade-banner:hover { transform: translateY(-2px); border-color: #c084fc; }
-        .arcade-left { display: flex; align-items: center; gap: 12px; }
-        .arcade-ico { font-size: 38px; background: rgba(139, 92, 246, 0.2); width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .arcade-info h3 { font-size: 16px; font-weight: 900; color: #fde047; margin-bottom: 3px; }
-        .arcade-info p { font-size: 11.5px; color: #cbd5e1; line-height: 1.4; }
-        .arcade-go { background: linear-gradient(90deg, #a855f7, #ec4899); color: #fff; padding: 9px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
-
-        .section-heading { font-size: 18px; font-weight: bold; color: var(--gold-light); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        .section-heading { font-size: 17px; font-weight: bold; color: var(--gold-light); margin-bottom: 12px; }
         .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px; }
-        .game-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: 0.2s; }
-        .game-card:hover { border-color: var(--gold); transform: translateY(-3px); }
-        .game-card.span-two { grid-column: span 2; }
-        .badge-new { position: absolute; top: 10px; right: 10px; background: #ef4444; color: #fff; font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 20px; z-index: 2; }
-        .card-top { height: 105px; display: flex; align-items: center; justify-content: center; font-size: 46px; }
-        .bg-space { background: linear-gradient(180deg, #1e1b4b 0%, #3b0764 100%); }
-        .bg-pitch { background: linear-gradient(180deg, #064e3b 0%, #047857 100%); }
-        .bg-xo { background: linear-gradient(180deg, #172554 0%, #1e3a8a 100%); }
-        .bg-race { background: linear-gradient(180deg, #4c0519 0%, #881337 100%); }
-        .bg-stack { background: linear-gradient(180deg, #3b0764 0%, #6b21a8 100%); }
-        .float-anim { animation: hoverAnim 2.5s ease-in-out infinite; display: inline-block; }
-        @keyframes hoverAnim { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-        .card-content { padding: 12px 10px; text-align: center; }
-        .card-title { font-size: 15px; font-weight: bold; color: #fff; margin-bottom: 4px; }
-        .card-desc { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.4; }
-        .play-link { display: block; width: 100%; background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); color: #000; text-decoration: none; padding: 9px; border-radius: 10px; font-size: 13px; font-weight: 800; }
-        .play-link.green { background: linear-gradient(90deg, #10b981 0%, #059669 100%); color: #052e16; }
-        .play-link.blue { background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%); color: #082f49; }
-        .play-link.red { background: linear-gradient(90deg, #fb7185 0%, #e11d48 100%); color: #fff; }
-        .play-link.purple { background: linear-gradient(90deg, #c084fc 0%, #9333ea 100%); color: #fff; }
+        @media (min-width: 640px) { .games-grid { grid-template-columns: repeat(3, 1fr); } }
+        .game-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; text-align: center; cursor: pointer; transition: 0.2s; }
+        .game-card:active { transform: scale(0.97); }
+        .card-top { height: 92px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+        .card-content { padding: 10px 8px 12px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+        .card-title { font-size: 14.5px; font-weight: bold; color: #fff; margin-bottom: 3px; }
+        .card-best { font-size: 11px; color: var(--gold-light); margin-bottom: 8px; font-weight: bold; }
+        .play-btn { display: block; width: 100%; border: none; padding: 8px; border-radius: 10px; font-size: 12.5px; font-weight: 800; color: #000; text-decoration: none; cursor: pointer; }
 
-        .ad-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px; margin-bottom: 22px; text-align: center; }
+        .ad-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px; margin-bottom: 20px; text-align: center; }
         .ad-label { font-size: 10px; color: var(--text-muted); margin-bottom: 6px; display: block; }
+        .whatsapp-share { background: var(--emerald); color: #052e16; border: none; width: 100%; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-bottom: 16px; }
+        footer { text-align: center; color: var(--text-muted); font-size: 12px; }
 
-        .info-section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 18px; margin-bottom: 18px; }
-        .info-section h3 { font-size: 16px; color: var(--gold-light); margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
-        .steps-list { list-style: none; }
-        .steps-list li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 13px; color: #e5e7eb; }
-        .step-num { background: var(--gold); color: #000; font-weight: bold; width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
-        .whatsapp-share { background: var(--emerald); color: #052e16; border: none; width: 100%; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        footer { text-align: center; color: var(--text-muted); font-size: 12px; margin-top: 24px; }
+        /* Modal for embedded games */
+        .modal { position: fixed; inset: 0; z-index: 80; background: #0b0e14; display: flex; flex-direction: column; }
+        .modal.hidden { display: none; }
+        .modal-top { background: #15171e; border-bottom: 1px solid var(--border-color); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; }
+        .btn-back, .btn-restart { background: #272a36; border: none; color: #fff; padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .btn-restart { background: var(--gold); color: #000; }
+        .stats-bar { background: #101218; padding: 6px 12px; display: flex; justify-content: center; gap: 18px; font-size: 14px; font-weight: bold; border-bottom: 1px solid var(--border-color); }
+        .game-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; position: relative; overflow: hidden; }
+        canvas.g-canvas { width: 100%; max-width: 360px; border-radius: 14px; border: 1px solid #334155; touch-action: none; background: #0f172a; }
+        .g2048-board { width: 100%; max-width: 320px; aspect-ratio: 1/1; background: #1e293b; border-radius: 14px; padding: 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; touch-action: none; }
+        .tile-cell { background: rgba(255,255,255,0.06); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; }
+        .mem-grid { width: 100%; max-width: 320px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .mem-card { aspect-ratio: 1/1; background: #1e293b; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; cursor: pointer; border: 1px solid #334155; }
+        .mem-card.open { background: #4c1d95; }
+        .mem-card.done { background: #065f46; border-color: #10b981; }
+        .aim-arena { width: 100%; max-width: 360px; height: 370px; background: #111827; border: 1.5px solid #f43f5e; border-radius: 16px; position: relative; overflow: hidden; }
+        .aim-target { position: absolute; width: 54px; height: 54px; border-radius: 50%; background: #f43f5e; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; transform: translate(-50%, -50%); cursor: pointer; }
+        .over-box { position: absolute; inset: 0; background: rgba(11,14,20,0.88); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 10; }
     </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="index.html" class="brand">🌙 <span data-key="brandName">صائد النجوم</span></a>
-        <div class="nav-right">
-            <div class="visitor-pill">
-                <span class="dot-live"></span>
-                <span data-key="visShort">الزوار:</span>
-                <span id="navVisitors">...</span>
-            </div>
-            <button class="lang-btn" onclick="toggleLanguage()" id="langToggleBtn">🌐 English</button>
+<nav class="navbar">
+    <a href="index.html" class="brand">🌙 <span data-key="brand">صائد النجوم</span></a>
+    <div class="nav-right">
+        <div class="visitor-pill"><span class="dot-live"></span> <span data-key="vis">الزوار:</span> <span id="navVis">...</span></div>
+        <button class="lang-btn" onclick="toggleLang()" id="langBtn">🌐 English</button>
+    </div>
+</nav>
+
+<div class="wrapper">
+    <div class="hero-box">
+        <div class="hero-tag" data-key="tag">⚡ 11 لعبة مجانية في مكان واحد</div>
+        <h1 data-key="title">العب، حقق الأرقام، <span>وتحدّى رفقاتك</span></h1>
+        <div class="visitors-bar">
+            <div class="v-item"><small data-key="totVis">👥 إجمالي الزيارات</small><strong id="globVis">...</strong></div>
+            <div class="v-item"><small data-key="myVis">🎮 زياراتك</small><strong id="persVis" style="color:var(--gold-light)">1</strong></div>
         </div>
-    </nav>
-
-    <div class="wrapper">
-        <div class="hero-box">
-            <div class="hero-tag" data-key="heroTag">⚡ 11 لعبة متصفح فورية بدون تحميل</div>
-            <h1 data-key="heroTitle">العب، حقق الأرقام، <span>وتحدّى رفقاتك</span></h1>
-            <p data-key="heroDesc">كل لعبة إلها رصيدها وتحدياتها الخاصة! اختار لعبتك المفضلة وابدأ اللعب فوراً عالموبايل أو الكمبيوتر.</p>
-
-            <div class="visitors-bar">
-                <div class="v-item">
-                    <small data-key="totalVisLabel">👥 إجمالي زيارات المنصة</small>
-                    <strong id="globalVisitors">...</strong>
-                </div>
-                <div style="width: 1px; height: 26px; background: rgba(16,185,129,0.25);"></div>
-                <div class="v-item">
-                    <small data-key="myVisLabel">🎮 زياراتك الشخصية</small>
-                    <strong id="personalVisits" style="color: var(--gold-light);">1</strong>
-                </div>
-            </div>
-
-            <div class="score-strip">
-                <div class="score-cell">
-                    <small data-key="savedStarsLabel">صائد النجوم</small>
-                    <strong id="homeScore">0 ⭐</strong>
-                </div>
-                <div class="score-cell">
-                    <small data-key="penaltyScoreLabel">ضربة حرة</small>
-                    <strong class="green-txt" id="penaltyScore">0 🏆</strong>
-                </div>
-                <div class="score-cell">
-                    <small data-key="xoScoreLabel">إكس أو</small>
-                    <strong class="blue-txt" id="xoScore">0 ❌</strong>
-                </div>
-                <div class="score-cell">
-                    <small data-key="raceScoreLabel">سباق النجوم</small>
-                    <strong class="red-txt" id="raceScore">0 🏎️</strong>
-                </div>
-                <div class="score-cell full">
-                    <small data-key="stackScoreLabel">برج المكعبات</small>
-                    <strong class="purple-txt" id="stackScore">0 🏗️</strong>
-                </div>
-            </div>
-        </div>
-
-        <!-- بطاقة قسم أركيد النجوم الجديد (6 ألعاب إضافية) -->
-        <a href="arcade.html" class="arcade-banner">
-            <div class="arcade-left">
-                <div class="arcade-ico">🕹️</div>
-                <div class="arcade-info">
-                    <h3 data-key="arcTitle">قسم أركيد النجوم (6 ألعاب جديدة!) 🔥</h3>
-                    <p data-key="arcDesc">طائر النجوم • 2048 • كاسر الطوب • لعبة الذاكرة • دينو رن • صائد الأهداف</p>
-                </div>
-            </div>
-            <div class="arcade-go" data-key="arcBtn">ادخل الآن ▶</div>
-        </a>
-
-        <div class="section-heading" data-key="gamesHeading">🎮 اختر لعبتك المفضلة</div>
-        <div class="games-grid">
-            <div class="game-card">
-                <div class="card-top bg-space">
-                    <span class="float-anim">🧺⭐</span>
-                </div>
-                <div class="card-content">
-                    <div class="card-title" data-key="g1Title">صائد النجوم</div>
-                    <div class="card-desc" data-key="g1Desc">اجمع النجوم بالسلة واهرب من النيازك النارية ☄️</div>
-                    <a href="star-hunter.html" class="play-link" data-key="playBtn">▶ العب الآن</a>
-                </div>
-            </div>
-
-            <div class="game-card">
-                <div class="card-top bg-pitch">
-                    <span class="float-anim" style="animation-delay: 0.4s;">⚽🥅</span>
-                </div>
-                <div class="card-content">
-                    <div class="card-title" data-key="g2Title">ضربة حرة</div>
-                    <div class="card-desc" data-key="g2Desc">بطولة 5 ركلات جزاء ضد حارس مرمى يطير بالهواء 🎯</div>
-                    <a href="penalty.html" class="play-link green" data-key="playBtn2">▶ العب الآن</a>
-                </div>
-            </div>
-
-            <div class="game-card">
-                <div class="card-top bg-xo">
-                    <span class="float-anim" style="animation-delay: 0.8s;">❌⭕</span>
-                </div>
-                <div class="card-content">
-                    <div class="card-title" data-key="g3Title">إكس أو (XO)</div>
-                    <div class="card-desc" data-key="g3Desc">تحدّى الكمبيوتر الذكي أو العب ضد صديقك 🧠</div>
-                    <a href="xo.html" class="play-link blue" data-key="playBtn3">▶ العب الآن</a>
-                </div>
-            </div>
-
-            <div class="game-card">
-                <div class="card-top bg-race">
-                    <span class="float-anim" style="animation-delay: 1.1s;">🏎️🔥</span>
-                </div>
-                <div class="card-content">
-                    <div class="card-title" data-key="g4Title">سباق النجوم</div>
-                    <div class="card-desc" data-key="g4Desc">تفادى السيارات واجمع العملات الذهبية بأقصى سرعة 🪙</div>
-                    <a href="car-race.html" class="play-link red" data-key="playBtn4">▶ العب الآن</a>
-                </div>
-            </div>
-
-            <div class="game-card span-two">
-                <span class="badge-new" data-key="newBadge">رافعة 3D 🏗️</span>
-                <div class="card-top bg-stack">
-                    <span class="float-anim" style="animation-delay: 1.4s;">🏗️🏢</span>
-                </div>
-                <div class="card-content">
-                    <div class="card-title" data-key="g5Title">برج المكعبات</div>
-                    <div class="card-desc" data-key="g5Desc">تحكم بالرافعة وأسقط الطوابق بدقة لبناء أعلى ناطحة سحاب ✨</div>
-                    <a href="stack.html" class="play-link purple" data-key="playBtn5">▶ العب الآن</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- مساحة الإعلان (A-Ads 2467970) -->
-        <div class="ad-container">
-            <span class="ad-label" data-key="adLabel">مساحة إعلانية</span>
-            <!-- BEGIN AADS AD UNIT 2467970 -->
-            <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
-                <iframe data-aa='2467970' src='//acceptable.a-ads.com/2467970/?size=Adaptive'
-                        style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
-            </div>
-            <!-- END AADS AD UNIT 2467970 -->
-        </div>
-
-        <div class="info-section">
-            <h3 data-key="howToTitle">💡 مميزات منصة صائد النجوم</h3>
-            <ul class="steps-list">
-                <li>
-                    <span class="step-num">1</span>
-                    <span data-key="step1">11 لعبة متنوعة مع حفظ تلقائي ومستقل لإنجازاتك ونقاطك في كل لعبة.</span>
-                </li>
-                <li>
-                    <span class="step-num">2</span>
-                    <span data-key="step2">متجر متكامل للمركبات الفضائية والخلفيات والترقيات داخل لعبة صائد النجوم.</span>
-                </li>
-                <li>
-                    <span class="step-num">3</span>
-                    <span data-key="step3">كل الألعاب شغالة مباشرة عالهاتف والكمبيوتر بدون تحميل أو تسجيل حساب.</span>
-                </li>
-            </ul>
-            <button class="whatsapp-share" onclick="shareGame()" data-key="shareBtn">📲 ابعت التحدي لرفقاتك عالواتساب</button>
-        </div>
-
-        <footer data-key="footerText">جميع الحقوق محفوظة © منصة صائد النجوم للألعاب</footer>
     </div>
 
-    <script>
-        let myVisits = parseInt(localStorage.getItem('starHunterPersonalVisits')) || 0;
-        myVisits++;
-        localStorage.setItem('starHunterPersonalVisits', myVisits);
-        document.getElementById('personalVisits').innerText = myVisits;
+    <div class="section-heading" data-key="head">🎮 جميع الألعاب (11 لعبة)</div>
+    <div class="games-grid" id="allGamesGrid"></div>
 
-        fetch('https://api.counterapi.dev/v1/starhunter-7-github-io/visits/up')
-            .then(res => res.json())
-            .then(data => {
-                if (data && data.count) {
-                    document.getElementById('globalVisitors').innerText = data.count;
-                    document.getElementById('navVisitors').innerText = data.count;
-                }
-            })
-            .catch(() => {
-                document.getElementById('globalVisitors').innerText = myVisits;
-                document.getElementById('navVisitors').innerText = myVisits;
-            });
-
-        const saved = JSON.parse(localStorage.getItem('starCatcherSaveV2')) || JSON.parse(localStorage.getItem('starCatcherSave'));
-        if (saved) document.getElementById('homeScore').innerText = (saved.score || 0) + ' ⭐';
-
-        const pSaved = JSON.parse(localStorage.getItem('penaltySaveV1'));
-        if (pSaved) document.getElementById('penaltyScore').innerText = (pSaved.points || 0) + ' 🏆';
-
-        const xoSaved = JSON.parse(localStorage.getItem('xoSaveV1'));
-        if (xoSaved) document.getElementById('xoScore').innerText = (xoSaved.wins || 0) + ' ❌';
-
-        const raceBest = parseInt(localStorage.getItem('carRaceBestV1')) || 0;
-        document.getElementById('raceScore').innerText = raceBest + ' 🏎️';
-
-        const stackBest = parseInt(localStorage.getItem('stackBestV1')) || 0;
-        document.getElementById('stackScore').innerText = stackBest + ' 🏗️';
-
-        const translations = {
-            ar: {
-                brandName: "صائد النجوم",
-                visShort: "الزوار:",
-                langBtn: "🌐 English",
-                heroTag: "⚡ 11 لعبة متصفح فورية بدون تحميل",
-                heroTitle: "العب، حقق الأرقام، <span>وتحدّى رفقاتك</span>",
-                heroDesc: "كل لعبة إلها رصيدها وتحدياتها الخاصة! اختار لعبتك المفضلة وابدأ اللعب فوراً عالموبايل أو الكمبيوتر.",
-                totalVisLabel: "👥 إجمالي زيارات المنصة",
-                myVisLabel: "🎮 زياراتك الشخصية",
-                savedStarsLabel: "صائد النجوم",
-                penaltyScoreLabel: "ضربة حرة",
-                xoScoreLabel: "إكس أو",
-                raceScoreLabel: "سباق النجوم",
-                stackScoreLabel: "برج المكعبات",
-                arcTitle: "قسم أركيد النجوم (6 ألعاب جديدة!) 🔥",
-                arcDesc: "طائر النجوم • 2048 • كاسر الطوب • لعبة الذاكرة • دينو رن • صائد الأهداف",
-                arcBtn: "ادخل الآن ▶",
-                gamesHeading: "🎮 اختر لعبتك المفضلة",
-                g1Title: "صائد النجوم",
-                g1Desc: "اجمع النجوم بالسلة واهرب من النيازك النارية ☄️",
-                g2Title: "ضربة حرة",
-                g2Desc: "بطولة 5 ركلات جزاء ضد حارس مرمى يطير بالهواء 🎯",
-                g3Title: "إكس أو (XO)",
-                g3Desc: "تحدّى الكمبيوتر الذكي أو العب ضد صديقك 🧠",
-                g4Title: "سباق النجوم",
-                g4Desc: "تفادى السيارات واجمع العملات الذهبية بأقصى سرعة 🪙",
-                g5Title: "برج المكعبات",
-                g5Desc: "تحكم بالرافعة وأسقط الطوابق بدقة لبناء أعلى ناطحة سحاب ✨",
-                newBadge: "رافعة 3D 🏗️",
-                playBtn: "▶ العب الآن",
-                playBtn2: "▶ العب الآن",
-                playBtn3: "▶ العب الآن",
-                playBtn4: "▶ العب الآن",
-                playBtn5: "▶ العب الآن",
-                adLabel: "مساحة إعلانية",
-                howToTitle: "💡 مميزات منصة صائد النجوم",
-                step1: "11 لعبة متنوعة مع حفظ تلقائي ومستقل لإنجازاتك ونقاطك في كل لعبة.",
-                step2: "متجر متكامل للمركبات الفضائية والخلفيات والترقيات داخل لعبة صائد النجوم.",
-                step3: "كل الألعاب شغالة مباشرة عالهاتف والكمبيوتر بدون تحميل أو تسجيل حساب.",
-                shareBtn: "📲 ابعت التحدي لرفقاتك عالواتساب",
-                footerText: "جميع الحقوق محفوظة © منصة صائد النجوم للألعاب"
-            },
-            en: {
-                brandName: "Star Hunter",
-                visShort: "Visits:",
-                langBtn: "🌐 عربي",
-                heroTag: "⚡ 11 Instant Browser Games • No Download",
-                heroTitle: "Play, Beat Records, <span>& Challenge Friends</span>",
-                heroDesc: "Each game tracks its own score and progress! Pick your favorite game and start playing right in your browser.",
-                totalVisLabel: "👥 Total Platform Visits",
-                myVisLabel: "🎮 Your Personal Visits",
-                savedStarsLabel: "Star Hunter",
-                penaltyScoreLabel: "Free Kick",
-                xoScoreLabel: "Tic Tac Toe",
-                raceScoreLabel: "Star Racer",
-                stackScoreLabel: "Crane Tower",
-                arcTitle: "Star Arcade Section (6 New Games!) 🔥",
-                arcDesc: "Star Bird • 2048 • Brick Breaker • Memory Match • Dino Run • Aim Hunter",
-                arcBtn: "Enter Now ▶",
-                gamesHeading: "🎮 Choose Your Game",
-                g1Title: "Star Hunter",
-                g1Desc: "Catch glowing stars and dodge fiery meteors ☄️",
-                g2Title: "Free Kick",
-                g2Desc: "5-shot penalty shootout cup against a diving keeper 🎯",
-                g3Title: "Tic Tac Toe (XO)",
-                g3Desc: "Challenge smart AI or play 2-player with a friend 🧠",
-                g4Title: "Star Racer",
-                g4Desc: "Dodge traffic and collect gold coins at high speed 🪙",
-                g5Title: "Crane Tower",
-                g5Desc: "Control the crane and drop blocks to build a skyscraper ✨",
-                newBadge: "3D Crane 🏗️",
-                playBtn: "▶ Play Now",
-                playBtn2: "▶ Play Now",
-                playBtn3: "▶ Play Now",
-                playBtn4: "▶ Play Now",
-                playBtn5: "▶ Play Now",
-                adLabel: "Sponsored Ad",
-                howToTitle: "💡 Platform Features",
-                step1: "11 fun games with independent auto-save for your scores and records.",
-                step2: "Full upgrade shop with space ships and cosmic worlds in Star Hunter.",
-                step3: "All games run instantly on mobile and desktop with zero downloads.",
-                shareBtn: "📲 Challenge Friends on WhatsApp",
-                footerText: "All Rights Reserved © Star Hunter Games"
-            }
-        };
-
-        let currentLang = localStorage.getItem('siteLang') || 'ar';
-        function applyLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('siteLang', lang);
-            const htmlRoot = document.getElementById('htmlRoot');
-            htmlRoot.lang = lang;
-            htmlRoot.dir = lang === 'ar' ? 'rtl' : 'ltr';
-            document.getElementById('langToggleBtn').innerText = translations[lang].langBtn;
-            document.querySelectorAll('[data-key]').forEach(el => {
-                const key = el.getAttribute('data-key');
-                if (translations[lang][key]) el.innerHTML = translations[lang][key];
-            });
-        }
-        function toggleLanguage() { applyLanguage(currentLang === 'ar' ? 'en' : 'ar'); }
-        applyLanguage(currentLang);
-
-        function shareGame() {
-            const url = window.location.href;
-            const text = currentLang === 'ar'
-                ? `🎮🔥 جربت منصة ألعاب "صائد النجوم"؟ فيها 11 لعبة مجانية بدون تحميل! ادخل وتحداني:
-${url}`
-                : `🎮🔥 Check out "Star Hunter" games! 11 free instant browser games with no download:
-${url}`;
-            window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-        }
-    </script>
-</body>
-</html>
-<html lang="ar" dir="rtl" id="htmlRoot">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صائد النجوم | منصة ألعاب أون لاين مجانية</title>
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/jpeg" href="image_33a3d90c%20(1).jpg">
-    <link rel="apple-touch-icon" href="image_33a3d90c%20(1).jpg">
-    <meta property="og:title" content="صائد النجوم - ألعاب أون لاين مجانية">
-    <meta property="og:description" content="العب 12 لعبة مجانية مباشرة من متصفحك بدون تحميل! تحدى رفقاتك واجمع النجوم.">
-    <meta name="theme-color" content="#0c0d10">
-    <style>
-        :root {
-            --bg-main: #0c0d10;
-            --bg-card: #15171e;
-            --bg-panel: #1c1f28;
-            --gold: #f59e0b;
-            --gold-light: #fbbf24;
-            --emerald: #10b981;
-            --sky: #38bdf8;
-            --purple: #a855f7;
-            --rose: #f43f5e;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --border-color: #272a36;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; line-height: 1.6; overflow-x: hidden; }
-        .navbar { background: rgba(21, 23, 30, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); padding: 12px 18px; position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .brand { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; color: var(--gold-light); text-decoration: none; }
-        .nav-right { display: flex; align-items: center; gap: 8px; }
-        .visitor-pill { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #34d399; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; display: flex; align-items: center; gap: 5px; }
-        .dot-live { width: 7px; height: 7px; background: #10b981; border-radius: 50%; animation: pulseDot 1.5s infinite; }
-        @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
-        .lang-btn { background: var(--bg-panel); border: 1px solid var(--gold); color: var(--gold-light); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; }
-
-        .wrapper { max-width: 680px; margin: 0 auto; padding: 20px 16px 50px; }
-        .hero-box { background: linear-gradient(145deg, #181a22 0%, #101116 100%); border: 1px solid var(--border-color); border-radius: 22px; padding: 22px 16px; text-align: center; margin-bottom: 20px; }
-        .hero-tag { display: inline-block; background: rgba(245, 158, 11, 0.15); color: var(--gold-light); padding: 4px 14px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
-        .hero-box h1 { font-size: 24px; margin-bottom: 8px; color: #ffffff; }
-        .hero-box h1 span { color: var(--gold-light); }
-        .hero-box p { color: var(--text-muted); font-size: 13px; max-width: 500px; margin: 0 auto 16px; }
-
-        .visitors-bar { display: flex; justify-content: space-around; align-items: center; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; }
-        .v-item small { display: block; color: var(--text-muted); font-size: 11px; }
-        .v-item strong { font-size: 16px; color: #34d399; }
-
-        .score-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px; }
-        .score-cell { background: var(--bg-card); border-radius: 10px; padding: 8px 6px; text-align: center; }
-        .score-cell.full { grid-column: span 2; }
-        .score-cell small { display: block; color: var(--text-muted); font-size: 10.5px; }
-        .score-cell strong { font-size: 15px; color: var(--gold-light); }
-        .score-cell strong.green-txt { color: #34d399; }
-        .score-cell strong.blue-txt { color: #38bdf8; }
-        .score-cell strong.red-txt { color: #fb7185; }
-        .score-cell strong.purple-txt { color: #c084fc; }
-
-        /* بطاقة قسم أركيد النجوم المميزة */
-        .arcade-banner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 50%, #0f172a 100%);
-            border: 1.5px solid #8b5cf6;
-            border-radius: 18px;
-            padding: 16px;
-            margin-bottom: 22px;
-            text-decoration: none;
-            color: #fff;
-            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.25);
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-        .arcade-banner:hover { transform: translateY(-2px); border-color: #c084fc; }
-        .arcade-left { display: flex; align-items: center; gap: 12px; }
-        .arcade-ico { font-size: 38px; background: rgba(139, 92, 246, 0.2); width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .arcade-info h3 { font-size: 16px; font-weight: 900; color: #fde047; margin-bottom: 3px; }
-        .arcade-info p { font-size: 11.5px; color: #cbd5e1; line-height: 1.4; }
-        .arcade-go { background: linear-gradient(90deg, #a855f7, #ec4899); color: #fff; padding: 9px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
-
-        .section-heading { font-size: 18px; font-weight: bold; color: var(--gold-light); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-        .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px; }
-        .game-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: 0.2s; }
-        .game-card:hover { border-color: var(--gold); transform: translateY(-3px); }
-        .game-card.span-two { grid-column: span 2; }
-        .badge-new { position: absolute; top: 10px; right: 10px; background: #ef4444; color: #fff; font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 20px; z-index: 2; }
-        .card-top { height: 105px; display: flex; align-items: center; justify-content: center; font-size: 46px; }
-        .bg-space { background: linear-gradient(180deg, #1e1b4b 0%, #3b0764 100%); }
-        .bg-pitch { background: linear-gradient(180deg, #064e3b 0%, #047857 100%); }
-        .bg-xo { background: linear-gradient(180deg, #172554 0%, #1e3a8a 100%); }
-        .bg-race { background: linear-gradient(180deg, #4c0519 0%, #881337 100%); }
-        .bg-stack { background: linear-gradient(180deg, #3b0764 0%, #6b21a8 100%); }
-        .float-anim { animation: hoverAnim 2.5s ease-in-out infinite; display: inline-block; }
-        @keyframes hoverAnim { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-        .card-content { padding: 12px 10px; text-align: center; }
-        .card-title { font-size: 15px; font-weight: bold; color: #fff; margin-bottom: 4px; }
-        .card-desc { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.4; }
-        .play-link { display: block; width: 100%; background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); color: #000; text-decoration: none; padding: 9px; border-radius: 10px; font-size: 13px; font-weight: 800; }
-        .play-link.green { background: linear-gradient(90deg, #10b981 0%, #059669 100%); color: #052e16; }
-        .play-link.blue { background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%); color: #082f49; }
-        .play-link.red { background: linear-gradient(90deg, #fb7185 0%, #e11d48 100%); color: #fff; }
-        .play-link.purple { background: linear-gradient(90deg, #c084fc 0%, #9333ea 100%); color: #fff; }
-
-        .ad-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px; margin-bottom: 22px; text-align: center; }
-        .ad-label { font-size: 10px; color: var(--text-muted); margin-bottom: 6px; display: block; }
-
-        .info-section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 18px; margin-bottom: 18px; }
-        .info-section h3 { font-size: 16px; color: var(--gold-light); margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
-        .steps-list { list-style: none; }
-        .steps-list li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 13px; color: #e5e7eb; }
-        .step-num { background: var(--gold); color: #000; font-weight: bold; width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
-        .whatsapp-share { background: var(--emerald); color: #052e16; border: none; width: 100%; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        footer { text-align: center; color: var(--text-muted); font-size: 12px; margin-top: 24px; }
-    </style>
-</head>
-<body>
-
-    <nav class="navbar">
-        <a href="index.html" class="brand">🌙 <span data-key="brandName">صائد النجوم</span></a>
-        <div class="nav-right">
-            <div class="visitor-pill">
-                <span class="dot-live"></span>
-                <span data-key="visShort">الزوار:</span>
-                <span id="navVisitors">...</span>
-            </div>
-            <button class="lang-btn" onclick="toggleLanguage()" id="langToggleBtn">🌐 English</button>
+    <!-- مساحة الإعلان (A-Ads 2467970) -->
+    <div class="ad-container">
+        <span class="ad-label" data-key="ad">مساحة إعلانية</span>
+        <!-- BEGIN AADS AD UNIT 2467970 -->
+        <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+            <iframe data-aa='2467970' src='//acceptable.a-ads.com/2467970/?size=Adaptive'
+                    style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
         </div>
-    </nav>
-
-    <div class="wrapper">
-        <div class="hero-box">
-            <div class="hero-tag" data-key="heroTag">⚡ 11 لعبة متصفح فورية بدون تحميل</div>
-            <h1 data-key="heroTitle">العب، حقق الأرقام، <span>وتحدّى رفقاتك</span></h1>
-            <p data-key="heroDesc">كل لعبة إلها رصيدها وتحدياتها الخاصة! اختار لعبتك المفضلة وابدأ اللعب فوراً عالموبايل أو الكمبيوتر.</p>
-
-            <div class="visitors-bar">
-                <div class="v-item">
-                    <small data-key="totalVisLabel">👥 إجمالي زيارات المنصة</small>
-                    <strong id="globalVisitors">...</strong>
-                </div>
-                <div style="width: 1px; height: 26px; background: rgba(16,185,129,0.25);"></div>
-                <div class="v-item">
-                    <small data-key="myVisLabel">🎮 زياراتك الشخصية</small>
-                    <strong id="personalVisits" style="color: var(--gold-light);">1</strong>
-                </div>
-            </div>
-
-            <div class="score-strip">
-                <div class="score-cell">
-                    <small data-key="savedStarsLabel">صائد النجوم</small>
-                    <strong id="homeScore">0 ⭐</strong>
-                </div>
-                <div class="score-cell">
-                    <small data-key="penaltyScoreLabel">ضربة حرة</small>
-                    <strong class="green-txt" id="penaltyScore">0 🏆</strong>
-                </div>
-                <div class="score-cell">
-                    <small data-key="xoScoreLabel">إكس أو</small>
-                    <strong class="blue-txt" id="xoScore">0 ❌</strong>
-                </div>
-                <div class="score-cell">
-                    <small data-key="raceScoreLabel">سباق النجوم</small>
-                    <strong class="red-txt" id="raceScore">0 🏎️</strong>
-                </div>
-                <div class="score-cell full">
-                    <small data-key="stackScoreLabel">برج المكعبات</small>
-                    <strong class="purple-txt" id="stackScore">0 🏗️</strong>
-                </div>
-            </div>
-        </div>
-
-        <!-- بطاقة قسم أركيد النجوم الجديد (6 ألعاب إضافية) -->
-        <a href="arcade.html" class="arcade-banner">
-            <div class="arcade-left">
-                <div class="arcade-ico">🕹️</div>
-                <div class="arcade-info">
-                    <h3 data-key="arcTitle">قسم أركيد النجوم (6 ألعاب جديدة!) 🔥</h3>
-                    <p data-key="arcDesc">طائر النجوم • 2048 • كاسر الطوب • لعبة الذاكرة • دينو رن • صائد الأهداف</p>
-                </div>
-            </div>
-            <div class="arcade-go" data-key="arcBtn">ادخل الآن ▶</div>
-        </a>
-
-        <div class="section-heading" data-key="gamesHeading">🎮 اختر لعبتك المفضلة</div>
-        <div class="games-grid">
-            <div class="game-card">
-                <div class="card-top bg-space">
-                    <span class="float-anim">🧺⭐</span>
-                </div>
-                <div class="card-content">
-                    <div class="card-title" data-key="g1Title">صائد النجوم</div>
-                    <div class="card-desc" data-key="g1Desc">اجمع النجوم بالسلة واهرب من النيازك النارية ☄️</div>
-                    <a href="star-hunter.html" class="play-link" data-key="playBtn">▶ العب الآن</a>
-                </div>
-            </div>
-
-            <div class="game-card">
-                <div class="card-top bg-pitch">
-                    <span class="float-anim" style="animation-delay: 0.4s;">⚽🥅</span>
-                </div>
-                <div class="card-content">
-                    <div class="card-title" data-key="g2Title">ضربة حرة</div>
-                    <div class="card-desc" data-key="g2Desc">بطولة 5 ركلات جزاء ضد حارس مرمى يطير بالهواء 🎯</div>
-                    <a href="penalty.html" class="play-link green" data-key="playBtn2">▶ العب الآن</a>
-                </div>
-            </div>
-
-            <div class="game-card">
-                <div class="card-top bg-xo">
-                    <span class="float-anim" style="animation-delay: 0.8s;">❌⭕</span>
-                </div>
-                <div class="card-content">
-                    <div class="card-title" data-key="g3Title">إكس أو (XO)</div>
-                    <div class="card-desc" data-key="g3Desc">تحدّى الكمبيوتر الذكي أو العب ضد صديقك 🧠</div>
-                    <a href="xo.html" class="play-link blue" data-key="playBtn3">▶ العب الآن</a>
-                </div>
-            </div>
-
-            <div class="game-card">
-                <div class="card-top bg-race">
-                    <span class="float-anim" style="animation-delay: 1.1s;">🏎️🔥</span>
-                </div>
-                <div class="card-content">
-                    <div class="card-title" data-key="g4Title">سباق النجوم</div>
-                    <div class="card-desc" data-key="g4Desc">تفادى السيارات واجمع العملات الذهبية بأقصى سرعة 🪙</div>
-                    <a href="car-race.html" class="play-link red" data-key="playBtn4">▶ العب الآن</a>
-                </div>
-            </div>
-
-            <div class="game-card span-two">
-                <span class="badge-new" data-key="newBadge">رافعة 3D 🏗️</span>
-                <div class="card-top bg-stack">
-                    <span class="float-anim" style="animation-delay: 1.4s;">🏗️🏢</span>
-                </div>
-                <div class="card-content">
-                    <div class="card-title" data-key="g5Title">برج المكعبات</div>
-                    <div class="card-desc" data-key="g5Desc">تحكم بالرافعة وأسقط الطوابق بدقة لبناء أعلى ناطحة سحاب ✨</div>
-                    <a href="stack.html" class="play-link purple" data-key="playBtn5">▶ العب الآن</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- مساحة الإعلان (A-Ads 2467970) -->
-        <div class="ad-container">
-            <span class="ad-label" data-key="adLabel">مساحة إعلانية</span>
-            <!-- BEGIN AADS AD UNIT 2467970 -->
-            <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
-                <iframe data-aa='2467970' src='//acceptable.a-ads.com/2467970/?size=Adaptive'
-                        style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
-            </div>
-            <!-- END AADS AD UNIT 2467970 -->
-        </div>
-
-        <div class="info-section">
-            <h3 data-key="howToTitle">💡 مميزات منصة صائد النجوم</h3>
-            <ul class="steps-list">
-                <li>
-                    <span class="step-num">1</span>
-                    <span data-key="step1">11 لعبة متنوعة مع حفظ تلقائي ومستقل لإنجازاتك ونقاطك في كل لعبة.</span>
-                </li>
-                <li>
-                    <span class="step-num">2</span>
-                    <span data-key="step2">متجر متكامل للمركبات الفضائية والخلفيات والترقيات داخل لعبة صائد النجوم.</span>
-                </li>
-                <li>
-                    <span class="step-num">3</span>
-                    <span data-key="step3">كل الألعاب شغالة مباشرة عالهاتف والكمبيوتر بدون تحميل أو تسجيل حساب.</span>
-                </li>
-            </ul>
-            <button class="whatsapp-share" onclick="shareGame()" data-key="shareBtn">📲 ابعت التحدي لرفقاتك عالواتساب</button>
-        </div>
-
-        <footer data-key="footerText">جميع الحقوق محفوظة © منصة صائد النجوم للألعاب</footer>
+        <!-- END AADS AD UNIT 2467970 -->
     </div>
 
-    <script>
-        let myVisits = parseInt(localStorage.getItem('starHunterPersonalVisits')) || 0;
-        myVisits++;
-        localStorage.setItem('starHunterPersonalVisits', myVisits);
-        document.getElementById('personalVisits').innerText = myVisits;
+    <button class="whatsapp-share" onclick="shareSite()" data-key="share">📲 ابعت التحدي لرفقاتك عالواتساب</button>
+    <footer data-key="foot">جميع الحقوق محفوظة © منصة صائد النجوم للألعاب</footer>
+</div>
 
-        fetch('https://api.counterapi.dev/v1/starhunter-7-github-io/visits/up')
-            .then(res => res.json())
-            .then(data => {
-                if (data && data.count) {
-                    document.getElementById('globalVisitors').innerText = data.count;
-                    document.getElementById('navVisitors').innerText = data.count;
-                }
-            })
-            .catch(() => {
-                document.getElementById('globalVisitors').innerText = myVisits;
-                document.getElementById('navVisitors').innerText = myVisits;
-            });
+<div class="modal hidden" id="gModal">
+    <div class="modal-top">
+        <button class="btn-back" onclick="closeGame()">← <span data-key="back">رجوع</span></button>
+        <strong id="mTitle"></strong>
+        <button class="btn-restart" onclick="restartCurrent()">↻ <span data-key="again">إعادة</span></button>
+    </div>
+    <div class="stats-bar">
+        <span style="color:#fbbf24"><span data-key="sc">النقاط:</span> <b id="mScore">0</b></span>
+        <span style="color:#34d399">🏆 <span data-key="bst">الأعلى:</span> <b id="mBest">0</b></span>
+        <span style="color:#38bdf8" id="mExtra"></span>
+    </div>
+    <div class="game-stage" id="gStage"></div>
+</div>
 
-        const saved = JSON.parse(localStorage.getItem('starCatcherSaveV2')) || JSON.parse(localStorage.getItem('starCatcherSave'));
-        if (saved) document.getElementById('homeScore').innerText = (saved.score || 0) + ' ⭐';
+<script>
+let lang = localStorage.getItem('siteLang') || 'ar';
+let myV = (parseInt(localStorage.getItem('starHunterPersonalVisits')) || 0) + 1;
+localStorage.setItem('starHunterPersonalVisits', myV);
+document.getElementById('persVis').innerText = myV;
 
-        const pSaved = JSON.parse(localStorage.getItem('penaltySaveV1'));
-        if (pSaved) document.getElementById('penaltyScore').innerText = (pSaved.points || 0) + ' 🏆';
+fetch('https://api.counterapi.dev/v1/starhunter-7-github-io/visits/up')
+  .then(r => r.json()).then(d => {
+    if (d && d.count) { document.getElementById('globVis').innerText = d.count; document.getElementById('navVis').innerText = d.count; }
+  }).catch(() => { document.getElementById('globVis').innerText = myV; document.getElementById('navVis').innerText = myV; });
 
-        const xoSaved = JSON.parse(localStorage.getItem('xoSaveV1'));
-        if (xoSaved) document.getElementById('xoScore').innerText = (xoSaved.wins || 0) + ' ❌';
+const TXT = {
+  ar: { brand:'صائد النجوم', vis:'الزوار:', btn:'🌐 English', tag:'⚡ 11 لعبة مجانية في مكان واحد', title:'العب، حقق الأرقام، <span>وتحدّى رفقاتك</span>', totVis:'👥 إجمالي الزيارات', myVis:'🎮 زياراتك', head:'🎮 جميع الألعاب (11 لعبة)', ad:'مساحة إعلانية', share:'📲 ابعت التحدي لرفقاتك عالواتساب', foot:'جميع الحقوق محفوظة © منصة صائد النجوم للألعاب', play:'▶ العب', back:'رجوع', again:'إعادة', sc:'النقاط:', bst:'الأعلى:', over:'انتهت اللعبة!' },
+  en: { brand:'Star Hunter', vis:'Visits:', btn:'🌐 عربي', tag:'⚡ 11 Free Games in One Place', title:'Play, Beat Records, <span>& Challenge Friends</span>', totVis:'👥 Total Visits', myVis:'🎮 Your Visits', head:'🎮 All Games (11 Games)', ad:'Sponsored Ad', share:'📲 Challenge Friends on WhatsApp', foot:'All Rights Reserved © Star Hunter Games', play:'▶ Play', back:'Back', again:'Restart', sc:'Score:', bst:'Best:', over:'Game Over!' }
+};
 
-        const raceBest = parseInt(localStorage.getItem('carRaceBestV1')) || 0;
-        document.getElementById('raceScore').innerText = raceBest + ' 🏎️';
+function getScore(key, field) {
+  try {
+    if (!field) return parseInt(localStorage.getItem(key)) || 0;
+    const o = JSON.parse(localStorage.getItem(key));
+    return o ? (o[field] || 0) : 0;
+  } catch(e) { return 0; }
+}
 
-        const stackBest = parseInt(localStorage.getItem('stackBestV1')) || 0;
-        document.getElementById('stackScore').innerText = stackBest + ' 🏗️';
+const GAMES = [
+  { ar:'صائد النجوم', en:'Star Hunter', ico:'🧺⭐', bg:'linear-gradient(135deg,#1e1b4b,#4c1d95)', col:'#f59e0b', url:'star-hunter.html', best:()=>getScore('starCatcherSaveV2','score')+' ⭐' },
+  { ar:'ضربة حرة', en:'Free Kick', ico:'⚽🥅', bg:'linear-gradient(135deg,#064e3b,#047857)', col:'#10b981', url:'penalty.html', best:()=>getScore('penaltySaveV1','points')+' 🏆' },
+  { ar:'إكس أو (XO)', en:'Tic Tac Toe', ico:'❌⭕', bg:'linear-gradient(135deg,#172554,#1d4ed8)', col:'#38bdf8', url:'xo.html', best:()=>getScore('xoSaveV1','wins')+' ❌' },
+  { ar:'سباق النجوم', en:'Star Racer', ico:'🏎️🔥', bg:'linear-gradient(135deg,#4c0519,#be123c)', col:'#fb7185', url:'car-race.html', best:()=>getScore('carRaceBestV1')+' 🏎️' },
+  { ar:'برج الرافعة', en:'Crane Tower', ico:'🏗️🏢', bg:'linear-gradient(135deg,#3b0764,#7e22ce)', col:'#c084fc', url:'stack.html', best:()=>getScore('stackBestV1')+' 🏗️' },
+  { ar:'دينو رن', en:'Dino Run', ico:'🦖🌵', bg:'linear-gradient(135deg,#14532d,#15803d)', col:'#4ade80', id:'dino', best:()=>getScore('arc_best_dino')+' m' },
+  { ar:'طائر النجوم', en:'Star Bird', ico:'🐦✨', bg:'linear-gradient(135deg,#0c4a6e,#0284c7)', col:'#38bdf8', id:'flappy', best:()=>getScore('arc_best_flappy')+' ⭐' },
+  { ar:'2048', en:'2048', ico:'🔢🔥', bg:'linear-gradient(135deg,#78350f,#d97706)', col:'#fbbf24', id:'g2048', best:()=>getScore('arc_best_g2048')+' 🏆' },
+  { ar:'كاسر الطوب', en:'Brick Breaker', ico:'🧱🏓', bg:'linear-gradient(135deg,#581c87,#db2777)', col:'#f472b6', id:'brick', best:()=>getScore('arc_best_brick')+' 🏆' },
+  { ar:'لعبة الذاكرة', en:'Memory Match', ico:'🃏🧠', bg:'linear-gradient(135deg,#065f46,#0d9488)', col:'#2dd4bf', id:'memory', best:()=>getScore('arc_best_memory')+' 🏆' },
+  { ar:'صائد الأهداف', en:'Aim Hunter', ico:'🎯⚡', bg:'linear-gradient(135deg,#881337,#e11d48)', col:'#fb7185', id:'aim', best:()=>getScore('arc_best_aim')+' 🎯' }
+];
 
-        const translations = {
-            ar: {
-                brandName: "صائد النجوم",
-                visShort: "الزوار:",
-                langBtn: "🌐 English",
-                heroTag: "⚡ 11 لعبة متصفح فورية بدون تحميل",
-                heroTitle: "العب، حقق الأرقام، <span>وتحدّى رفقاتك</span>",
-                heroDesc: "كل لعبة إلها رصيدها وتحدياتها الخاصة! اختار لعبتك المفضلة وابدأ اللعب فوراً عالموبايل أو الكمبيوتر.",
-                totalVisLabel: "👥 إجمالي زيارات المنصة",
-                myVisLabel: "🎮 زياراتك الشخصية",
-                savedStarsLabel: "صائد النجوم",
-                penaltyScoreLabel: "ضربة حرة",
-                xoScoreLabel: "إكس أو",
-                raceScoreLabel: "سباق النجوم",
-                stackScoreLabel: "برج المكعبات",
-                arcTitle: "قسم أركيد النجوم (6 ألعاب جديدة!) 🔥",
-                arcDesc: "طائر النجوم • 2048 • كاسر الطوب • لعبة الذاكرة • دينو رن • صائد الأهداف",
-                arcBtn: "ادخل الآن ▶",
-                gamesHeading: "🎮 اختر لعبتك المفضلة",
-                g1Title: "صائد النجوم",
-                g1Desc: "اجمع النجوم بالسلة واهرب من النيازك النارية ☄️",
-                g2Title: "ضربة حرة",
-                g2Desc: "بطولة 5 ركلات جزاء ضد حارس مرمى يطير بالهواء 🎯",
-                g3Title: "إكس أو (XO)",
-                g3Desc: "تحدّى الكمبيوتر الذكي أو العب ضد صديقك 🧠",
-                g4Title: "سباق النجوم",
-                g4Desc: "تفادى السيارات واجمع العملات الذهبية بأقصى سرعة 🪙",
-                g5Title: "برج المكعبات",
-                g5Desc: "تحكم بالرافعة وأسقط الطوابق بدقة لبناء أعلى ناطحة سحاب ✨",
-                newBadge: "رافعة 3D 🏗️",
-                playBtn: "▶ العب الآن",
-                playBtn2: "▶ العب الآن",
-                playBtn3: "▶ العب الآن",
-                playBtn4: "▶ العب الآن",
-                playBtn5: "▶ العب الآن",
-                adLabel: "مساحة إعلانية",
-                howToTitle: "💡 مميزات منصة صائد النجوم",
-                step1: "11 لعبة متنوعة مع حفظ تلقائي ومستقل لإنجازاتك ونقاطك في كل لعبة.",
-                step2: "متجر متكامل للمركبات الفضائية والخلفيات والترقيات داخل لعبة صائد النجوم.",
-                step3: "كل الألعاب شغالة مباشرة عالهاتف والكمبيوتر بدون تحميل أو تسجيل حساب.",
-                shareBtn: "📲 ابعت التحدي لرفقاتك عالواتساب",
-                footerText: "جميع الحقوق محفوظة © منصة صائد النجوم للألعاب"
-            },
-            en: {
-                brandName: "Star Hunter",
-                visShort: "Visits:",
-                langBtn: "🌐 عربي",
-                heroTag: "⚡ 11 Instant Browser Games • No Download",
-                heroTitle: "Play, Beat Records, <span>& Challenge Friends</span>",
-                heroDesc: "Each game tracks its own score and progress! Pick your favorite game and start playing right in your browser.",
-                totalVisLabel: "👥 Total Platform Visits",
-                myVisLabel: "🎮 Your Personal Visits",
-                savedStarsLabel: "Star Hunter",
-                penaltyScoreLabel: "Free Kick",
-                xoScoreLabel: "Tic Tac Toe",
-                raceScoreLabel: "Star Racer",
-                stackScoreLabel: "Crane Tower",
-                arcTitle: "Star Arcade Section (6 New Games!) 🔥",
-                arcDesc: "Star Bird • 2048 • Brick Breaker • Memory Match • Dino Run • Aim Hunter",
-                arcBtn: "Enter Now ▶",
-                gamesHeading: "🎮 Choose Your Game",
-                g1Title: "Star Hunter",
-                g1Desc: "Catch glowing stars and dodge fiery meteors ☄️",
-                g2Title: "Free Kick",
-                g2Desc: "5-shot penalty shootout cup against a diving keeper 🎯",
-                g3Title: "Tic Tac Toe (XO)",
-                g3Desc: "Challenge smart AI or play 2-player with a friend 🧠",
-                g4Title: "Star Racer",
-                g4Desc: "Dodge traffic and collect gold coins at high speed 🪙",
-                g5Title: "Crane Tower",
-                g5Desc: "Control the crane and drop blocks to build a skyscraper ✨",
-                newBadge: "3D Crane 🏗️",
-                playBtn: "▶ Play Now",
-                playBtn2: "▶ Play Now",
-                playBtn3: "▶ Play Now",
-                playBtn4: "▶ Play Now",
-                playBtn5: "▶ Play Now",
-                adLabel: "Sponsored Ad",
-                howToTitle: "💡 Platform Features",
-                step1: "11 fun games with independent auto-save for your scores and records.",
-                step2: "Full upgrade shop with space ships and cosmic worlds in Star Hunter.",
-                step3: "All games run instantly on mobile and desktop with zero downloads.",
-                shareBtn: "📲 Challenge Friends on WhatsApp",
-                footerText: "All Rights Reserved © Star Hunter Games"
-            }
-        };
+function renderAll() {
+  const t = TXT[lang];
+  document.getElementById('htmlRoot').lang = lang;
+  document.getElementById('htmlRoot').dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').innerText = t.btn;
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const k = el.getAttribute('data-key');
+    if (t[k]) el.innerHTML = t[k];
+  });
+  const grid = document.getElementById('allGamesGrid');
+  grid.innerHTML = '';
+  GAMES.forEach(g => {
+    const card = document.createElement('div');
+    card.className = 'game-card';
+    card.onclick = () => g.url ? (window.location.href = g.url) : openModalGame(g.id);
+    card.innerHTML = `
+      <div class="card-top" style="background:${g.bg}">${g.ico}</div>
+      <div class="card-content">
+        <div class="card-title">${lang==='ar'?g.ar:g.en}</div>
+        <div class="card-best">${t.bst} ${g.best()}</div>
+        <button class="play-btn" style="background:${g.col}">${t.play}</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
 
-        let currentLang = localStorage.getItem('siteLang') || 'ar';
-        function applyLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('siteLang', lang);
-            const htmlRoot = document.getElementById('htmlRoot');
-            htmlRoot.lang = lang;
-            htmlRoot.dir = lang === 'ar' ? 'rtl' : 'ltr';
-            document.getElementById('langToggleBtn').innerText = translations[lang].langBtn;
-            document.querySelectorAll('[data-key]').forEach(el => {
-                const key = el.getAttribute('data-key');
-                if (translations[lang][key]) el.innerHTML = translations[lang][key];
-            });
-        }
-        function toggleLanguage() { applyLanguage(currentLang === 'ar' ? 'en' : 'ar'); }
-        applyLanguage(currentLang);
+function toggleLang() { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('siteLang', lang); renderAll(); }
+function shareSite() {
+  const txt = (lang==='ar' ? '🎮🔥 العب 11 لعبة مجانية بدون تحميل على منصة صائد النجوم:
+' : '🎮🔥 Play 11 free browser games on Star Hunter:
+') + window.location.href;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
 
-        function shareGame() {
-            const url = window.location.href;
-            const text = currentLang === 'ar'
-                ? `🎮🔥 جربت منصة ألعاب "صائد النجوم"؟ فيها 11 لعبة مجانية بدون تحميل! ادخل وتحداني:
-${url}`
-                : `🎮🔥 Check out "Star Hunter" games! 11 free instant browser games with no download:
-${url}`;
-            window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-        }
-    </script>
+let curId = null, rafId = null, intId = null;
+const modal = document.getElementById('gModal'), stage = document.getElementById('gStage');
+
+function clearModal() {
+  if (rafId) cancelAnimationFrame(rafId);
+  if (intId) clearInterval(intId);
+  rafId = null; intId = null; stage.innerHTML = '';
+  document.getElementById('mExtra').innerText = '';
+}
+function closeGame() { clearModal(); curId = null; modal.classList.add('hidden'); renderAll(); }
+function restartCurrent() { if (curId) openModalGame(curId); }
+function updScore(id, v) {
+  document.getElementById('mScore').innerText = v;
+  const b = Math.max(v, getScore('arc_best_' + id));
+  localStorage.setItem('arc_best_' + id, b);
+  document.getElementById('mBest').innerText = b;
+}
+function endBox(id, v) {
+  const t = TXT[lang];
+  const d = document.createElement('div'); d.className = 'over-box';
+  d.innerHTML = `<h2 style="color:#fbbf24">${t.over}</h2><p>${t.sc} ${v}</p><button class="btn-restart" style="padding:10px 22px" onclick="openModalGame('${id}')">${t.again}</button>`;
+  stage.appendChild(d);
+}
+
+function openModalGame(id) {
+  clearModal(); curId = id;
+  const g = GAMES.find(x => x.id === id);
+  document.getElementById('mTitle').innerText = lang === 'ar' ? g.ar : g.en;
+  document.getElementById('mScore').innerText = '0';
+  document.getElementById('mBest').innerText = getScore('arc_best_' + id);
+  modal.classList.remove('hidden');
+
+  if (id === 'dino') runDino();
+  else if (id === 'flappy') runFlappy();
+  else if (id === 'g2048') run2048();
+  else if (id === 'brick') runBrick();
+  else if (id === 'memory') runMemory();
+  else if (id === 'aim') runAim();
+}
+
+function runDino() {
+  const c = document.createElement('canvas'); c.className = 'g-canvas'; c.width = 360; c.height = 320; stage.appendChild(c);
+  const ctx = c.getContext('2d');
+  let dino = { x: 45, y: 205, vy: 0, g: true, s: 0 }, obs = [], f = 0, dist = 0, spd = 4.5, go = 0;
+  c.onpointerdown = () => { if (dino.g) { dino.vy = -12; dino.g = false; } };
+  function loop() {
+    f++; if (f % 6 === 0) { dist++; updScore('dino', dist); document.getElementById('mExtra').innerText = dist + ' m 🦖'; spd = 4.5 + dist * 0.015; }
+    if (f % 7 === 0) dino.s++;
+    dino.vy += 0.62; dino.y += dino.vy;
+    if (dino.y >= 205) { dino.y = 205; dino.vy = 0; dino.g = true; }
+    if (f % 72 === 0) obs.push({ x: 380, h: 34 + Math.random() * 12 });
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 360, 252);
+    ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(300, 45, 14, 0, 7); ctx.fill();
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 252, 360, 68);
+    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 252); ctx.lineTo(360, 252); ctx.stroke();
+    go = (go + spd) % 28; ctx.fillStyle = '#475569';
+    for (let x = -go; x < 360; x += 28) ctx.fillRect(x, 264, 12, 3);
+
+    for (let i = obs.length - 1; i >= 0; i--) {
+      let o = obs[i]; o.x -= spd;
+      ctx.fillStyle = '#10b981';
+      ctx.fillRect(o.x + 6, 252 - o.h, 9, o.h);
+      ctx.fillRect(o.x, 252 - o.h * 0.65, 7, 4); ctx.fillRect(o.x, 252 - o.h * 0.85, 4, o.h * 0.22);
+      ctx.fillRect(o.x + 14, 252 - o.h * 0.55, 7, 4); ctx.fillRect(o.x + 17, 252 - o.h * 0.78, 4, o.h * 0.25);
+      if (dino.x + 26 > o.x + 3 && dino.x + 4 < o.x + 18 && dino.y + 42 > 252 - o.h + 4) { endBox('dino', dist); return; }
+      if (o.x < -30) obs.splice(i, 1);
+    }
+    // T-Rex
+    ctx.save(); ctx.translate(dino.x, dino.y);
+    ctx.fillStyle = '#22c55e';
+    ctx.beginPath(); ctx.moveTo(0, 26); ctx.lineTo(-12, 18); ctx.lineTo(2, 34); ctx.fill();
+    ctx.fillRect(2, 16, 20, 20); ctx.fillRect(11, 0, 22, 17);
+    ctx.fillStyle = '#fff'; ctx.fillRect(25, 4, 4, 4);
+    ctx.fillStyle = '#15803d';
+    ctx.fillRect(6, 36, 5, dino.s % 2 === 0 ? 11 : 6);
+    ctx.fillRect(15, 36, 5, dino.s % 2 === 0 ? 6 : 11);
+    ctx.restore();
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('🦖 ' + dist + ' m', 12, 24);
+    rafId = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+function runFlappy() {
+  const c = document.createElement('canvas'); c.className = 'g-canvas'; c.width = 360; c.height = 420; stage.appendChild(c);
+  const ctx = c.getContext('2d');
+  let b = { x: 80, y: 180, vy: 0 }, pipes = [], f = 0, sc = 0;
+  c.onpointerdown = () => b.vy = -6.2;
+  function loop() {
+    f++; b.vy += 0.34; b.y += b.vy;
+    if (f % 90 === 0) pipes.push({ x: 380, top: 50 + Math.random() * 180, p: false });
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 360, 420);
+    for (let p of pipes) {
+      p.x -= 2.4; ctx.fillStyle = '#10b981';
+      ctx.fillRect(p.x, 0, 44, p.top); ctx.fillRect(p.x, p.top + 130, 44, 420);
+      if (!p.p && p.x + 44 < b.x) { p.p = true; sc++; updScore('flappy', sc); }
+      if (b.x + 12 > p.x && b.x - 12 < p.x + 44 && (b.y - 12 < p.top || b.y + 12 > p.top + 130)) { endBox('flappy', sc); return; }
+    }
+    pipes = pipes.filter(p => p.x > -50);
+    if (b.y > 410 || b.y < 0) { endBox('flappy', sc); return; }
+    ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(b.x, b.y, 13, 0, 7); ctx.fill();
+    rafId = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+function run2048() {
+  const bd = document.createElement('div'); bd.className = 'g2048-board'; stage.appendChild(bd);
+  let g = Array(16).fill(0), sc = 0;
+  const cols = { 2:'#334155', 4:'#475569', 8:'#d97706', 16:'#ea580c', 32:'#dc2626', 64:'#e11d48', 128:'#7c3aed', 256:'#2563eb', 512:'#0284c7', 1024:'#10b981', 2048:'#f59e0b' };
+  const add = () => { let e = g.map((v,i)=>v===0?i:-1).filter(i=>i!==-1); if(e.length) g[e[Math.floor(Math.random()*e.length)]] = Math.random()<0.9?2:4; };
+  const draw = () => { bd.innerHTML = ''; g.forEach(v => { const d = document.createElement('div'); d.className = 'tile-cell'; d.style.background = cols[v] || 'rgba(255,255,255,0.06)'; d.innerText = v || ''; bd.appendChild(d); }); };
+  const slide = r => { let a = r.filter(v=>v); for(let i=0;i<a.length-1;i++) if(a[i]===a[i+1]){a[i]*=2;sc+=a[i];a[i+1]=0;} a=a.filter(v=>v); while(a.length<4)a.push(0); return a; };
+  const mv = dir => {
+    let old = g.join(',');
+    for(let i=0;i<4;i++){
+      let r=[]; for(let j=0;j<4;j++) r.push(dir==='L'||dir==='R'?g[i*4+j]:g[j*4+i]);
+      if(dir==='R'||dir==='D') r.reverse(); r=slide(r); if(dir==='R'||dir==='D') r.reverse();
+      for(let j=0;j<4;j++) if(dir==='L'||dir==='R') g[i*4+j]=r[j]; else g[j*4+i]=r[j];
+    }
+    if(old!==g.join(',')){ add(); updScore('g2048', sc); draw(); }
+  };
+  let sx=0, sy=0;
+  bd.ontouchstart = e => { sx=e.touches[0].clientX; sy=e.touches[0].clientY; };
+  bd.ontouchend = e => { let dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; if(Math.abs(dx)>20||Math.abs(dy)>20) Math.abs(dx)>Math.abs(dy)?mv(dx>0?'R':'L'):mv(dy>0?'D':'U'); };
+  add(); add(); draw();
+}
+
+function runBrick() {
+  const c = document.createElement('canvas'); c.className = 'g-canvas'; c.width = 360; c.height = 420; stage.appendChild(c);
+  const ctx = c.getContext('2d');
+  let pad = 135, bl = { x:180, y:350, vx:3.4, vy:-3.4 }, br = [], sc = 0;
+  const mk = () => { br=[]; for(let r=0;r<4;r++) for(let k=0;k<6;k++) br.push({x:k*56+14,y:r*26+35,a:1,c:['#f43f5e','#f59e0b','#10b981','#38bdf8'][r]}); };
+  mk();
+  c.onpointermove = e => { const r = c.getBoundingClientRect(); pad = ((e.clientX - r.left)/r.width)*360 - 45; };
+  function loop() {
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,360,420);
+    bl.x += bl.vx; bl.y += bl.vy;
+    if(bl.x<8||bl.x>352) bl.vx*=-1; if(bl.y<8) bl.vy*=-1;
+    if(bl.y>388 && bl.x>pad && bl.x<pad+90) bl.vy = -Math.abs(bl.vy);
+    if(bl.y>420) { endBox('brick', sc); return; }
+    let left = 0;
+    br.forEach(b => {
+      if(!b.a) return; left++; ctx.fillStyle = b.c; ctx.fillRect(b.x,b.y,50,18);
+      if(bl.x>b.x && bl.x<b.x+50 && bl.y>b.y && bl.y<b.y+18) { b.a=0; bl.vy*=-1; sc+=10; updScore('brick',sc); }
+    });
+    if(!left) mk();
+    ctx.fillStyle='#38bdf8'; ctx.fillRect(pad,395,90,10);
+    ctx.fillStyle='#fbbf24'; ctx.beginPath(); ctx.arc(bl.x,bl.y,8,0,7); ctx.fill();
+    rafId = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+function runMemory() {
+  const gr = document.createElement('div'); gr.className = 'mem-grid'; stage.appendChild(gr);
+  const ic = ['🚀','⭐','🎮','⚽','🔥','💎','👑','🌙'];
+  let dk = [...ic,...ic].sort(()=>Math.random()-0.5), fl = [], mt = 0, sc = 100; updScore('memory', sc);
+  dk.forEach(em => {
+    const d = document.createElement('div'); d.className = 'mem-card'; d.innerText = '?';
+    d.onclick = () => {
+      if(d.classList.contains('open')||d.classList.contains('done')||fl.length===2) return;
+      d.classList.add('open'); d.innerText = em; fl.push({d, em});
+      if(fl.length===2) {
+        if(fl[0].em===fl[1].em) { fl.forEach(x=>x.d.classList.add('done')); mt+=2; sc+=20; updScore('memory',sc); fl=[]; if(mt===16) setTimeout(()=>endBox('memory',sc),300); }
+        else { sc=Math.max(10,sc-5); updScore('memory',sc); setTimeout(()=>{ fl.forEach(x=>{x.d.classList.remove('open');x.d.innerText='?';}); fl=[]; },600); }
+      }
+    };
+    gr.appendChild(d);
+  });
+}
+
+function runAim() {
+  const ar = document.createElement('div'); ar.className = 'aim-arena'; stage.appendChild(ar);
+  let sc = 0, tm = 30; document.getElementById('mExtra').innerText = '⏱️ 30s';
+  const sp = () => {
+    ar.innerHTML = '';
+    const t = document.createElement('div'); t.className = 'aim-target';
+    t.style.left = (15+Math.random()*70)+'%'; t.style.top = (15+Math.random()*70)+'%'; t.innerText = '🎯';
+    t.onpointerdown = e => { e.stopPropagation(); sc+=10; updScore('aim',sc); sp(); };
+    ar.appendChild(t);
+  };
+  sp();
+  intId = setInterval(() => { tm--; document.getElementById('mExtra').innerText = '⏱️ '+tm+'s'; if(tm<=0){ clearInterval(intId); endBox('aim',sc); } }, 1000);
+}
+
+renderAll();
+</script>
 </body>
 </html>
