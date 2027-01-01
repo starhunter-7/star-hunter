@@ -38,10 +38,11 @@
         .score-cell { flex: 1; text-align: center; }
         .score-cell small { display: block; color: var(--text-muted); font-size: 11px; }
         .score-cell strong { font-size: 17px; color: var(--gold-light); }
+        .score-cell strong.green-txt { color: #34d399; }
 
         /* شبكة الألعاب المتاحة */
         .section-heading { font-size: 18px; font-weight: bold; color: var(--gold-light); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-        .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 26px; }
+        .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 22px; }
         .game-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: 0.2s; }
         .game-card:hover { border-color: var(--gold); transform: translateY(-3px); }
         .badge-new { position: absolute; top: 10px; right: 10px; background: #ef4444; color: #fff; font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 20px; z-index: 2; }
@@ -55,6 +56,22 @@
         .card-desc { font-size: 11px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4; }
         .play-link { display: block; width: 100%; background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); color: #000; text-decoration: none; padding: 10px; border-radius: 10px; font-size: 13.5px; font-weight: 800; }
         .play-link.green { background: linear-gradient(90deg, #10b981 0%, #059669 100%); color: #052e16; }
+
+        /* حاوية الإعلان */
+        .ad-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 22px;
+            text-align: center;
+        }
+        .ad-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            display: block;
+        }
 
         /* التعليمات والمواصفات */
         .info-section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 18px; margin-bottom: 18px; }
@@ -76,18 +93,18 @@
     <div class="wrapper">
         <div class="hero-box">
             <div class="hero-tag" data-key="heroTag">⚡ ألعاب متصفح فورية بدون تحميل</div>
-            <h1 data-key="heroTitle">العب، اجمع النجوم، <span>وتحدّى رفقاتك</span></h1>
-            <p data-key="heroDesc">رصيد نجومك مشترك بين كل الألعاب! اجمع النجوم في أي لعبة واستعملها لتشتري مركبات وخلفيات جديدة.</p>
+            <h1 data-key="heroTitle">العب، حقق الأرقام، <span>وتحدّى رفقاتك</span></h1>
+            <p data-key="heroDesc">كل لعبة إلها رصيدها وتحدياتها الخاصة! اختار لعبتك المفضلة وابدأ اللعب فوراً عالموبايل أو الكمبيوتر.</p>
 
             <div class="score-strip">
                 <div class="score-cell">
-                    <small data-key="savedStarsLabel">رصيد نجومك المشترك</small>
+                    <small data-key="savedStarsLabel">رصيد صائد النجوم</small>
                     <strong id="homeScore">0 ⭐</strong>
                 </div>
                 <div style="width: 1px; background: var(--border-color);"></div>
                 <div class="score-cell">
-                    <small data-key="bestLevelLabel">أعلى مرحلة بصائد النجوم</small>
-                    <strong id="homeLevel">1 🚀</strong>
+                    <small data-key="penaltyScoreLabel">رصيد بطولة ضربة حرة</small>
+                    <strong class="green-txt" id="penaltyScore">0 🏆</strong>
                 </div>
             </div>
         </div>
@@ -115,23 +132,34 @@
                 </div>
                 <div class="card-content">
                     <div class="card-title" data-key="g2Title">ضربة حرة</div>
-                    <div class="card-desc" data-key="g2Desc">سدد ركلات الجزاء بذكاء واربح نجوم مضاعفة 🎯</div>
+                    <div class="card-desc" data-key="g2Desc">بطولة 5 ركلات جزاء ضد حارس مرمى ذكي 🎯</div>
                     <a href="penalty.html" class="play-link green" data-key="playBtn2">▶ العب الآن</a>
                 </div>
             </div>
         </div>
 
+        <!-- مساحة الإعلان (A-Ads) -->
+        <div class="ad-container">
+            <span class="ad-label" data-key="adLabel">مساحة إعلانية</span>
+            <!-- BEGIN AADS AD UNIT 2467960 -->
+            <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+                <iframe data-aa='2467960' src='a-ads.com'
+                        style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+            </div>
+            <!-- END AADS AD UNIT 2467960 -->
+        </div>
+
         <!-- طريقة اللعب -->
         <div class="info-section">
-            <h3 data-key="howToTitle">💡 شلون بيشتغل نظام النجوم المشترك؟</h3>
+            <h3 data-key="howToTitle">💡 مميزات منصة صائد النجوم</h3>
             <ul class="steps-list">
                 <li>
                     <span class="step-num">1</span>
-                    <span data-key="step1">أي نجمة بتجمعها بلعبة "صائد النجوم" أو هدف بتسجله بلعبة "ضربة حرة" بينضاف فوراً لرصيدك العام.</span>
+                    <span data-key="step1">حفظ تلقائي ومستقل لإنجازاتك ونقاطك في كل لعبة على حدة.</span>
                 </li>
                 <li>
                     <span class="step-num">2</span>
-                    <span data-key="step2">استعمل نجومك لتفتح مركبات فضائية جديدة (صاروخ، عربة، صحن طائر) وخلفيات خيالية.</span>
+                    <span data-key="step2">متجر متكامل للمركبات الفضائية والخلفيات والترقيات داخل لعبة صائد النجوم.</span>
                 </li>
                 <li>
                     <span class="step-num">3</span>
@@ -148,7 +176,11 @@
         const saved = JSON.parse(localStorage.getItem('starCatcherSaveV2')) || JSON.parse(localStorage.getItem('starCatcherSave'));
         if (saved) {
             document.getElementById('homeScore').innerText = (saved.score || 0) + ' ⭐';
-            document.getElementById('homeLevel').innerText = (saved.bestLevel || 1) + ' 🚀';
+        }
+
+        const pSaved = JSON.parse(localStorage.getItem('penaltySaveV1'));
+        if (pSaved) {
+            document.getElementById('penaltyScore').innerText = (pSaved.points || 0) + ' 🏆';
         }
 
         const translations = {
@@ -156,21 +188,22 @@
                 brandName: "صائد النجوم",
                 langBtn: "🌐 English",
                 heroTag: "⚡ ألعاب متصفح فورية بدون تحميل",
-                heroTitle: "العب، اجمع النجوم، <span>وتحدّى رفقاتك</span>",
-                heroDesc: "رصيد نجومك مشترك بين كل الألعاب! اجمع النجوم في أي لعبة واستعملها لتشتري مركبات وخلفيات جديدة.",
-                savedStarsLabel: "رصيد نجومك المشترك",
-                bestLevelLabel: "أعلى مرحلة بصائد النجوم",
+                heroTitle: "العب، حقق الأرقام، <span>وتحدّى رفقاتك</span>",
+                heroDesc: "كل لعبة إلها رصيدها وتحدياتها الخاصة! اختار لعبتك المفضلة وابدأ اللعب فوراً عالموبايل أو الكمبيوتر.",
+                savedStarsLabel: "رصيد صائد النجوم",
+                penaltyScoreLabel: "رصيد بطولة ضربة حرة",
                 gamesHeading: "🎮 اختر لعبتك المفضلة",
                 g1Title: "صائد النجوم",
                 g1Desc: "اجمع النجوم بالسلة واهرب من النيازك النارية ☄️",
                 g2Title: "ضربة حرة",
-                g2Desc: "سدد ركلات الجزاء بذكاء واربح نجوم مضاعفة 🎯",
+                g2Desc: "بطولة 5 ركلات جزاء ضد حارس مرمى ذكي 🎯",
                 newBadge: "جديد 🔥",
                 playBtn: "▶ العب الآن",
                 playBtn2: "▶ العب الآن",
-                howToTitle: "💡 شلون بيشتغل نظام النجوم المشترك؟",
-                step1: "أي نجمة بتجمعها بلعبة 'صائد النجوم' أو هدف بتسجله بلعبة 'ضربة حرة' بينضاف فوراً لرصيدك العام.",
-                step2: "استعمل نجومك لتفتح مركبات فضائية جديدة (صاروخ، عربة، صحن طائر) وخلفيات خيالية.",
+                adLabel: "مساحة إعلانية",
+                howToTitle: "💡 مميزات منصة صائد النجوم",
+                step1: "حفظ تلقائي ومستقل لإنجازاتك ونقاطك في كل لعبة على حدة.",
+                step2: "متجر متكامل للمركبات الفضائية والخلفيات والترقيات داخل لعبة صائد النجوم.",
                 step3: "كل الألعاب شغالة مباشرة عالهاتف والكمبيوتر بدون تحميل أو تسجيل حساب.",
                 shareBtn: "📲 ابعت التحدي لرفقاتك عالواتساب",
                 footerText: "جميع الحقوق محفوظة © منصة صائد النجوم للألعاب"
@@ -179,22 +212,23 @@
                 brandName: "Star Hunter",
                 langBtn: "🌐 عربي",
                 heroTag: "⚡ Instant Browser Games • No Download",
-                heroTitle: "Play, Collect Stars, <span>& Challenge Friends</span>",
-                heroDesc: "Your star balance is shared across all games! Earn stars in any game and spend them on ships & worlds.",
-                savedStarsLabel: "Shared Star Balance",
-                bestLevelLabel: "Star Hunter Best Level",
+                heroTitle: "Play, Beat Records, <span>& Challenge Friends</span>",
+                heroDesc: "Each game tracks its own score and progress! Pick your favorite game and start playing right in your browser.",
+                savedStarsLabel: "Star Hunter Stars",
+                penaltyScoreLabel: "Free Kick Cup Points",
                 gamesHeading: "🎮 Choose Your Game",
                 g1Title: "Star Hunter",
                 g1Desc: "Catch glowing stars and dodge fiery meteors ☄️",
                 g2Title: "Free Kick",
-                g2Desc: "Score penalty kicks and hit 2X targets 🎯",
+                g2Desc: "5-shot penalty shootout cup against a smart keeper 🎯",
                 newBadge: "NEW 🔥",
                 playBtn: "▶ Play Now",
                 playBtn2: "▶ Play Now",
-                howToTitle: "💡 How Shared Stars Work",
-                step1: "Every star caught in 'Star Hunter' or goal scored in 'Free Kick' is added directly to your shared balance.",
-                step2: "Spend your stars to unlock new space vehicles (Rocket, Rover, UFO) and cosmic backgrounds.",
-                step3: "All games run instantly on mobile and desktop with zero downloads or sign-ups.",
+                adLabel: "Sponsored Ad",
+                howToTitle: "💡 Platform Features",
+                step1: "Independent auto-save for your scores and achievements in each game.",
+                step2: "Full upgrade shop with space ships and cosmic worlds in Star Hunter.",
+                step3: "All games run instantly on mobile and desktop with zero downloads.",
                 shareBtn: "📲 Challenge Friends on WhatsApp",
                 footerText: "All Rights Reserved © Star Hunter Games"
             }
@@ -217,11 +251,10 @@
         applyLanguage(currentLang);
 
         function shareGame() {
-            const stars = saved ? (saved.score || 0) : 0;
             const url = window.location.href;
             const text = currentLang === 'ar'
-                ? `🎮🔥 جربت منصة ألعاب "صائد النجوم"؟ جمعت ${stars} نجمة ⭐! ادخل العب "صائد النجوم" و"ضربة حرة" بدون تحميل:\n${url}`
-                : `🎮🔥 Check out "Star Hunter" browser games! I collected ${stars} stars ⭐! Play Star Hunter & Free Kick right now:\n${url}`;
+                ? `🎮🔥 جربت منصة ألعاب "صائد النجوم"؟ ادخل العب "صائد النجوم" و"ضربة حرة" بدون تحميل وتحداني:\n${url}`
+                : `🎮🔥 Check out "Star Hunter" browser games! Play Star Hunter & Free Kick right now without downloading:\n${url}`;
             window.open(`https://wa.me{encodeURIComponent(text)}`, '_blank');
         }
     </script>
