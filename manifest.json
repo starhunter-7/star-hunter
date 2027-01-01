@@ -1,7 +1,7 @@
 {
   "name": "صائد النجوم - Star Hunter",
   "short_name": "صائد النجوم",
-  "start_url": "./star-hunter.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -9,13 +9,13 @@
   "theme_color": "#0b0e17",
   "icons": [
     {
-      "src": "./image_9279c73e.jpg",
+      "src": "./icon-new.jpg",
       "sizes": "192x192",
       "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "./image_9279c73e.jpg",
+      "src": "./icon-new.jpg",
       "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any"
