@@ -8,7 +8,7 @@
     <link rel="icon" type="image/jpeg" href="image_9279c73e.jpg">
     <link rel="apple-touch-icon" href="image_9279c73e.jpg">
     <meta property="og:title" content="صائد النجوم - ألعاب أون لاين مجانية">
-    <meta property="og:description" content="العب صائد النجوم وضربة حرة وإكس أو وسباق النجوم مباشرة من متصفحك بدون تحميل!">
+    <meta property="og:description" content="العب صائد النجوم وضربة حرة وإكس أو وسباق النجوم وبرج المكعبات مباشرة من متصفحك بدون تحميل!">
     <meta name="theme-color" content="#0c0d10">
     <style>
         :root {
@@ -35,15 +35,18 @@
         .hero-box p { color: var(--text-muted); font-size: 13.5px; max-width: 500px; margin: 0 auto 18px; }
         .score-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; }
         .score-cell { text-align: center; background: var(--bg-card); padding: 8px; border-radius: 10px; border: 1px solid var(--border-color); }
+        .score-cell.full-span { grid-column: span 2; }
         .score-cell small { display: block; color: var(--text-muted); font-size: 11px; }
         .score-cell strong { font-size: 16px; color: var(--gold-light); }
         .score-cell strong.green-txt { color: #34d399; }
         .score-cell strong.blue-txt { color: #38bdf8; }
         .score-cell strong.red-txt { color: #f87171; }
+        .score-cell strong.purple-txt { color: #c084fc; }
 
         .section-heading { font-size: 18px; font-weight: bold; color: var(--gold-light); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
         .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 22px; }
         .game-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: 0.2s; }
+        .game-card.full-card { grid-column: span 2; }
         .game-card:hover { border-color: var(--gold); transform: translateY(-3px); }
         .badge-new { position: absolute; top: 10px; right: 10px; background: #ef4444; color: #fff; font-size: 10px; font-weight: bold; padding: 3px 8px; border-radius: 20px; z-index: 2; }
         .card-top { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 48px; }
@@ -51,6 +54,7 @@
         .bg-pitch { background: linear-gradient(180deg, #064e3b 0%, #047857 100%); }
         .bg-xo { background: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 100%); }
         .bg-race { background: linear-gradient(180deg, #7f1d1d 0%, #b91c1c 100%); }
+        .bg-stack { background: linear-gradient(180deg, #4c1d95 0%, #7c3aed 100%); }
         .float-anim { animation: hoverAnim 2.5s ease-in-out infinite; display: inline-block; }
         @keyframes hoverAnim { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
         .card-content { padding: 14px 12px; text-align: center; }
@@ -60,6 +64,7 @@
         .play-link.green { background: linear-gradient(90deg, #10b981 0%, #059669 100%); color: #052e16; }
         .play-link.blue { background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%); color: #082f49; }
         .play-link.red { background: linear-gradient(90deg, #f87171 0%, #dc2626 100%); color: #fff; }
+        .play-link.purple { background: linear-gradient(90deg, #c084fc 0%, #9333ea 100%); color: #fff; }
 
         .ad-container {
             background: var(--bg-card);
@@ -115,6 +120,10 @@
                     <small data-key="raceBestLabel">أعلى رقم بالسباق</small>
                     <strong class="red-txt" id="raceScore">0 🏎️</strong>
                 </div>
+                <div class="score-cell full-span">
+                    <small data-key="stackBestLabel">أعلى برج مكعبات</small>
+                    <strong class="purple-txt" id="stackScore">0 🏗️</strong>
+                </div>
             </div>
         </div>
 
@@ -154,7 +163,6 @@
             </div>
 
             <div class="game-card">
-                <span class="badge-new" data-key="newBadge">جديد 🔥</span>
                 <div class="card-top bg-race">
                     <span class="float-anim" style="animation-delay: 1.2s;">🏎️💨</span>
                 </div>
@@ -162,6 +170,18 @@
                     <div class="card-title" data-key="g4Title">سباق النجوم</div>
                     <div class="card-desc" data-key="g4Desc">تجاوز السيارات واجمع العملات بأقصى سرعة 🏁</div>
                     <a href="car-race.html" class="play-link red" data-key="playBtn4">▶ العب الآن</a>
+                </div>
+            </div>
+
+            <div class="game-card full-card">
+                <span class="badge-new" data-key="newBadge">جديد 🔥</span>
+                <div class="card-top bg-stack">
+                    <span class="float-anim" style="animation-delay: 1.5s;">🏗️🧱</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-title" data-key="g5Title">برج المكعبات</div>
+                    <div class="card-desc" data-key="g5Desc">أسقط المكعبات بدقة وابنِ أعلى ناطحة سحاب ملونة 🏙️</div>
+                    <a href="stack.html" class="play-link purple" data-key="playBtn5">▶ العب الآن</a>
                 </div>
             </div>
         </div>
@@ -216,6 +236,9 @@
         const raceBest = parseInt(localStorage.getItem('carRaceBestV1')) || 0;
         document.getElementById('raceScore').innerText = raceBest + ' 🏎️';
 
+        const stackBest = parseInt(localStorage.getItem('stackBestV1')) || 0;
+        document.getElementById('stackScore').innerText = stackBest + ' 🏗️';
+
         const translations = {
             ar: {
                 brandName: "صائد النجوم",
@@ -227,6 +250,7 @@
                 penaltyScoreLabel: "بطولة ضربة حرة",
                 xoWinsLabel: "انتصارات إكس أو",
                 raceBestLabel: "أعلى رقم بالسباق",
+                stackBestLabel: "أعلى برج مكعبات",
                 gamesHeading: "🎮 اختر لعبتك المفضلة",
                 g1Title: "صائد النجوم",
                 g1Desc: "اجمع النجوم بالسلة واهرب من النيازك النارية ☄️",
@@ -236,11 +260,14 @@
                 g3Desc: "تحدّى الكمبيوتر الذكي أو العب ضد صديقك 🧠",
                 g4Title: "سباق النجوم",
                 g4Desc: "تجاوز السيارات واجمع العملات بأقصى سرعة 🏁",
+                g5Title: "برج المكعبات",
+                g5Desc: "أسقط المكعبات بدقة وابنِ أعلى ناطحة سحاب ملونة 🏙️",
                 newBadge: "جديد 🔥",
                 playBtn: "▶ العب الآن",
                 playBtn2: "▶ العب الآن",
                 playBtn3: "▶ العب الآن",
                 playBtn4: "▶ العب الآن",
+                playBtn5: "▶ العب الآن",
                 adLabel: "مساحة إعلانية",
                 howToTitle: "💡 مميزات منصة صائد النجوم",
                 step1: "حفظ تلقائي ومستقل لإنجازاتك ونقاطك في كل لعبة على حدة.",
@@ -259,6 +286,7 @@
                 penaltyScoreLabel: "Free Kick Points",
                 xoWinsLabel: "XO Wins",
                 raceBestLabel: "Star Racer Best",
+                stackBestLabel: "Stack Tower Best",
                 gamesHeading: "🎮 Choose Your Game",
                 g1Title: "Star Hunter",
                 g1Desc: "Catch glowing stars and dodge fiery meteors ☄️",
@@ -268,11 +296,14 @@
                 g3Desc: "Challenge smart AI or play with a friend 🧠",
                 g4Title: "Star Racer",
                 g4Desc: "Dodge traffic and collect gold stars at high speed 🏁",
+                g5Title: "Stack Tower",
+                g5Desc: "Drop blocks accurately to build the tallest colorful tower 🏙️",
                 newBadge: "NEW 🔥",
                 playBtn: "▶ Play Now",
                 playBtn2: "▶ Play Now",
                 playBtn3: "▶ Play Now",
                 playBtn4: "▶ Play Now",
+                playBtn5: "▶ Play Now",
                 adLabel: "Sponsored Ad",
                 howToTitle: "💡 Platform Features",
                 step1: "Independent auto-save for your scores and achievements in each game.",
@@ -302,9 +333,9 @@
         function shareGame() {
             const url = window.location.href;
             const text = currentLang === 'ar'
-                ? `🎮🔥 جربت منصة ألعاب "صائد النجوم"؟ ادخل العب 4 ألعاب مجانية بدون تحميل وتحداني:
+                ? `🎮🔥 جربت منصة ألعاب "صائد النجوم"؟ ادخل العب 5 ألعاب مجانية بدون تحميل وتحداني:
 ${url}`
-                : `🎮🔥 Check out "Star Hunter" browser games! Play 4 free games right now without downloading:
+                : `🎮🔥 Check out "Star Hunter" browser games! Play 5 free games right now without downloading:
 ${url}`;
             window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
         }
