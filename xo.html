@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إكس أو (XO) | منصة صائد النجوم</title>
+    <link rel="icon" type="image/jpeg" href="image_9279c73e.jpg">
+    <meta name="theme-color" content="#0c0d10">
+    <style>
+        :root {
+            --bg-main: #0c0d10;
+            --bg-card: #15171e;
+            --bg-panel: #1c1f28;
+            --gold: #f59e0b;
+            --gold-light: #fbbf24;
+            --emerald: #10b981;
+            --blue: #3b82f6;
+            --red: #ef4444;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #272a36;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; }
+        body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+        .navbar { width: 100%; background: rgba(21, 23, 30, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); padding: 12px 18px; position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; }
+        .back-btn { background: var(--bg-panel); border: 1px solid var(--border-color); color: var(--text-main); padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+        .lang-btn { background: var(--bg-panel); border: 1px solid var(--gold); color: var(--gold-light); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+        .container { width: 100%; max-width: 440px; padding: 18px 16px 40px; text-align: center; }
+        h1 { font-size: 24px; color: var(--gold-light); margin-bottom: 6px; }
+        .subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+        
+        .mode-switch { display: flex; gap: 8px; background: var(--bg-card); padding: 6px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 16px; }
+        .mode-btn { flex: 1; padding: 9px; border: none; border-radius: 8px; background: transparent; color: var(--text-muted); font-weight: bold; font-size: 13px; cursor: pointer; transition: 0.2s; }
+        .mode-btn.active { background: var(--gold); color: #000; }
+
+        .scoreboard { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+        .score-box { flex: 1; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px 6px; }
+        .score-box small { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+        .score-box strong { font-size: 18px; }
+        .x-color { color: var(--gold-light); }
+        .o-color { color: #38bdf8; }
+        .d-color { color: var(--text-muted); }
+
+        .status-bar { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px; font-size: 15px; font-weight: bold; margin-bottom: 16px; color: #fff; }
+
+        .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: var(--bg-card); padding: 12px; border-radius: 18px; border: 1px solid var(--border-color); margin-bottom: 18px; aspect-ratio: 1 / 1; }
+        .cell { background: var(--bg-panel); border: 2px solid var(--border-color); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; cursor: pointer; transition: 0.15s; }
+        .cell:active { transform: scale(0.95); }
+        .cell.x { color: var(--gold-light); text-shadow: 0 0 12px rgba(251, 191, 36, 0.4); }
+        .cell.o { color: #38bdf8; text-shadow: 0 0 12px rgba(56, 189, 248, 0.4); }
+        .cell.win { background: rgba(16, 185, 129, 0.2); border-color: var(--emerald); }
+
+        .controls { display: flex; gap: 10px; margin-bottom: 20px; }
+        .btn-reset { flex: 1; background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); color: #000; border: none; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
+        .btn-clear { background: var(--bg-panel); color: var(--text-muted); border: 1px solid var(--border-color); padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: bold; cursor: pointer; }
+
+        .ad-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px; text-align: center; }
+        .ad-label { font-size: 10px; color: var(--text-muted); margin-bottom: 6px; display: block; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="back-btn" data-key="backBtn">🏠 الرئيسية</a>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">🌐 English</button>
+    </nav>
+
+    <div class="container">
+        <h1 data-key="title">❌⭕ تحدي إكس أو (XO)</h1>
+        <p class="subtitle" data-key="subtitle">العب ضد الكمبيوتر الذكي أو تحدّى صديقك على نفس الجهاز!</p>
+
+        <div class="mode-switch">
+            <button class="mode-btn active" id="modeAi" onclick="setMode('ai')" data-key="vsAi">🤖 ضد الكمبيوتر</button>
+            <button class="mode-btn" id="modeFriend" onclick="setMode('friend')" data-key="vsFriend">👥 ضد صديق</button>
+        </div>
+
+        <div class="scoreboard">
+            <div class="score-box">
+                <small data-key="p1Label">لاعب X</small>
+                <strong class="x-color" id="scoreX">0</strong>
+            </div>
+            <div class="score-box">
+                <small data-key="drawLabel">تعادل</small>
+                <strong class="d-color" id="scoreD">0</strong>
+            </div>
+            <div class="score-box">
+                <small id="p2Label" data-key="p2AiLabel">الكمبيوتر O</small>
+                <strong class="o-color" id="scoreO">0</strong>
+            </div>
+        </div>
+
+        <div class="status-bar" id="statusText">دور اللاعب X</div>
+
+        <div class="board" id="board">
+            <div class="cell" data-index="0" onclick="handleMove(0)"></div>
+            <div class="cell" data-index="1" onclick="handleMove(1)"></div>
+            <div class="cell" data-index="2" onclick="handleMove(2)"></div>
+            <div class="cell" data-index="3" onclick="handleMove(3)"></div>
+            <div class="cell" data-index="4" onclick="handleMove(4)"></div>
+            <div class="cell" data-index="5" onclick="handleMove(5)"></div>
+            <div class="cell" data-index="6" onclick="handleMove(6)"></div>
+            <div class="cell" data-index="7" onclick="handleMove(7)"></div>
+            <div class="cell" data-index="8" onclick="handleMove(8)"></div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-reset" onclick="resetBoard()" data-key="newRound">🔄 جولة جديدة</button>
+            <button class="btn-clear" onclick="resetScores()" data-key="resetStats">تصفير النقاط</button>
+        </div>
+
+        <!-- مساحة الإعلان (A-Ads 2467970) -->
+        <div class="ad-container">
+            <span class="ad-label" data-key="adLabel">مساحة إعلانية</span>
+            <!-- BEGIN AADS AD UNIT 2467970 -->
+            <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+                <iframe data-aa='2467970' src='//acceptable.a-ads.com/2467970/?size=Adaptive'
+                        style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+            </div>
+            <!-- END AADS AD UNIT 2467970 -->
+        </div>
+    </div>
+
+    <script>
+        let board = ['', '', '', '', '', '', '', '', ''];
+        let currentPlayer = 'X';
+        let gameActive = true;
+        let gameMode = 'ai';
+        let scores = JSON.parse(localStorage.getItem('xoSaveV1')) || { X: 0, O: 0, D: 0 };
+
+        const winConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
+
+        const texts = {
+            ar: {
+                backBtn: "🏠 الرئيسية",
+                langBtn: "🌐 English",
+                title: "❌⭕ تحدي إكس أو (XO)",
+                subtitle: "العب ضد الكمبيوتر الذكي أو تحدّى صديقك على نفس الجهاز!",
+                vsAi: "🤖 ضد الكمبيوتر",
+                vsFriend: "👥 ضد صديق",
+                p1Label: "أنت (X)",
+                p2AiLabel: "الكمبيوتر (O)",
+                p2FriendLabel: "صديقك (O)",
+                drawLabel: "تعادل",
+                turnX: "دور اللاعب X",
+                turnO: "دور اللاعب O",
+                aiThinking: "الكمبيوتر يفكر...",
+                winX: "🎉 مبروك! فاز اللاعب X",
+                winO: "🏆 فاز اللاعب O!",
+                winAi: "🤖 فاز الكمبيوتر هذه المرة!",
+                draw: "🤝 انتهت الجولة بالتعادل!",
+                newRound: "🔄 جولة جديدة",
+                resetStats: "تصفير النقاط",
+                adLabel: "مساحة إعلانية"
+            },
+            en: {
+                backBtn: "🏠 Home",
+                langBtn: "🌐 عربي",
+                title: "❌⭕ Tic-Tac-Toe (XO)",
+                subtitle: "Play against smart AI or challenge a friend on the same device!",
+                vsAi: "🤖 vs AI",
+                vsFriend: "👥 vs Friend",
+                p1Label: "You (X)",
+                p2AiLabel: "AI (O)",
+                p2FriendLabel: "Friend (O)",
+                drawLabel: "Draw",
+                turnX: "Player X's Turn",
+                turnO: "Player O's Turn",
+                aiThinking: "AI is thinking...",
+                winX: "🎉 Player X Wins!",
+                winO: "🏆 Player O Wins!",
+                winAi: "🤖 AI Wins this round!",
+                draw: "🤝 It's a Draw!",
+                newRound: "🔄 New Round",
+                resetStats: "Reset Score",
+                adLabel: "Sponsored Ad"
+            }
+        };
+
+        let lang = localStorage.getItem('siteLang') || 'ar';
+
+        function updateScoreUI() {
+            document.getElementById('scoreX').innerText = scores.X;
+            document.getElementById('scoreO').innerText = scores.O;
+            document.getElementById('scoreD').innerText = scores.D;
+            localStorage.setItem('xoSaveV1', JSON.stringify(scores));
+        }
+
+        function setMode(mode) {
+            gameMode = mode;
+            document.getElementById('modeAi').classList.toggle('active', mode === 'ai');
+            document.getElementById('modeFriend').classList.toggle('active', mode === 'friend');
+            document.getElementById('p2Label').innerText = mode === 'ai' ? texts[lang].p2AiLabel : texts[lang].p2FriendLabel;
+            resetBoard();
+        }
+
+        function handleMove(index) {
+            if (board[index] !== '' || !gameActive) return;
+            if (gameMode === 'ai' && currentPlayer === 'O') return;
+
+            makeMove(index, currentPlayer);
+
+            if (gameActive && gameMode === 'ai' && currentPlayer === 'O') {
+                document.getElementById('statusText').innerText = texts[lang].aiThinking;
+                setTimeout(aiMove, 400);
+            }
+        }
+
+        function makeMove(index, player) {
+            board[index] = player;
+            const cell = document.querySelectorAll('.cell')[index];
+            cell.innerText = player;
+            cell.classList.add(player.toLowerCase());
+
+            if (checkWin(player)) {
+                gameActive = false;
+                scores[player]++;
+                updateScoreUI();
+                if (player === 'X') {
+                    document.getElementById('statusText').innerText = texts[lang].winX;
+                } else {
+                    document.getElementById('statusText').innerText = gameMode === 'ai' ? texts[lang].winAi : texts[lang].winO;
+                }
+                return;
+            }
+
+            if (!board.includes('')) {
+                gameActive = false;
+                scores.D++;
+                updateScoreUI();
+                document.getElementById('statusText').innerText = texts[lang].draw;
+                return;
+            }
+
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            document.getElementById('statusText').innerText = currentPlayer === 'X' ? texts[lang].turnX : texts[lang].turnO;
+        }
+
+        function aiMove() {
+            if (!gameActive) return;
+            // 1. Try to win
+            let move = findBestSpot('O');
+            // 2. Block player X
+            if (move === -1) move = findBestSpot('X');
+            // 3. Take center
+            if (move === -1 && board[4] === '') move = 4;
+            // 4. Random available
+            if (move === -1) {
+                const empty = board.map((v, i) => v === '' ? i : null).filter(v => v !== null);
+                move = empty[Math.floor(Math.random() * empty.length)];
+            }
+            makeMove(move, 'O');
+        }
+
+        function findBestSpot(player) {
+            for (let cond of winConditions) {
+                const [a, b, c] = cond;
+                const vals = [board[a], board[b], board[c]];
+                if (vals.filter(v => v === player).length === 2 && vals.includes('')) {
+                    if (board[a] === '') return a;
+                    if (board[b] === '') return b;
+                    if (board[c] === '') return c;
+                }
+            }
+            return -1;
+        }
+
+        function checkWin(player) {
+            for (let cond of winConditions) {
+                const [a, b, c] = cond;
+                if (board[a] === player && board[b] === player && board[c] === player) {
+                    const cells = document.querySelectorAll('.cell');
+                    cells[a].classList.add('win');
+                    cells[b].classList.add('win');
+                    cells[c].classList.add('win');
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function resetBoard() {
+            board = ['', '', '', '', '', '', '', '', ''];
+            currentPlayer = 'X';
+            gameActive = true;
+            document.querySelectorAll('.cell').forEach(c => {
+                c.innerText = '';
+                c.className = 'cell';
+            });
+            document.getElementById('statusText').innerText = texts[lang].turnX;
+        }
+
+        function resetScores() {
+            scores = { X: 0, O: 0, D: 0 };
+            updateScoreUI();
+            resetBoard();
+        }
+
+        function applyLang(l) {
+            lang = l;
+            localStorage.setItem('siteLang', l);
+            document.getElementById('htmlRoot').lang = l;
+            document.getElementById('htmlRoot').dir = l === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langBtn').innerText = texts[l].langBtn;
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const k = el.getAttribute('data-key');
+                if (texts[l][k]) el.innerText = texts[l][k];
+            });
+            document.getElementById('p2Label').innerText = gameMode === 'ai' ? texts[l].p2AiLabel : texts[l].p2FriendLabel;
+            if (gameActive) {
+                document.getElementById('statusText').innerText = currentPlayer === 'X' ? texts[l].turnX : texts[l].turnO;
+            }
+        }
+
+        function toggleLanguage() { applyLang(lang === 'ar' ? 'en' : 'ar'); }
+
+        updateScoreUI();
+        applyLang(lang);
+    </script>
+</body>
+</html>
